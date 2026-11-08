@@ -1,10 +1,16 @@
+import '../../checks/data/mock_check_store.dart';
 import '../domain/order_draft.dart';
 import '../domain/order_repository.dart';
 
-/// Simula o envio à cozinha, sem nenhuma comunicação externa.
+/// Simula o envio à cozinha, sem nenhuma comunicação externa. O pedido é
+/// registrado na comanda mock da mesa.
 class MockOrderRepository implements OrderRepository {
-  MockOrderRepository({this.delay = const Duration(milliseconds: 700)});
+  MockOrderRepository({
+    required this._store,
+    this.delay = const Duration(milliseconds: 700),
+  });
 
+  final MockCheckStore _store;
   final Duration delay;
   int _nextNumber = 4521;
 
@@ -15,6 +21,8 @@ class MockOrderRepository implements OrderRepository {
     required List<OrderLine> lines,
   }) async {
     await Future<void>.delayed(delay);
-    return SubmittedOrder(number: '${_nextNumber++}');
+    final number = '${_nextNumber++}';
+    _store.addOrder(restaurantId, tableNumber, number, lines);
+    return SubmittedOrder(number: number);
   }
 }

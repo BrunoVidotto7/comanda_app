@@ -9,7 +9,9 @@ import '../../../core/money.dart';
 import '../../../core/widgets/bottom_action_bar.dart';
 import '../../../core/widgets/button_spinner.dart';
 import '../../../core/widgets/quantity_stepper.dart';
+import '../../../core/widgets/surface_card.dart';
 import '../../auth/presentation/session_controller.dart';
+import '../../checks/presentation/check_providers.dart';
 import '../domain/item_configuration.dart';
 import '../domain/order_draft.dart';
 import 'item_screen.dart';
@@ -81,6 +83,7 @@ class _ReviewScreenState extends ConsumerState<ReviewScreen> {
       if (!mounted) return;
       messenger.clearSnackBars();
       _controller.clear();
+      refreshChecks(ref, widget.tableNumber);
       context.go(
         AppRoutes.tableSent(widget.tableNumber),
         extra: OrderSentSummary(
@@ -130,7 +133,7 @@ class _ReviewScreenState extends ConsumerState<ReviewScreen> {
     return ListView(
       padding: const EdgeInsets.all(16),
       children: [
-        _Card(
+        SurfaceCard(
           padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -148,7 +151,7 @@ class _ReviewScreenState extends ConsumerState<ReviewScreen> {
           ),
         ),
         const SizedBox(height: 12),
-        _Card(
+        SurfaceCard(
           padding: const EdgeInsets.all(16),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -184,19 +187,6 @@ class _ReviewScreenState extends ConsumerState<ReviewScreen> {
         const SizedBox(height: 12),
         OutlinedButton(
           onPressed: () => context.pop(),
-          style: OutlinedButton.styleFrom(
-            foregroundColor: AppColors.ink,
-            backgroundColor: AppColors.white,
-            minimumSize: const Size.fromHeight(56),
-            side: const BorderSide(color: AppColors.ink, width: 2),
-            shape: RoundedRectangleBorder(
-              borderRadius: BorderRadius.circular(14),
-            ),
-            textStyle: const TextStyle(
-              fontSize: 17,
-              fontWeight: FontWeight.w700,
-            ),
-          ),
           child: const Text('Adicionar mais itens'),
         ),
       ],
@@ -233,25 +223,6 @@ class _ReviewScreenState extends ConsumerState<ReviewScreen> {
           ),
         ],
       ),
-    );
-  }
-}
-
-class _Card extends StatelessWidget {
-  const _Card({required this.padding, required this.child});
-
-  final EdgeInsets padding;
-  final Widget child;
-
-  @override
-  Widget build(BuildContext context) {
-    return Container(
-      padding: padding,
-      decoration: BoxDecoration(
-        color: AppColors.white,
-        borderRadius: BorderRadius.circular(16),
-      ),
-      child: child,
     );
   }
 }

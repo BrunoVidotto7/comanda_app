@@ -9,6 +9,7 @@ abstract final class AppRoutes {
   static String tableItem(String number) => '$table/$number/itens/produto';
   static String tableReview(String number) => '$table/$number/itens/resumo';
   static String tableSent(String number) => '$table/$number/enviado';
+  static String tableClose(String number) => '$table/$number/fechar';
 }
 
 /// Devolve o destino obrigatório conforme a sessão, ou `null` para permanecer.

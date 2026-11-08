@@ -1,10 +1,14 @@
 import 'package:flutter_test/flutter_test.dart';
+import 'package:waiter_mobile/features/checks/data/mock_check_store.dart';
 import 'package:waiter_mobile/features/order/data/mock_order_repository.dart';
 import 'package:waiter_mobile/features/order/domain/order_repository.dart';
 
 void main() {
   test('devolve um número de pedido diferente a cada envio', () async {
-    final repository = MockOrderRepository(delay: Duration.zero);
+    final repository = MockOrderRepository(
+      store: MockCheckStore(),
+      delay: Duration.zero,
+    );
 
     final first = await repository.submitOrder(
       restaurantId: 'chill-burger',

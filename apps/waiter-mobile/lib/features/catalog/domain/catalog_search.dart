@@ -69,3 +69,24 @@ String catalogPriceLabel(CatalogProduct product) {
   }
   return parts.join(' · ');
 }
+
+String optionGroupHint(CatalogGroup group) {
+  if (group.kind == ModifierKind.ingredient) return 'toque para retirar';
+  if (group.min == group.max) return 'escolha ${group.min}';
+  return group.min > 0 ? 'de ${group.min} a ${group.max}' : 'até ${group.max}';
+}
+
+String optionPriceLabel(CatalogGroup group, CatalogOption option) {
+  if (group.kind == ModifierKind.size) return formatBrl(option.priceCents);
+  if (option.priceCents == 0) return group.isComboChoice ? 'incluso' : 'grátis';
+  return '+ ${formatBrl(option.priceCents)}';
+}
+
+/// Restringe o cardápio a uma categoria principal. `null` mantém tudo.
+Catalog catalogForCategory(Catalog catalog, String? categoryId) {
+  if (categoryId == null) return catalog;
+  return Catalog(
+    categories: catalog.categories.where((c) => c.id == categoryId).toList(),
+    looseProducts: const [],
+  );
+}
