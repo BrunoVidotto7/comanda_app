@@ -7,7 +7,7 @@ Sistema de gerenciamento para vários restaurantes (nome provisório), composto 
 | Menu digital | Cliente, via QR Code | Next.js 16 e TypeScript | `apps/menu-web` |
 | App do garçom e do caixa | Equipe do restaurante | Flutter 3.47 e Dart | `apps/waiter-mobile` |
 
-**Estado atual:** Fase 3A concluída. O menu web já tem dados mock, conversão do cardápio e tema, mas ainda não tem telas; o app Flutter só tem a tela provisória. O backend é desenvolvido em outro projeto, e as aplicações usarão dados mockados até haver contratos confirmados.
+**Estado atual:** Fase 3B concluída. O menu web já tem apresentação, destaques e os três modos de visualização, e faltam busca e detalhe do produto. O app Flutter só tem a tela provisória. O backend é desenvolvido em outro projeto, e as aplicações usarão dados mockados até haver contratos confirmados.
 
 ## Estrutura
 
@@ -25,7 +25,7 @@ docs/                  Arquitetura, plano, registro, integração e decisões
 Requisitos: Node 22, Flutter 3.47 e Android SDK. O build de iOS exige um Mac.
 
 ```bash
-# Menu digital (http://localhost:3000)
+# Menu digital: http://localhost:3000/chill-burger ou /bar-da-praca
 cd apps/menu-web
 npm install
 npm run dev
@@ -44,6 +44,12 @@ cd apps/waiter-mobile && flutter analyze && flutter test
 ```
 
 Depois de alterar `contracts/fixtures/`, rode `node scripts/sync-fixtures.mjs` na raiz.
+
+## Branches
+
+- `main`: branch de deploy. Recebe apenas o merge final de `develop`.
+- `develop`: base do desenvolvimento.
+- Branches de trabalho, como `feature/nome`: partem de `develop` e voltam para `develop` por merge.
 
 ## Documentação
 
