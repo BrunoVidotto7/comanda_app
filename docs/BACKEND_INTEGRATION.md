@@ -71,6 +71,13 @@ Pontos em que os Models não são explícitos. A confirmar com o backend.
 | Perfil do restaurante | `store` segue `IStoreConfigurationResponse`; `presentation` (logo, capa, descrição) é provisório |
 | Preço a partir de, em produtos com tamanhos | Menor preço entre os tamanhos disponíveis |
 
+## Abstrações provisórias no app
+
+| Abstração | Referência nos Models | O que falta definir |
+|:--|:--|:--|
+| `AuthRepository`, `UserSession` | Nenhuma | Autenticação, formato da sessão, usuário, perfis e vínculo com o restaurante |
+| `TableRepository.tableExists` | `ValidateTableRequest` (8.15), resposta indefinida (9.13) | Resposta da validação, faixa de números aceita e como o app acessa essa consulta |
+
 ## Regras dos Models a respeitar
 
 - O cardápio é um grafo: entidades em lista plana, identificadas por `type` + `id`, ligadas por `links`.
