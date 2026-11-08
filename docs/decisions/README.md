@@ -81,3 +81,23 @@ O app é otimizado para smartphones em uso com uma mão, então a orientação f
 ## 020. Mesa identificada apenas pelo número (2026-11-08)
 
 Os Models só definem `ValidateTableRequest`, com `tableNumber` textual, e não têm entidade mesa. `TableRepository.tableExists` reflete isso. A lista de mesas do mock é fictícia e serve para simular a validação. Zero à esquerda é ignorado no teclado, para 07 e 7 serem a mesma mesa.
+
+## 021. Leitura do cardápio repetida em Dart (2026-11-08)
+
+O app converte o grafo do contrato com as mesmas regras do `resolveMenu` da web, pois as tecnologias são diferentes e não compartilham código. Os testes usam os mesmos dados mock. Os horários de categorias usam o relógio do aparelho, que está no restaurante, e por isso o app não precisa de biblioteca de fuso horário.
+
+## 022. Valores em centavos e total apenas dos itens (2026-11-08)
+
+As contas usam inteiros para não acumular erro de arredondamento, e `formatBrl` dispensa o pacote `intl`. O resumo mostra a soma dos itens e deixa claro que não inclui impostos ou taxas, pois não há contrato confirmado para `ITotalsResponse` no app.
+
+## 023. Rascunho do pedido por mesa, em memória (2026-11-08)
+
+O garçom pode sair de uma mesa e voltar sem perder o que montou. O rascunho é apagado ao enviar o pedido ou ao trocar de usuário, e não sobrevive ao fechamento do app, pois persistir dados dependeria de uma definição de negócio.
+
+## 024. Quantidade por linha limitada a 20 (2026-11-08)
+
+O limite vem do protótipo. Os Models não definem um máximo, então ele é uma regra da interface e pode mudar.
+
+## 025. Quantidade mínima da opção vale desde o início (2026-11-08)
+
+`minChoices` é aplicado literalmente: a opção já começa com essa quantidade e não pode ficar abaixo dela. Os dados mock usam sempre zero, e a interpretação precisa de confirmação do backend.

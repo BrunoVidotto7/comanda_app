@@ -10,7 +10,7 @@ Cada etapa termina com validação, atualização do `PROJECT_LOG.md` e aprovaç
 | 3B. Menu | Apresentação, identificação, destaques, listagem, três modos | Navegador em largura mobile | Concluída |
 | 3C. Consulta | Busca, detalhe, adicionais, estados, refinamento | Fluxos e responsividade | Concluída |
 | 4A. Base app | Navegação, tema, login, tela principal, mesa | Testes de widget e execução no Android | Concluída |
-| 4B. Pedido | Catálogo, item, revisão, envio e confirmação simulados | Testes de regras e fluxo completo | Pendente |
+| 4B. Pedido | Catálogo, item, revisão, envio e confirmação simulados | Testes de regras e fluxo completo | Concluída |
 | 4C. Gestão | Mesas, comandas, cardápio, fechamento, perfis | Fluxo do pedido ao fechamento | Pendente |
 | 5. Refinamento | Testes de fluxo, erros, usabilidade, consistência dos mocks | Lista de verificação por tela | Pendente |
 | 6. Integração | Mapeamento para contratos confirmados | Somente com contratos definidos | Bloqueada pela API |

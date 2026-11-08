@@ -5,11 +5,11 @@ Este documento separa o que já existe do que está planejado. Só a seção "Es
 ## Estado atual
 
 - Monorepo com `apps/menu-web` (Next.js 16.4.5, App Router, TypeScript, sem Tailwind) e `apps/waiter-mobile` (Flutter 3.47.5, Android e iOS).
-- A web tem as rotas `/[restaurante]` (apresentação), `/[restaurante]/menu` (identificação, destaques, busca e três modos) e `/[restaurante]/menu/[produto]` (detalhe com adicionais), com telas de carregamento, erro e página não encontrada. O app Flutter tem login, proteção de rotas, tela principal com teclado de mesa e três abas, e tela da mesa vazia. As abas "Mesas abertas" e "Cardápio" são provisórias.
+- A web tem as rotas `/[restaurante]` (apresentação), `/[restaurante]/menu` (identificação, destaques, busca e três modos) e `/[restaurante]/menu/[produto]` (detalhe com adicionais), com telas de carregamento, erro e página não encontrada. O app Flutter tem login, proteção de rotas, tela principal com teclado de mesa e três abas, e o fluxo do pedido: cardápio com busca, personalização, revisão, envio simulado e confirmação. As abas "Mesas abertas" e "Cardápio" são provisórias, e os pedidos enviados ainda não aparecem na mesa.
 - A web não tem dependências além das geradas pelo projeto. O app usa `go_router`, `flutter_riverpod` e `flutter_localizations`.
 - No app, `lib/app/providers.dart` é o ponto único de troca entre mocks e implementações reais.
 - `contracts/MODELS.md` é a cópia versionada da referência de modelos.
-- `contracts/fixtures/` guarda os mocks de dois restaurantes (`chill-burger` e `bar-da-praca`) e as fotos otimizadas. `scripts/sync-fixtures.mjs` copia esses arquivos para a web, e um teste acusa cópias desatualizadas.
+- `contracts/fixtures/` guarda os mocks de dois restaurantes (`chill-burger` e `bar-da-praca`) e as fotos otimizadas. `scripts/sync-fixtures.mjs` copia esses arquivos para a web e para o app, e um teste em cada aplicação acusa cópias desatualizadas.
 - Na web, já existem:
   - `src/data/`: tipos dos Models, interface `MenuRepository`, mock e ponto único de troca em `index.ts`.
   - `src/features/menu/domain/`: `resolveMenu`, que converte o grafo do contrato na árvore usada pelas telas.
