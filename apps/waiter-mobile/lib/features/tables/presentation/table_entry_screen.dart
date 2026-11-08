@@ -5,6 +5,7 @@ import 'package:go_router/go_router.dart';
 import '../../../app/auth_redirect.dart';
 import '../../../app/providers.dart';
 import '../../../app/theme.dart';
+import '../../../core/widgets/button_spinner.dart';
 import '../../auth/presentation/session_controller.dart';
 import '../domain/table_number.dart';
 import 'table_keypad.dart';
@@ -57,11 +58,9 @@ class _TableEntryScreenState extends ConsumerState<TableEntryScreen> {
     setState(() {
       _checking = false;
       _error = error;
+      if (exists) _number = '';
     });
-    if (!exists) return;
-
-    await context.push<void>(AppRoutes.tableDetail(number));
-    if (mounted) _setNumber('');
+    if (exists) context.push<void>(AppRoutes.tableDetail(number));
   }
 
   @override
@@ -162,13 +161,7 @@ class _TableEntryScreenState extends ConsumerState<TableEntryScreen> {
                 ? FilledButton.styleFrom(minimumSize: const Size.fromHeight(56))
                 : null,
             child: _checking
-                ? const SizedBox.square(
-                    dimension: 24,
-                    child: CircularProgressIndicator(
-                      strokeWidth: 2.5,
-                      color: AppColors.white,
-                    ),
-                  )
+                ? const ButtonSpinner()
                 : Text(
                     _number.isEmpty
                         ? 'Digite o número da mesa'

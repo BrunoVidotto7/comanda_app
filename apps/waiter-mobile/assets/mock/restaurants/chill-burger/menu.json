@@ -1,0 +1,117 @@
+{
+  "root": [
+    { "id": "100", "type": "CATEGORY" },
+    { "id": "300", "type": "CATEGORY" },
+    { "id": "200", "type": "CATEGORY" }
+  ],
+  "entities": [
+    { "id": "100", "name": "Hambúrgueres", "type": "CATEGORY", "description": "Grelhados na hora, no pão brioche", "available": true, "links": [
+      { "id": "100", "type": "IMAGE" }, { "id": "1001", "type": "ITEM" }, { "id": "1003", "type": "ITEM" }, { "id": "1004", "type": "ITEM" }, { "id": "1005", "type": "ITEM" }, { "id": "1006", "type": "ITEM" }, { "id": "110", "type": "CATEGORY" }
+    ] },
+    { "id": "110", "name": "Vegetarianos", "type": "CATEGORY", "available": true, "links": [
+      { "id": "1002", "type": "ITEM" }
+    ] },
+    { "id": "300", "name": "Combos", "type": "CATEGORY", "available": true, "links": [
+      { "id": "300", "type": "IMAGE" }, { "id": "3001", "type": "COMBO_MEAL" }
+    ] },
+    { "id": "200", "name": "Bebidas", "type": "CATEGORY", "available": true, "links": [
+      { "id": "200", "type": "IMAGE" }, { "id": "2001", "type": "SIZED_ITEM" }, { "id": "2020", "type": "ITEM" }, { "id": "2021", "type": "ITEM" }, { "id": "2022", "type": "ITEM" }, { "id": "2010", "type": "ITEM" }
+    ] },
+
+    { "id": "1001", "name": "Hambúrguer Clássico", "type": "ITEM", "price": 9.50, "description": "Carne bovina, alface, tomate e molho da casa", "available": true, "plu": "1001", "internalName": "CLASSICO", "calories": "650", "allergens": ["GLUTEN", "MILK", "SESAME"], "links": [
+      { "id": "M-ING-1001", "type": "MODIFIERS" }, { "id": "M-EXTRAS", "type": "MODIFIERS" }, { "id": "1001-A", "type": "IMAGE" }, { "id": "1001-B", "type": "IMAGE" }, { "id": "TAX-STD", "type": "TAX" }, { "id": "SS-1001", "type": "SWAP_SELL" }
+    ] },
+    { "id": "1002", "name": "Hambúrguer Vegetariano", "type": "ITEM", "price": 8.95, "description": "Hambúrguer vegetal com abacate", "available": true, "plu": "1002", "calories": "520", "allergens": ["GLUTEN", "SOYA", "VEGAN"], "links": [
+      { "id": "M-EXTRAS", "type": "MODIFIERS" }, { "id": "TAX-STD", "type": "TAX" }
+    ] },
+    { "id": "1003", "name": "Hambúrguer Duplo", "type": "ITEM", "price": 11.50, "description": "Duas carnes, queijo em dobro e maionese da casa", "available": true, "plu": "1003", "calories": "980", "allergens": ["GLUTEN", "MILK", "SESAME", "EGGS"], "links": [
+      { "id": "M-EXTRAS", "type": "MODIFIERS" }, { "id": "1003", "type": "IMAGE" }, { "id": "TAX-STD", "type": "TAX" }
+    ] },
+    { "id": "1004", "name": "Cheddar Duplo", "type": "ITEM", "price": 12.90, "description": "Duas carnes cobertas com creme de cheddar", "available": true, "plu": "1004", "calories": "1040", "allergens": ["GLUTEN", "MILK"], "links": [
+      { "id": "M-EXTRAS", "type": "MODIFIERS" }, { "id": "1004", "type": "IMAGE" }, { "id": "TAX-STD", "type": "TAX" }
+    ] },
+    { "id": "1005", "name": "Bacon e Ovo", "type": "ITEM", "price": 12.50, "description": "Carne, bacon, ovo, queijo, alface e tomate", "available": true, "plu": "1005", "calories": "890", "allergens": ["GLUTEN", "MILK", "EGGS", "PORK"], "links": [
+      { "id": "M-EXTRAS", "type": "MODIFIERS" }, { "id": "1005", "type": "IMAGE" }, { "id": "TAX-STD", "type": "TAX" }
+    ] },
+    { "id": "1006", "name": "Bacon Supremo", "type": "ITEM", "price": 13.90, "description": "Carne, bacon crocante e molho cremoso de queijo", "available": false, "plu": "1006", "calories": "1120", "allergens": ["GLUTEN", "MILK", "PORK"], "links": [
+      { "id": "M-EXTRAS", "type": "MODIFIERS" }, { "id": "1006", "type": "IMAGE" }, { "id": "TAX-STD", "type": "TAX" }
+    ] },
+
+    { "id": "2001", "name": "Refrigerante", "type": "SIZED_ITEM", "price": 0, "description": "Lata gelada, escolha o tamanho", "available": true, "plu": "2001", "allergens": ["SOFT", "SUGARED"], "links": [
+      { "id": "2001-S", "type": "ITEM" }, { "id": "2001-L", "type": "ITEM" }, { "id": "2001", "type": "IMAGE" }, { "id": "TAX-STD", "type": "TAX" }
+    ] },
+    { "id": "2001-S", "name": "Pequeno", "type": "ITEM", "price": 2.50, "available": true, "plu": "2001-S", "links": [] },
+    { "id": "2001-L", "name": "Grande", "type": "ITEM", "price": 3.20, "available": true, "plu": "2001-L", "links": [] },
+    { "id": "2010", "name": "Chope", "type": "ITEM", "price": 5.20, "description": "Copo de 500 ml", "available": true, "alcoholic": true, "ageRestriction": 18, "plu": "2010", "allergens": ["BARLEY"], "deliveryFlag": 0, "pickupFlag": 1, "seatFlag": 1, "dineinFlag": 1, "takeoutFlag": 0, "links": [
+      { "id": "TAX-STD", "type": "TAX" }
+    ] },
+    { "id": "2020", "name": "Limonada com Hortelã", "type": "ITEM", "price": 6.50, "description": "Limão espremido na hora, hortelã e gelo", "available": true, "plu": "2020", "links": [
+      { "id": "2020", "type": "IMAGE" }, { "id": "TAX-STD", "type": "TAX" }
+    ] },
+    { "id": "2021", "name": "Soda de Frutas Vermelhas", "type": "ITEM", "price": 7.90, "description": "Água com gás, xarope e frutas vermelhas picadas", "available": true, "plu": "2021", "links": [
+      { "id": "2021", "type": "IMAGE" }, { "id": "TAX-STD", "type": "TAX" }
+    ] },
+    { "id": "2022", "name": "Batida de Coco", "type": "ITEM", "price": 8.50, "description": "Leite de coco, gelo e raspas de limão", "available": false, "plu": "2022", "allergens": ["MILK"], "links": [
+      { "id": "2022", "type": "IMAGE" }, { "id": "TAX-STD", "type": "TAX" }
+    ] },
+
+    { "id": "3001", "name": "Combo Hambúrguer", "type": "COMBO_MEAL", "comboMealId": 7, "price": 12.95, "description": "Qualquer hambúrguer com acompanhamento e bebida", "available": true, "plu": "3001", "calories": "1100", "links": [
+      { "id": "3001-MAIN", "type": "COMBO_MAIN" }, { "id": "3001-SIDE-1", "type": "COMBO_SIDE" }, { "id": "3001-SIDE-2", "type": "COMBO_SIDE" }, { "id": "3001", "type": "IMAGE" }, { "id": "TAX-STD", "type": "TAX" }
+    ] },
+
+    { "id": "M-ING-1001", "name": "Ingredientes", "type": "MODIFIERS", "min": 0, "max": 2, "modifierType": "INGR", "links": [
+      { "id": "I-LETTUCE", "type": "ITEM" }, { "id": "I-TOMATO", "type": "ITEM" }
+    ] },
+    { "id": "M-EXTRAS", "name": "Adicionais", "type": "MODIFIERS", "min": 0, "max": 3, "modifierType": "MODI", "links": [
+      { "id": "X-CHEESE", "type": "ITEM" }, { "id": "X-BACON", "type": "ITEM" }, { "id": "X-SAUCE", "type": "ITEM" }
+    ] },
+    { "id": "M-SAUCE", "name": "Escolha o molho", "type": "MODIFIERS", "min": 1, "max": 1, "modifierType": "MODI", "links": [
+      { "id": "S-BBQ", "type": "ITEM" }, { "id": "S-MAYO", "type": "ITEM" }
+    ] },
+    { "id": "3001-MAIN", "name": "Escolha o hambúrguer", "type": "COMBO_MAIN", "min": 1, "max": 1, "modifierType": "MODI", "links": [
+      { "id": "C-1001", "type": "ITEM" }, { "id": "C-1002", "type": "ITEM" }
+    ] },
+    { "id": "3001-SIDE-1", "name": "Escolha o acompanhamento", "type": "COMBO_SIDE", "min": 1, "max": 1, "modifierType": "MODI", "links": [
+      { "id": "C-FRIES", "type": "ITEM" }, { "id": "C-SALAD", "type": "ITEM" }
+    ] },
+    { "id": "3001-SIDE-2", "name": "Escolha a bebida", "type": "COMBO_SIDE", "min": 1, "max": 1, "modifierType": "MODI", "links": [
+      { "id": "C-COLA", "type": "ITEM" }, { "id": "C-WATER", "type": "ITEM" }
+    ] },
+
+    { "id": "I-LETTUCE", "name": "Alface", "type": "ITEM", "price": 0, "available": true, "plu": "8001", "defaultQuantity": 1, "minChoices": 0, "maxChoices": 1, "links": [] },
+    { "id": "I-TOMATO", "name": "Tomate", "type": "ITEM", "price": 0, "available": true, "plu": "8002", "defaultQuantity": 1, "minChoices": 0, "maxChoices": 1, "links": [] },
+    { "id": "X-CHEESE", "name": "Queijo extra", "type": "ITEM", "price": 1.00, "available": true, "plu": "9001", "allergens": ["MILK"], "minChoices": 0, "maxChoices": 2, "links": [] },
+    { "id": "X-BACON", "name": "Bacon", "type": "ITEM", "price": 1.50, "available": false, "plu": "9002", "allergens": ["PORK"], "minChoices": 0, "maxChoices": 1, "links": [] },
+    { "id": "X-SAUCE", "name": "Adicionar molho", "type": "ITEM", "price": 0, "available": true, "plu": "9003", "links": [
+      { "id": "M-SAUCE", "type": "MODIFIERS" }
+    ] },
+    { "id": "S-BBQ", "name": "Barbecue", "type": "ITEM", "price": 0, "available": true, "plu": "9101", "links": [] },
+    { "id": "S-MAYO", "name": "Maionese", "type": "ITEM", "price": 0, "available": true, "plu": "9102", "allergens": ["EGGS"], "links": [] },
+    { "id": "C-1001", "name": "Clássico", "type": "ITEM", "price": 0, "available": true, "plu": "1001", "links": [] },
+    { "id": "C-1002", "name": "Vegetariano", "type": "ITEM", "price": 0, "available": true, "plu": "1002", "links": [] },
+    { "id": "C-FRIES", "name": "Batata frita", "type": "ITEM", "price": 0, "available": true, "plu": "4001", "links": [] },
+    { "id": "C-SALAD", "name": "Salada", "type": "ITEM", "price": 0.50, "available": false, "plu": "4002", "links": [] },
+    { "id": "C-COLA", "name": "Refrigerante", "type": "ITEM", "price": 0, "available": true, "plu": "2001-S", "links": [] },
+    { "id": "C-WATER", "name": "Água", "type": "ITEM", "price": 0, "available": true, "plu": "5001", "links": [] },
+
+    { "id": "SS-1001", "name": "Troque por um duplo", "type": "SWAP_SELL", "links": [ { "id": "1003", "type": "ITEM" } ] },
+    { "id": "TAX-STD", "name": "Imposto padrão", "type": "TAX", "taxRates": [
+      { "id": "IMP-20", "name": "Imposto 20%", "pickupTax": 0.20, "deliveryTax": 0.20, "seatTax": 0.20, "voucherTax": 0, "bookingTax": 0.20 }
+    ], "links": [] },
+
+    { "id": "100", "name": "Hambúrgueres", "type": "IMAGE", "url": "/mock/cheddar.jpg", "altText": "Hambúrguer duplo coberto com creme de cheddar", "links": [] },
+    { "id": "300", "name": "Combos", "type": "IMAGE", "url": "/mock/classico.jpg", "altText": "Hambúrguer servido com batata frita", "links": [] },
+    { "id": "200", "name": "Bebidas", "type": "IMAGE", "url": "/mock/limonada.jpg", "altText": "Copo de limonada com hortelã", "links": [] },
+    { "id": "1001-A", "name": "Hambúrguer Clássico", "type": "IMAGE", "url": "/mock/classico.jpg", "altText": "Hambúrguer com alface, tomate e queijo", "links": [] },
+    { "id": "1001-B", "name": "Hambúrguer Clássico, outro ângulo", "type": "IMAGE", "url": "/mock/duplo.jpg", "altText": "Hambúrguer visto de perto", "links": [] },
+    { "id": "1003", "name": "Hambúrguer Duplo", "type": "IMAGE", "url": "/mock/duplo.jpg", "altText": "Hambúrguer de duas carnes com queijo e maionese", "links": [] },
+    { "id": "1004", "name": "Cheddar Duplo", "type": "IMAGE", "url": "/mock/cheddar.jpg", "altText": "Hambúrguer duplo coberto com creme de cheddar", "links": [] },
+    { "id": "1005", "name": "Bacon e Ovo", "type": "IMAGE", "url": "/mock/bacon-e-ovo.jpg", "altText": "Hambúrguer com bacon, ovo, alface e tomate", "links": [] },
+    { "id": "1006", "name": "Bacon Supremo", "type": "IMAGE", "url": "/mock/bacon-supremo.jpg", "altText": "Hambúrguer com bacon crocante e molho de queijo", "links": [] },
+    { "id": "2001", "name": "Refrigerante", "type": "IMAGE", "url": "/mock/refrigerante.jpg", "altText": "Duas latas de refrigerante sobre a mesa", "links": [] },
+    { "id": "2020", "name": "Limonada com Hortelã", "type": "IMAGE", "url": "/mock/limonada.jpg", "altText": "Copo de limonada com hortelã", "links": [] },
+    { "id": "2021", "name": "Soda de Frutas Vermelhas", "type": "IMAGE", "url": "/mock/frutas-vermelhas.jpg", "altText": "Copo de soda com frutas vermelhas picadas", "links": [] },
+    { "id": "2022", "name": "Batida de Coco", "type": "IMAGE", "url": "/mock/coco.jpg", "altText": "Dois copos de batida de coco", "links": [] },
+    { "id": "3001", "name": "Combo Hambúrguer", "type": "IMAGE", "url": "/mock/classico.jpg", "altText": "Hambúrguer servido com batata frita", "links": [] }
+  ]
+}

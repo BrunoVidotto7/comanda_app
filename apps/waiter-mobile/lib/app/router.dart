@@ -4,6 +4,10 @@ import 'package:go_router/go_router.dart';
 
 import '../features/auth/presentation/login_screen.dart';
 import '../features/auth/presentation/session_controller.dart';
+import '../features/catalog/presentation/catalog_screen.dart';
+import '../features/order/presentation/item_screen.dart';
+import '../features/order/presentation/order_sent_screen.dart';
+import '../features/order/presentation/review_screen.dart';
 import '../features/tables/presentation/table_entry_screen.dart';
 import '../features/tables/presentation/table_screen.dart';
 import 'auth_redirect.dart';
@@ -42,6 +46,40 @@ final routerProvider = Provider<GoRouter>((ref) {
                     parentNavigatorKey: rootNavigatorKey,
                     builder: (context, state) =>
                         TableScreen(number: state.pathParameters['numero']!),
+                    routes: [
+                      GoRoute(
+                        path: 'itens',
+                        parentNavigatorKey: rootNavigatorKey,
+                        builder: (context, state) => CatalogScreen(
+                          tableNumber: state.pathParameters['numero']!,
+                        ),
+                        routes: [
+                          GoRoute(
+                            path: 'produto',
+                            parentNavigatorKey: rootNavigatorKey,
+                            builder: (context, state) => ItemScreen(
+                              tableNumber: state.pathParameters['numero']!,
+                              request: state.extra! as ItemEditorRequest,
+                            ),
+                          ),
+                          GoRoute(
+                            path: 'resumo',
+                            parentNavigatorKey: rootNavigatorKey,
+                            builder: (context, state) => ReviewScreen(
+                              tableNumber: state.pathParameters['numero']!,
+                            ),
+                          ),
+                        ],
+                      ),
+                      GoRoute(
+                        path: 'enviado',
+                        parentNavigatorKey: rootNavigatorKey,
+                        builder: (context, state) => OrderSentScreen(
+                          tableNumber: state.pathParameters['numero']!,
+                          summary: state.extra! as OrderSentSummary,
+                        ),
+                      ),
+                    ],
                   ),
                 ],
               ),

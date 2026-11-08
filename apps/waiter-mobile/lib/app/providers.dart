@@ -3,6 +3,10 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../features/auth/data/mock_auth_repository.dart';
 import '../features/auth/data/mock_users.dart';
 import '../features/auth/domain/auth_repository.dart';
+import '../features/catalog/data/mock_catalog_repository.dart';
+import '../features/catalog/domain/catalog_repository.dart';
+import '../features/order/data/mock_order_repository.dart';
+import '../features/order/domain/order_repository.dart';
 import '../features/tables/data/mock_table_repository.dart';
 import '../features/tables/domain/table_repository.dart';
 
@@ -14,6 +18,14 @@ final authRepositoryProvider = Provider<AuthRepository>(
 
 final tableRepositoryProvider = Provider<TableRepository>(
   (ref) => MockTableRepository(),
+);
+
+final catalogRepositoryProvider = Provider<CatalogRepository>(
+  (ref) => MockCatalogRepository(),
+);
+
+final orderRepositoryProvider = Provider<OrderRepository>(
+  (ref) => MockOrderRepository(),
 );
 
 /// Dica exibida no login. Deve ser `null` com a autenticação real.

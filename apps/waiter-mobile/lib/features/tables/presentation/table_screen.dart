@@ -1,17 +1,23 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../../app/auth_redirect.dart';
 import '../../../app/theme.dart';
+import '../../../core/widgets/bottom_action_bar.dart';
+import '../../order/presentation/order_draft_controller.dart';
 
-/// Mesa identificada. Nesta etapa ainda não há pedidos, então toda mesa
-/// aparece vazia; os pedidos entram com as etapas 4B e 4C.
-class TableScreen extends StatelessWidget {
+/// Mesa identificada. Pedidos já enviados só aparecem aqui a partir da
+/// etapa 4C, junto com a consulta de comandas.
+class TableScreen extends ConsumerWidget {
   const TableScreen({required this.number, super.key});
 
   final String number;
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
+    final draft = ref.watch(orderDraftProvider(number));
+
     return Scaffold(
       backgroundColor: AppColors.surface,
       appBar: AppBar(
@@ -24,12 +30,17 @@ class TableScreen extends StatelessWidget {
         title: Text('Mesa $number'),
         actions: const [_StatusBadge(), SizedBox(width: 12)],
       ),
-      body: const Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          Expanded(child: _EmptyTable()),
-          _AddItemsBar(),
-        ],
+      body: const _EmptyTable(),
+      bottomNavigationBar: BottomActionBar(
+        child: FilledButton.icon(
+          onPressed: () => context.push(AppRoutes.tableItems(number)),
+          icon: const Icon(Icons.add),
+          label: Text(
+            draft.isEmpty
+                ? 'Adicionar itens'
+                : 'Continuar pedido · ${itemCountLabel(draft.itemCount)}',
+          ),
+        ),
       ),
     );
   }
@@ -98,43 +109,6 @@ class _EmptyTable extends StatelessWidget {
               style: TextStyle(fontSize: 16, color: AppColors.inkSoft),
             ),
           ],
-        ),
-      ),
-    );
-  }
-}
-
-class _AddItemsBar extends StatelessWidget {
-  const _AddItemsBar();
-
-  @override
-  Widget build(BuildContext context) {
-    return Container(
-      decoration: const BoxDecoration(
-        color: AppColors.white,
-        border: Border(top: BorderSide(color: AppColors.border)),
-      ),
-      child: SafeArea(
-        top: false,
-        child: Padding(
-          padding: const EdgeInsets.fromLTRB(16, 12, 16, 16),
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              FilledButton.icon(
-                onPressed: null,
-                icon: const Icon(Icons.add),
-                label: const Text('Adicionar itens'),
-              ),
-              const SizedBox(height: 8),
-              const Text(
-                'A seleção de produtos será construída na etapa 4B.',
-                textAlign: TextAlign.center,
-                style: TextStyle(fontSize: 14, color: AppColors.muted),
-              ),
-            ],
-          ),
         ),
       ),
     );

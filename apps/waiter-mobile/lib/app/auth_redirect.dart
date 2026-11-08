@@ -5,6 +5,10 @@ abstract final class AppRoutes {
   static const menu = '/cardapio';
 
   static String tableDetail(String number) => '$table/$number';
+  static String tableItems(String number) => '$table/$number/itens';
+  static String tableItem(String number) => '$table/$number/itens/produto';
+  static String tableReview(String number) => '$table/$number/itens/resumo';
+  static String tableSent(String number) => '$table/$number/enviado';
 }
 
 /// Devolve o destino obrigatório conforme a sessão, ou `null` para permanecer.

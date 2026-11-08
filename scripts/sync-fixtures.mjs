@@ -8,6 +8,7 @@ const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const copies = [
   ["contracts/fixtures/restaurants", "apps/menu-web/src/data/mock/fixtures/restaurants"],
   ["contracts/fixtures/images", "apps/menu-web/public/mock"],
+  ["contracts/fixtures/restaurants", "apps/waiter-mobile/assets/mock/restaurants"],
 ];
 
 for (const [source, target] of copies) {
