@@ -23,11 +23,14 @@ export interface MenuOptionGroup {
   min: number;
   max: number;
   modifierType: ModifierType;
+  /** Verdadeiro nas escolhas de um combo, em que a opção sem acréscimo já está incluída. */
+  isComboChoice: boolean;
   options: MenuOption[];
 }
 
 export interface MenuProduct {
   id: string;
+  type: "ITEM" | "SIZED_ITEM" | "COMBO_MEAL";
   name: string;
   description: string | null;
   /** Preço de consumo no local (DINEIN). */

@@ -1,11 +1,12 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
 import { useState } from "react";
 
 import type { MenuSection } from "@/features/menu/domain/browse";
 import type { MenuImage, MenuProduct } from "@/features/menu/domain/menu";
-import { formatPrice } from "@/features/menu/domain/restaurant";
+import { productPriceLabel } from "@/features/menu/domain/product-detail";
 
 import { PhotoIcon } from "./icons";
 import type { RestaurantSummary } from "./MenuBrowser";
@@ -15,9 +16,9 @@ import { RestaurantAvatar } from "./RestaurantAvatar";
 const EAGER_IMAGES = 6;
 const LONG_DESCRIPTION = 80;
 
-function priceLabel(product: MenuProduct): string {
-  const price = formatPrice(product.price);
-  return product.priceIsFrom ? `a partir de ${price}` : price;
+interface ViewProps {
+  sections: MenuSection[];
+  productHref: (product: MenuProduct) => string;
 }
 
 function ProductPhoto({ image, sizes, eager, iconSize }: { image?: MenuImage; sizes: string; eager?: boolean; iconSize: number }) {
@@ -33,7 +34,7 @@ function ProductPhoto({ image, sizes, eager, iconSize }: { image?: MenuImage; si
 
 const SoldOutOverlay = () => <span className={styles.soldOut}>Esgotado</span>;
 
-export function ProductGrid({ sections }: { sections: MenuSection[] }) {
+export function ProductGrid({ sections, productHref }: ViewProps) {
   let position = 0;
   return sections.map((section) => (
     <section key={section.id} aria-labelledby={`grade-${section.id}`}>
@@ -41,17 +42,19 @@ export function ProductGrid({ sections }: { sections: MenuSection[] }) {
       <ul className={styles.grid}>
         {section.products.map((product) => (
           <li key={product.id} className={styles.gridItem}>
-            <ProductPhoto
-              image={product.images[0]}
-              sizes="(max-width: 600px) 34vw, 200px"
-              eager={position++ < EAGER_IMAGES}
-              iconSize={26}
-            />
-            <div className={styles.gridCaption}>
-              <span className={styles.gridName}>{product.name}</span>
-              <span className={styles.gridPrice}>{priceLabel(product)}</span>
-            </div>
-            {!product.available && <SoldOutOverlay />}
+            <Link href={productHref(product)} className={styles.gridLink}>
+              <ProductPhoto
+                image={product.images[0]}
+                sizes="(max-width: 600px) 34vw, 200px"
+                eager={position++ < EAGER_IMAGES}
+                iconSize={26}
+              />
+              <div className={styles.gridCaption}>
+                <span className={styles.gridName}>{product.name}</span>
+                <span className={styles.gridPrice}>{productPriceLabel(product)}</span>
+              </div>
+              {!product.available && <SoldOutOverlay />}
+            </Link>
           </li>
         ))}
       </ul>
@@ -74,7 +77,7 @@ function FeedDescription({ text }: { text: string }) {
   );
 }
 
-export function ProductFeed({ sections, restaurant }: { sections: MenuSection[]; restaurant: RestaurantSummary }) {
+export function ProductFeed({ sections, productHref, restaurant }: ViewProps & { restaurant: RestaurantSummary }) {
   let position = 0;
   return (
     <div className={styles.feed}>
@@ -88,16 +91,21 @@ export function ProductFeed({ sections, restaurant }: { sections: MenuSection[];
                 <span className={styles.muted}>{section.name}</span>
               </span>
             </div>
-            <div className={styles.postPhoto}>
+            <Link href={productHref(product)} className={styles.postPhoto} aria-label={`Ver detalhes de ${product.name}`}>
               <ProductPhoto image={product.images[0]} sizes="(max-width: 600px) 100vw, 600px" eager={position++ < 2} iconSize={40} />
               {!product.available && <SoldOutOverlay />}
-            </div>
+            </Link>
             <div className={styles.postBody}>
               <div className={styles.postTitle}>
                 <h2>{product.name}</h2>
-                <span className={styles.price}>{product.available ? priceLabel(product) : "Esgotado"}</span>
+                <span className={product.available ? styles.price : styles.soldOutLabel}>
+                  {product.available ? productPriceLabel(product) : "Esgotado"}
+                </span>
               </div>
               {product.description && <FeedDescription text={product.description} />}
+              <Link href={productHref(product)} className={styles.detailsLink}>
+                {product.groups.length > 0 ? "Ver adicionais e detalhes" : "Ver detalhes"}
+              </Link>
             </div>
           </article>
         )),
@@ -106,7 +114,7 @@ export function ProductFeed({ sections, restaurant }: { sections: MenuSection[];
   );
 }
 
-export function ProductList({ sections }: { sections: MenuSection[] }) {
+export function ProductList({ sections, productHref }: ViewProps) {
   let position = 0;
   return sections.map((section) => (
     <section key={section.id} aria-labelledby={`lista-${section.id}`}>
@@ -114,16 +122,18 @@ export function ProductList({ sections }: { sections: MenuSection[] }) {
       <ul className={styles.list}>
         {section.products.map((product) => (
           <li key={product.id} className={styles.listItem}>
-            <div className={styles.listPhoto}>
-              <ProductPhoto image={product.images[0]} sizes="72px" eager={position++ < EAGER_IMAGES} iconSize={22} />
-            </div>
-            <div className={styles.listBody}>
-              <h3>{product.name}</h3>
-              {product.description && <p className={styles.listDescription}>{product.description}</p>}
-              <span className={product.available ? styles.price : styles.soldOutLabel}>
-                {product.available ? priceLabel(product) : "Esgotado"}
-              </span>
-            </div>
+            <Link href={productHref(product)} className={styles.listLink}>
+              <div className={styles.listPhoto}>
+                <ProductPhoto image={product.images[0]} sizes="72px" eager={position++ < EAGER_IMAGES} iconSize={22} />
+              </div>
+              <div className={styles.listBody}>
+                <h3>{product.name}</h3>
+                {product.description && <p className={styles.listDescription}>{product.description}</p>}
+                <span className={product.available ? styles.price : styles.soldOutLabel}>
+                  {product.available ? productPriceLabel(product) : "Esgotado"}
+                </span>
+              </div>
+            </Link>
           </li>
         ))}
       </ul>

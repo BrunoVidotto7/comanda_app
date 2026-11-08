@@ -6,6 +6,7 @@ import type { Menu, MenuCategory, MenuProduct } from "./menu.ts";
 
 const product = (id: string): MenuProduct => ({
   id,
+  type: "ITEM",
   name: id,
   description: null,
   price: 1,

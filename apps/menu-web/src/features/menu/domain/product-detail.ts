@@ -1,0 +1,42 @@
+import type { Menu, MenuCategory, MenuOption, MenuOptionGroup, MenuProduct } from "./menu.ts";
+import { formatPrice } from "./restaurant.ts";
+
+/** Identifica o produto na URL. O contrato identifica entidades por tipo e id juntos. */
+export const productSlug = (product: Pick<MenuProduct, "id" | "type">) =>
+  `${product.type.toLowerCase()}-${product.id}`;
+
+function findInCategory(category: MenuCategory, slug: string): { product: MenuProduct; categoryName: string } | null {
+  const product = category.products.find((p) => productSlug(p) === slug);
+  if (product) return { product, categoryName: category.name };
+  for (const subcategory of category.subcategories) {
+    const found = findInCategory(subcategory, slug);
+    if (found) return found;
+  }
+  return null;
+}
+
+export function findProduct(menu: Menu, slug: string): { product: MenuProduct; categoryName: string | null } | null {
+  for (const category of menu.categories) {
+    const found = findInCategory(category, slug);
+    if (found) return found;
+  }
+  const loose = menu.looseProducts.find((p) => productSlug(p) === slug);
+  return loose ? { product: loose, categoryName: null } : null;
+}
+
+export function productPriceLabel(product: MenuProduct): string {
+  const price = formatPrice(product.price);
+  return product.priceIsFrom ? `a partir de ${price}` : price;
+}
+
+export function groupHint(group: MenuOptionGroup): string {
+  if (group.min === group.max) return `escolha ${group.min}`;
+  return group.min > 0 ? `de ${group.min} a ${group.max}` : `até ${group.max}`;
+}
+
+export function optionPriceLabel(option: MenuOption, group: MenuOptionGroup): string {
+  if (!option.available) return "Esgotado";
+  if (group.modifierType === "SIZE") return formatPrice(option.extraPrice);
+  if (option.extraPrice === 0) return group.isComboChoice ? "incluso" : "grátis";
+  return `+ ${formatPrice(option.extraPrice)}`;
+}
