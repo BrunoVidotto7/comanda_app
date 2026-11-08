@@ -14,6 +14,8 @@ abstract final class AppColors {
   static const borderStrong = Color(0xFFD4D4D8);
   static const soldOutBackground = Color(0xFFFEF3C7);
   static const soldOutText = Color(0xFF92400E);
+  static const openBackground = Color(0xFFDCFCE7);
+  static const openText = Color(0xFF166534);
 }
 
 ThemeData buildAppTheme() {
@@ -46,6 +48,16 @@ ThemeData buildAppTheme() {
         minimumSize: const Size.fromHeight(64),
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
         textStyle: const TextStyle(fontSize: 19, fontWeight: FontWeight.w700),
+      ),
+    ),
+    outlinedButtonTheme: OutlinedButtonThemeData(
+      style: OutlinedButton.styleFrom(
+        foregroundColor: AppColors.ink,
+        backgroundColor: AppColors.white,
+        minimumSize: const Size.fromHeight(56),
+        side: const BorderSide(color: AppColors.ink, width: 2),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
+        textStyle: const TextStyle(fontSize: 17, fontWeight: FontWeight.w700),
       ),
     ),
     inputDecorationTheme: InputDecorationTheme(

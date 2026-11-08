@@ -101,9 +101,20 @@ class OrderSentScreen extends StatelessWidget {
                 ),
                 Padding(
                   padding: const EdgeInsets.all(16),
-                  child: FilledButton(
-                    onPressed: () => context.go(AppRoutes.table),
-                    child: const Text('Nova mesa'),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    spacing: 12,
+                    children: [
+                      FilledButton(
+                        onPressed: () => context.go(AppRoutes.table),
+                        child: const Text('Nova mesa'),
+                      ),
+                      OutlinedButton(
+                        onPressed: () =>
+                            context.go(AppRoutes.tableDetail(tableNumber)),
+                        child: Text('Ver comanda da mesa $tableNumber'),
+                      ),
+                    ],
                   ),
                 ),
               ],

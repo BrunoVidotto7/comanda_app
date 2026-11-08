@@ -101,3 +101,19 @@ O limite vem do protótipo. Os Models não definem um máximo, então ele é uma
 ## 025. Quantidade mínima da opção vale desde o início (2026-11-08)
 
 `minChoices` é aplicado literalmente: a opção já começa com essa quantidade e não pode ficar abaixo dela. Os dados mock usam sempre zero, e a interpretação precisa de confirmação do backend.
+
+## 026. Comandas mock alimentadas pelo envio de pedidos (2026-11-08)
+
+Os mocks de pedido e de comanda compartilham a memória `MockCheckStore`, para o fluxo ser coerente do envio ao fechamento. Ela começa com comandas fictícias e reinicia junto com o app. Novos pedidos entram na comanda já aberta, em lista única.
+
+## 027. Fechamento sem pagamento (2026-11-08)
+
+Segue a decisão de permitir o fechamento no app e no caixa, que substitui o aviso do protótipo de que ele só ocorre no caixa. O app confere o consumo, confirma e informa que não registra forma de pagamento. Itens ainda não enviados da mesa são descartados, com aviso antes da confirmação.
+
+## 028. Perfis preparados, sem matriz de permissões (2026-11-08)
+
+A sessão traz o perfil, garçom ou caixa, e `canPerform` centraliza a verificação. Na V1, ela libera tudo e só o fechamento passa por ela, pois as regras por perfil não foram definidas.
+
+## 029. Origem da comanda em vez do nome do garçom (2026-11-08)
+
+A lista mostra todas as comandas do restaurante e indica "App" ou "Caixa" por `isOpenedByPosEmployee`, como no protótipo. O nome de quem atende não aparece porque os Models só têm `employeeId`.

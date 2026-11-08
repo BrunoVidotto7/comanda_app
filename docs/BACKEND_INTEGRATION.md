@@ -79,6 +79,8 @@ Pontos em que os Models não são explícitos. A confirmar com o backend.
 | `TableRepository.tableExists` | `ValidateTableRequest` (8.15), resposta indefinida (9.13) | Resposta da validação, faixa de números aceita e como o app acessa essa consulta |
 | `CatalogRepository.getCatalog` | `IMenuResponse` (seção 5), lido por `PosMenuDto` | Como o app recebe o cardápio e o identificador do restaurante |
 | `OrderRepository.submitOrder`, `SubmittedOrder` | `SubmitOrderRequest` (8.12), `ISubmitOrderResponse` (9.5) | Contrato de envio, número da mesa no pedido e inclusão em comanda já aberta |
+| `CheckRepository`, `TableCheck` | `IPosCheck` (9.7), `ICheckItem` (9.1), `GetCheckRequest` e `PayCheckRequest` (8.14) | Como o app lista e lê comandas, número da mesa na comanda e fechamento sem pagamento |
+| `UserRole`, `canPerform` | Nenhuma | Perfis e matriz de permissões |
 
 Correspondência prevista para o envio real, ainda sem implementação: cada `OrderLine` vira um `OrderItem`, e cada opção vira uma linha em `modifiers`, ligada por `uniqueId` e `parentId`. A observação corresponde a `specialNotes`.
 

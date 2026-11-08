@@ -5,6 +5,9 @@ import 'package:go_router/go_router.dart';
 import '../features/auth/presentation/login_screen.dart';
 import '../features/auth/presentation/session_controller.dart';
 import '../features/catalog/presentation/catalog_screen.dart';
+import '../features/catalog/presentation/menu_consult_screen.dart';
+import '../features/checks/presentation/close_check_screen.dart';
+import '../features/checks/presentation/open_tables_screen.dart';
 import '../features/order/presentation/item_screen.dart';
 import '../features/order/presentation/order_sent_screen.dart';
 import '../features/order/presentation/review_screen.dart';
@@ -12,7 +15,6 @@ import '../features/tables/presentation/table_entry_screen.dart';
 import '../features/tables/presentation/table_screen.dart';
 import 'auth_redirect.dart';
 import 'main_shell.dart';
-import 'pending_tab_screen.dart';
 
 final routerProvider = Provider<GoRouter>((ref) {
   final rootNavigatorKey = GlobalKey<NavigatorState>();
@@ -72,6 +74,13 @@ final routerProvider = Provider<GoRouter>((ref) {
                         ],
                       ),
                       GoRoute(
+                        path: 'fechar',
+                        parentNavigatorKey: rootNavigatorKey,
+                        builder: (context, state) => CloseCheckScreen(
+                          tableNumber: state.pathParameters['numero']!,
+                        ),
+                      ),
+                      GoRoute(
                         path: 'enviado',
                         parentNavigatorKey: rootNavigatorKey,
                         builder: (context, state) => OrderSentScreen(
@@ -89,8 +98,7 @@ final routerProvider = Provider<GoRouter>((ref) {
             routes: [
               GoRoute(
                 path: AppRoutes.openTables,
-                builder: (context, state) =>
-                    const PendingTabScreen(title: 'Mesas abertas'),
+                builder: (context, state) => const OpenTablesScreen(),
               ),
             ],
           ),
@@ -98,8 +106,7 @@ final routerProvider = Provider<GoRouter>((ref) {
             routes: [
               GoRoute(
                 path: AppRoutes.menu,
-                builder: (context, state) =>
-                    const PendingTabScreen(title: 'Cardápio'),
+                builder: (context, state) => const MenuConsultScreen(),
               ),
             ],
           ),

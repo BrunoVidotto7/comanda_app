@@ -7,6 +7,8 @@ import '../../../app/providers.dart';
 import '../../../app/theme.dart';
 import '../../../core/money.dart';
 import '../../../core/widgets/bottom_action_bar.dart';
+import '../../../core/widgets/load_error_view.dart';
+import '../../../core/widgets/search_field.dart';
 import '../../../core/widgets/sold_out_badge.dart';
 import '../../auth/presentation/session_controller.dart';
 import '../../order/domain/item_configuration.dart';
@@ -14,6 +16,7 @@ import '../../order/presentation/item_screen.dart';
 import '../../order/presentation/order_draft_controller.dart';
 import '../domain/catalog.dart';
 import '../domain/catalog_search.dart';
+import 'catalog_widgets.dart';
 
 final catalogProvider = FutureProvider.autoDispose<Catalog>((ref) {
   final session = ref.watch(sessionProvider);
@@ -85,7 +88,9 @@ class _CatalogScreenState extends ConsumerState<CatalogScreen> {
             preferredSize: const Size.fromHeight(72),
             child: Padding(
               padding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
-              child: _SearchField(
+              child: SearchField(
+                fieldKey: const Key('catalog-search'),
+                hint: 'Nome ou código do prato',
                 controller: _search,
                 onChanged: () => setState(() {}),
               ),
@@ -95,8 +100,10 @@ class _CatalogScreenState extends ConsumerState<CatalogScreen> {
         body: catalog.when(
           skipLoadingOnRefresh: false,
           loading: () => const Center(child: CircularProgressIndicator()),
-          error: (_, _) =>
-              _LoadError(onRetry: () => ref.invalidate(catalogProvider)),
+          error: (_, _) => LoadErrorView(
+            message: 'Não foi possível carregar o cardápio.',
+            onRetry: () => ref.invalidate(catalogProvider),
+          ),
           data: (data) => _ProductList(
             sections: searchCatalog(data, _search.text),
             isSearching: _search.text.trim().isNotEmpty,
@@ -113,84 +120,6 @@ class _CatalogScreenState extends ConsumerState<CatalogScreen> {
                       context.push(AppRoutes.tableReview(widget.tableNumber)),
                 ),
               ),
-      ),
-    );
-  }
-}
-
-class _SearchField extends StatelessWidget {
-  const _SearchField({required this.controller, required this.onChanged});
-
-  final TextEditingController controller;
-  final VoidCallback onChanged;
-
-  @override
-  Widget build(BuildContext context) {
-    final border = OutlineInputBorder(
-      borderRadius: BorderRadius.circular(14),
-      borderSide: BorderSide.none,
-    );
-    return TextField(
-      key: const Key('catalog-search'),
-      controller: controller,
-      onChanged: (_) => onChanged(),
-      textInputAction: TextInputAction.search,
-      autocorrect: false,
-      style: const TextStyle(
-        fontSize: 18,
-        fontWeight: FontWeight.w500,
-        color: AppColors.ink,
-      ),
-      decoration: InputDecoration(
-        filled: true,
-        fillColor: AppColors.white,
-        hintText: 'Nome ou código do prato',
-        contentPadding: const EdgeInsets.symmetric(vertical: 16),
-        prefixIcon: const Icon(Icons.search, color: AppColors.muted),
-        suffixIcon: controller.text.isEmpty
-            ? null
-            : IconButton(
-                icon: const Icon(Icons.close, color: AppColors.muted),
-                tooltip: 'Limpar busca',
-                onPressed: () {
-                  controller.clear();
-                  onChanged();
-                },
-              ),
-        border: border,
-        enabledBorder: border,
-        focusedBorder: border,
-      ),
-    );
-  }
-}
-
-class _LoadError extends StatelessWidget {
-  const _LoadError({required this.onRetry});
-
-  final VoidCallback onRetry;
-
-  @override
-  Widget build(BuildContext context) {
-    return Center(
-      child: Padding(
-        padding: const EdgeInsets.all(32),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            const Text(
-              'Não foi possível carregar o cardápio.',
-              textAlign: TextAlign.center,
-              style: TextStyle(fontSize: 18, fontWeight: FontWeight.w600),
-            ),
-            const SizedBox(height: 20),
-            FilledButton(
-              onPressed: onRetry,
-              child: const Text('Tentar novamente'),
-            ),
-          ],
-        ),
       ),
     );
   }
@@ -241,37 +170,13 @@ class _ProductList extends StatelessWidget {
       ),
       itemCount: rows.length,
       itemBuilder: (context, index) => switch (rows[index]) {
-        final String title => _SectionTitle(title),
+        final String title => CatalogSectionTitle(title),
         final CatalogProduct product => _ProductTile(
           product: product,
           onTap: () => onSelect(product),
         ),
         _ => const SizedBox.shrink(),
       },
-    );
-  }
-}
-
-class _SectionTitle extends StatelessWidget {
-  const _SectionTitle(this.title);
-
-  final String title;
-
-  @override
-  Widget build(BuildContext context) {
-    return Padding(
-      padding: const EdgeInsets.only(top: 16, bottom: 4),
-      child: Semantics(
-        header: true,
-        child: Text(
-          title,
-          style: const TextStyle(
-            fontSize: 15,
-            fontWeight: FontWeight.w700,
-            color: AppColors.muted,
-          ),
-        ),
-      ),
     );
   }
 }
@@ -297,7 +202,7 @@ class _ProductTile extends StatelessWidget {
         child: Row(
           spacing: 12,
           children: [
-            if (product.plu != null) _CodeChip(product.plu!),
+            if (product.plu != null) CatalogCodeChip(product.plu!),
             Expanded(
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
@@ -326,34 +231,6 @@ class _ProductTile extends StatelessWidget {
             else
               const SoldOutBadge(),
           ],
-        ),
-      ),
-    );
-  }
-}
-
-class _CodeChip extends StatelessWidget {
-  const _CodeChip(this.code);
-
-  final String code;
-
-  @override
-  Widget build(BuildContext context) {
-    return Container(
-      constraints: const BoxConstraints(minWidth: 52),
-      height: 32,
-      padding: const EdgeInsets.symmetric(horizontal: 8),
-      alignment: Alignment.center,
-      decoration: BoxDecoration(
-        color: AppColors.surface,
-        borderRadius: BorderRadius.circular(8),
-      ),
-      child: Text(
-        code,
-        style: const TextStyle(
-          fontSize: 14,
-          fontWeight: FontWeight.w700,
-          color: AppColors.inkSoft,
         ),
       ),
     );

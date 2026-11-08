@@ -7,6 +7,8 @@ import 'package:waiter_mobile/features/auth/data/mock_auth_repository.dart';
 import 'package:waiter_mobile/features/catalog/data/mock_catalog_repository.dart';
 import 'package:waiter_mobile/features/catalog/domain/catalog.dart';
 import 'package:waiter_mobile/features/catalog/domain/catalog_repository.dart';
+import 'package:waiter_mobile/features/checks/data/mock_check_repository.dart';
+import 'package:waiter_mobile/features/checks/data/mock_check_store.dart';
 import 'package:waiter_mobile/features/order/data/mock_order_repository.dart';
 import 'package:waiter_mobile/features/order/domain/order_draft.dart';
 import 'package:waiter_mobile/features/order/domain/order_repository.dart';
@@ -51,6 +53,7 @@ Future<void> _pumpApp(
   tester.view.physicalSize = size;
   tester.view.devicePixelRatio = 1;
   addTearDown(tester.view.reset);
+  final store = MockCheckStore();
 
   await tester.pumpWidget(
     ProviderScope(
@@ -65,7 +68,10 @@ Future<void> _pumpApp(
           catalog ?? _catalogRepository,
         ),
         orderRepositoryProvider.overrideWithValue(
-          orders ?? MockOrderRepository(delay: Duration.zero),
+          orders ?? MockOrderRepository(store: store, delay: Duration.zero),
+        ),
+        checkRepositoryProvider.overrideWithValue(
+          MockCheckRepository(store: store, delay: Duration.zero),
         ),
       ],
       child: const ComandaApp(),
@@ -430,6 +436,8 @@ void main() {
       await tester.pumpAndSettle();
 
       expect(find.text('9000'), findsOneWidget);
+      await tester.tap(find.text('Nova mesa'));
+      await tester.pumpAndSettle();
     });
   });
 

@@ -6,6 +6,9 @@ import 'package:waiter_mobile/app/providers.dart';
 import 'package:waiter_mobile/features/auth/data/mock_auth_repository.dart';
 import 'package:waiter_mobile/features/auth/domain/auth_repository.dart';
 import 'package:waiter_mobile/features/auth/domain/user_session.dart';
+import 'package:waiter_mobile/features/catalog/data/mock_catalog_repository.dart';
+import 'package:waiter_mobile/features/checks/data/mock_check_repository.dart';
+import 'package:waiter_mobile/features/checks/data/mock_check_store.dart';
 import 'package:waiter_mobile/features/tables/data/mock_table_repository.dart';
 import 'package:waiter_mobile/features/tables/domain/table_repository.dart';
 
@@ -41,6 +44,12 @@ Future<void> _pumpApp(
         ),
         tableRepositoryProvider.overrideWithValue(
           tables ?? MockTableRepository(delay: Duration.zero),
+        ),
+        checkRepositoryProvider.overrideWithValue(
+          MockCheckRepository(store: MockCheckStore(), delay: Duration.zero),
+        ),
+        catalogRepositoryProvider.overrideWithValue(
+          MockCatalogRepository(delay: Duration.zero),
         ),
       ],
       child: const ComandaApp(),
@@ -138,11 +147,11 @@ void main() {
 
       await tester.tap(find.text('Mesas abertas'));
       await tester.pumpAndSettle();
-      expect(find.textContaining('etapa 4C'), findsOneWidget);
+      expect(find.text('3 mesas'), findsOneWidget);
 
       await tester.tap(find.text('Cardápio'));
       await tester.pumpAndSettle();
-      expect(find.textContaining('etapa 4C'), findsOneWidget);
+      expect(find.text('só consulta'), findsOneWidget);
 
       await tester.tap(find.text('Mesa'));
       await tester.pumpAndSettle();

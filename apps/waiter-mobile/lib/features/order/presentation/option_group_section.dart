@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
 
 import '../../../app/theme.dart';
-import '../../../core/money.dart';
 import '../../../core/widgets/quantity_stepper.dart';
 import '../../../core/widgets/sold_out_badge.dart';
 import '../../catalog/domain/catalog.dart';
+import '../../catalog/domain/catalog_search.dart';
 import '../domain/item_configuration.dart';
 
 typedef OptionChanged = void Function(
@@ -13,18 +13,6 @@ typedef OptionChanged = void Function(
   CatalogOption option,
   int quantity,
 );
-
-String _groupHint(CatalogGroup group) {
-  if (group.kind == ModifierKind.ingredient) return 'toque para retirar';
-  if (group.min == group.max) return 'escolha ${group.min}';
-  return group.min > 0 ? 'de ${group.min} a ${group.max}' : 'até ${group.max}';
-}
-
-String _priceLabel(CatalogGroup group, CatalogOption option) {
-  if (group.kind == ModifierKind.size) return formatBrl(option.priceCents);
-  if (option.priceCents == 0) return group.isComboChoice ? 'incluso' : 'grátis';
-  return '+ ${formatBrl(option.priceCents)}';
-}
 
 /// Um grupo de opções, com os grupos aninhados das opções escolhidas.
 class OptionGroupSection extends StatelessWidget {
@@ -60,7 +48,7 @@ class OptionGroupSection extends StatelessWidget {
               ),
             ),
             Text(
-              _groupHint(group),
+              optionGroupHint(group),
               style: const TextStyle(fontSize: 13, color: AppColors.muted),
             ),
           ],
@@ -91,7 +79,7 @@ class OptionGroupSection extends StatelessWidget {
     return [
       _OptionRow(
         option: option,
-        subtitle: _priceLabel(group, option),
+        subtitle: optionPriceLabel(group, option),
         trailing: _trailing(option, picked),
         onTap: _rowTap(option, picked),
       ),

@@ -5,7 +5,7 @@ Este documento separa o que já existe do que está planejado. Só a seção "Es
 ## Estado atual
 
 - Monorepo com `apps/menu-web` (Next.js 16.4.5, App Router, TypeScript, sem Tailwind) e `apps/waiter-mobile` (Flutter 3.47.5, Android e iOS).
-- A web tem as rotas `/[restaurante]` (apresentação), `/[restaurante]/menu` (identificação, destaques, busca e três modos) e `/[restaurante]/menu/[produto]` (detalhe com adicionais), com telas de carregamento, erro e página não encontrada. O app Flutter tem login, proteção de rotas, tela principal com teclado de mesa e três abas, e o fluxo do pedido: cardápio com busca, personalização, revisão, envio simulado e confirmação. As abas "Mesas abertas" e "Cardápio" são provisórias, e os pedidos enviados ainda não aparecem na mesa.
+- A web tem as rotas `/[restaurante]` (apresentação), `/[restaurante]/menu` (identificação, destaques, busca e três modos) e `/[restaurante]/menu/[produto]` (detalhe com adicionais), com telas de carregamento, erro e página não encontrada. O app Flutter tem login, proteção de rotas, tela principal com teclado de mesa e três abas, o fluxo do pedido (cardápio com busca, personalização, revisão, envio simulado e confirmação), mesas abertas, comanda da mesa, fechamento e cardápio para consulta.
 - A web não tem dependências além das geradas pelo projeto. O app usa `go_router`, `flutter_riverpod` e `flutter_localizations`.
 - No app, `lib/app/providers.dart` é o ponto único de troca entre mocks e implementações reais.
 - `contracts/MODELS.md` é a cópia versionada da referência de modelos.
@@ -64,4 +64,4 @@ lib/
    └─ presentation/     Telas e estado
 ```
 
-Perfis: a sessão carrega o perfil do usuário, e existe um único ponto de verificação de acesso, que libera tudo na V1. Nenhuma matriz de permissões será criada sem definição.
+Perfis: a sessão carrega o perfil do usuário, e `canPerform` em `features/auth/domain/access_policy.dart` é o único ponto de verificação de acesso, que libera tudo na V1. Nenhuma matriz de permissões será criada sem definição.

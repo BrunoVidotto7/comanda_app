@@ -7,7 +7,8 @@ class MockUser {
   final UserSession session;
 }
 
-/// Contas de demonstração, uma por restaurante, para comprovar o isolamento.
+/// Contas de demonstração: garçom e caixa em um restaurante, e um garçom em
+/// outro para comprovar o isolamento.
 const Map<String, MockUser> mockUsers = {
   'garcom': MockUser(
     password: '1234',
@@ -16,6 +17,17 @@ const Map<String, MockUser> mockUsers = {
       displayName: 'Garçom de demonstração',
       restaurantId: 'chill-burger',
       restaurantName: 'Chill Burger',
+      role: UserRole.waiter,
+    ),
+  ),
+  'caixa': MockUser(
+    password: '1234',
+    session: UserSession(
+      userId: 'demo-3',
+      displayName: 'Caixa de demonstração',
+      restaurantId: 'chill-burger',
+      restaurantName: 'Chill Burger',
+      role: UserRole.cashier,
     ),
   ),
   'garcom.praca': MockUser(
@@ -25,8 +37,10 @@ const Map<String, MockUser> mockUsers = {
       displayName: 'Garçom de demonstração',
       restaurantId: 'bar-da-praca',
       restaurantName: 'Bar da Praça',
+      role: UserRole.waiter,
     ),
   ),
 };
 
-const String mockLoginHint = 'Demonstração: usuário garcom, senha 1234';
+const String mockLoginHint =
+    'Demonstração: usuário garcom ou caixa, senha 1234';
