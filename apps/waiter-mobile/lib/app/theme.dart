@@ -11,6 +11,9 @@ abstract final class AppColors {
   static const border = Color(0xFFE4E4E7);
   static const surface = Color(0xFFF4F4F5);
   static const white = Color(0xFFFFFFFF);
+  static const borderStrong = Color(0xFFD4D4D8);
+  static const soldOutBackground = Color(0xFFFEF3C7);
+  static const soldOutText = Color(0xFF92400E);
 }
 
 ThemeData buildAppTheme() {

@@ -77,6 +77,16 @@ Pontos em que os Models não são explícitos. A confirmar com o backend.
 |:--|:--|:--|
 | `AuthRepository`, `UserSession` | Nenhuma | Autenticação, formato da sessão, usuário, perfis e vínculo com o restaurante |
 | `TableRepository.tableExists` | `ValidateTableRequest` (8.15), resposta indefinida (9.13) | Resposta da validação, faixa de números aceita e como o app acessa essa consulta |
+| `CatalogRepository.getCatalog` | `IMenuResponse` (seção 5), lido por `PosMenuDto` | Como o app recebe o cardápio e o identificador do restaurante |
+| `OrderRepository.submitOrder`, `SubmittedOrder` | `SubmitOrderRequest` (8.12), `ISubmitOrderResponse` (9.5) | Contrato de envio, número da mesa no pedido e inclusão em comanda já aberta |
+
+Correspondência prevista para o envio real, ainda sem implementação: cada `OrderLine` vira um `OrderItem`, e cada opção vira uma linha em `modifiers`, ligada por `uniqueId` e `parentId`. A observação corresponde a `specialNotes`.
+
+Pontos sem definição, além das lacunas já listadas:
+
+- Retirada de ingrediente: o app registra "sem Tomate" no pedido, mas os Models não dizem como isso chega em `OrderItem`.
+- `minChoices`: o app trata como quantidade mínima desde o início (decisão 025).
+- Total do pedido: o app soma os itens, sem consultar `ITotalsResponse`.
 
 ## Regras dos Models a respeitar
 

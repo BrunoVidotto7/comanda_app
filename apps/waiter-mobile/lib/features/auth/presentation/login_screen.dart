@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../app/providers.dart';
 import '../../../app/theme.dart';
+import '../../../core/widgets/button_spinner.dart';
 import '../domain/auth_repository.dart';
 import 'session_controller.dart';
 
@@ -134,15 +135,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
         const SizedBox(height: 24),
         FilledButton(
           onPressed: _submit,
-          child: _submitting
-              ? const SizedBox.square(
-                  dimension: 24,
-                  child: CircularProgressIndicator(
-                    strokeWidth: 2.5,
-                    color: AppColors.white,
-                  ),
-                )
-              : const Text('Entrar'),
+          child: _submitting ? const ButtonSpinner() : const Text('Entrar'),
         ),
         const SizedBox(height: 12),
         const Text(

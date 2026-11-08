@@ -1,0 +1,13 @@
+{
+  "store": {
+    "locationName": "Bar da Praça",
+    "liveFlag": 1,
+    "hours": []
+  },
+  "presentation": {
+    "tagline": null,
+    "logoUrl": null,
+    "coverUrl": null,
+    "timeZone": "America/Sao_Paulo"
+  }
+}
