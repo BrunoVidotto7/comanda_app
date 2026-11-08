@@ -5,7 +5,7 @@ Este documento separa o que já existe do que está planejado. Só a seção "Es
 ## Estado atual
 
 - Monorepo com `apps/menu-web` (Next.js 16.4.5, App Router, TypeScript, sem Tailwind) e `apps/waiter-mobile` (Flutter 3.47.5, Android e iOS).
-- A web tem as rotas `/[restaurante]` (apresentação) e `/[restaurante]/menu` (identificação, destaques e três modos). O app Flutter tem apenas uma tela provisória.
+- A web tem as rotas `/[restaurante]` (apresentação), `/[restaurante]/menu` (identificação, destaques, busca e três modos) e `/[restaurante]/menu/[produto]` (detalhe com adicionais), com telas de carregamento, erro e página não encontrada. O app Flutter tem apenas uma tela provisória.
 - Não há dependências além das geradas pelos próprios projetos.
 - `contracts/MODELS.md` é a cópia versionada da referência de modelos.
 - `contracts/fixtures/` guarda os mocks de dois restaurantes (`chill-burger` e `bar-da-praca`) e as fotos otimizadas. `scripts/sync-fixtures.mjs` copia esses arquivos para a web, e um teste acusa cópias desatualizadas.
@@ -49,7 +49,7 @@ src/
 └─ styles/              Tokens de tema
 ```
 
-Categoria e modo de visualização ficam na URL (`categoria` e `modo`), e a busca seguirá o mesmo caminho. A página carrega os dados no servidor e entrega o cardápio pronto ao componente `MenuBrowser`, que troca filtros e modos no navegador, sem nova consulta.
+Categoria, modo de visualização e busca ficam na URL (`categoria`, `modo` e `busca`). O detalhe do produto é identificado por tipo e id (por exemplo, `item-1001`), como o contrato exige. A página carrega os dados no servidor e entrega o cardápio pronto ao componente `MenuBrowser`, que troca filtros e modos no navegador, sem nova consulta.
 
 ## Organização planejada: waiter-mobile
 

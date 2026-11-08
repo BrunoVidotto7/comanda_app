@@ -7,7 +7,7 @@ Sistema de gerenciamento para vários restaurantes (nome provisório), composto 
 | Menu digital | Cliente, via QR Code | Next.js 16 e TypeScript | `apps/menu-web` |
 | App do garçom e do caixa | Equipe do restaurante | Flutter 3.47 e Dart | `apps/waiter-mobile` |
 
-**Estado atual:** Fase 3B concluída. O menu web já tem apresentação, destaques e os três modos de visualização, e faltam busca e detalhe do produto. O app Flutter só tem a tela provisória. O backend é desenvolvido em outro projeto, e as aplicações usarão dados mockados até haver contratos confirmados.
+**Estado atual:** Fase 3 concluída. O menu web está completo com dados mock; a próxima etapa é o app Flutter, que só tem a tela provisória. O backend é desenvolvido em outro projeto, e as aplicações usarão dados mockados até haver contratos confirmados.
 
 ## Estrutura
 

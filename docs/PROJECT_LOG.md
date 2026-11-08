@@ -144,3 +144,40 @@
 **Pendências para a Fase 3C:** busca, detalhe do produto, adicionais, estados de carregamento e erro, e página 404 em português. Por enquanto, tocar em um produto não abre nada.
 
 **Commit:** registrada na branch `feature/menu-telas-principais`, integrada a `develop`, seguindo o fluxo definido na decisão 014.
+
+## 2026-11-08 — Fase 3C: busca, detalhe e estados
+
+**Etapa:** conclusão da aplicação do cliente.
+
+**Arquivos criados:**
+- `apps/menu-web/src/app/[restaurante]/menu/[produto]/`: `page.tsx` e `loading.tsx`
+- `apps/menu-web/src/app/[restaurante]/`: `loading.tsx`, `error.tsx`, `menu/loading.tsx`
+- `apps/menu-web/src/app/not-found.tsx`
+- `apps/menu-web/src/features/menu/`: `load-menu.ts`, `domain/search.ts`, `domain/product-detail.ts` e testes
+- `apps/menu-web/src/features/menu/components/`: `SearchBox`, `ProductDetail`, `ImageCarousel`, `BackLink`, `Skeletons` e estilos
+
+**Arquivos modificados:** `MenuBrowser`, `ProductViews`, `menu.ts`, `resolve-menu.ts`, `icons.tsx`, `menu.module.css`, a página do menu e a documentação.
+
+**Funcionalidades implementadas:** busca por prato e categoria, sem diferenciar acentos, preservada na URL e entre os modos; contagem de resultados e estado sem resultados; detalhe do produto com carrossel, preço, descrição, calorias, alergênicos, restrição de idade, ingredientes removíveis, tamanhos, combos, adicionais com valor individual, adicionais indisponíveis visíveis e sem seleção, e grupos aninhados; telas de carregamento, erro com nova tentativa e página não encontrada em português.
+
+**Decisões técnicas:** 015 e 016 em `docs/decisions/README.md`.
+
+**Validação executada:**
+
+| Verificação | Resultado |
+|:--|:--|
+| `npm test` | 97 testes aprovados |
+| `npm run lint`, `npx tsc --noEmit`, `npm run build` | Sem erros |
+| `npm audit --omit=dev` | 0 vulnerabilidades em produção |
+| Busca no Chrome sem interface, em servidor de produção | Nome, categoria, sem acento, sem resultado, limpar, troca de modo e restauração pela URL conferidos |
+| Detalhe | Item com adicionais, tamanhos, combo, esgotado e sem foto conferidos |
+| Retorno do detalhe | Filtros e posição de rolagem preservados (520 px antes e depois) |
+| Largura de 320 e 1280 px, no detalhe e na busca | Sem rolagem horizontal |
+| Carregamento com `MOCK_DELAY_MS=3000` | Esqueleto exibido e substituído pelo conteúdo |
+| Falha com `MOCK_FAIL=1` | Tela de erro exibida; o console mostra apenas o erro da falha simulada |
+
+**Não validado:** recuperação após nova tentativa bem-sucedida, pois a falha simulada é permanente; Safari e aparelho físico; imagens de domínios reais.
+
+**Pendências:** nenhuma funcionalidade pendente na aplicação do cliente nesta etapa. Pontos de contrato seguem em `BACKEND_INTEGRATION.md`.
+
+**Commit:** registrada na branch `feature/menu-busca-detalhe`, integrada a `develop`, seguindo o fluxo definido na decisão 014.

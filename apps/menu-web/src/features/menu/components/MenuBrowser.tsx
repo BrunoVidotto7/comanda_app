@@ -2,17 +2,20 @@
 
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useDeferredValue, useEffect, useMemo, useRef, useState } from "react";
 
 import { countProducts, parseCategoryId, parseViewMode, selectSections } from "@/features/menu/domain/browse";
 import type { ViewMode } from "@/features/menu/domain/browse";
-import type { Menu } from "@/features/menu/domain/menu";
+import type { Menu, MenuProduct } from "@/features/menu/domain/menu";
+import { productSlug } from "@/features/menu/domain/product-detail";
+import { filterMenu } from "@/features/menu/domain/search";
 
 import { CategoryChips, CategoryStories } from "./CategoryNavigation";
 import { ChevronLeftIcon } from "./icons";
 import styles from "./menu.module.css";
 import { ProductFeed, ProductGrid, ProductList } from "./ProductViews";
 import { RestaurantAvatar } from "./RestaurantAvatar";
+import { SearchBox } from "./SearchBox";
 import { ThemeToggle } from "./ThemeToggle";
 import { ViewModeTabs } from "./ViewModeTabs";
 
@@ -40,9 +43,13 @@ function setSearchParam(key: string, value: string | null) {
 
 export function MenuBrowser({ menu, restaurant }: Props) {
   const searchParams = useSearchParams();
+  const [query, setQuery] = useState(() => searchParams.get("busca") ?? "");
+  const deferredQuery = useDeferredValue(query);
+
+  const visibleMenu = useMemo(() => filterMenu(menu, deferredQuery), [menu, deferredQuery]);
   const view = parseViewMode(searchParams.get("modo"));
-  const categoryId = parseCategoryId(searchParams.get("categoria"), menu);
-  const sections = useMemo(() => selectSections(menu, categoryId), [menu, categoryId]);
+  const categoryId = parseCategoryId(searchParams.get("categoria"), visibleMenu);
+  const sections = useMemo(() => selectSections(visibleMenu, categoryId), [visibleMenu, categoryId]);
 
   const storiesRef = useRef<HTMLDivElement>(null);
   const contentRef = useRef<HTMLDivElement>(null);
@@ -61,8 +68,21 @@ export function MenuBrowser({ menu, restaurant }: Props) {
     contentRef.current?.scrollIntoView();
   };
   const selectView = (mode: ViewMode) => setSearchParam("modo", mode === "grade" ? null : mode);
+  const changeQuery = (value: string) => {
+    setQuery(value);
+    setSearchParam("busca", value.trim() ? value : null);
+  };
 
-  const isEmpty = menu.categories.length === 0 && menu.looseProducts.length === 0;
+  const productHref = (product: MenuProduct) => {
+    const params = new URLSearchParams(searchParams);
+    params.set("voltar", "1");
+    return `/${restaurant.id}/menu/${encodeURIComponent(productSlug(product))}?${params}`;
+  };
+
+  const isSearching = query.trim() !== "";
+  const hasItems = menu.categories.length > 0 || menu.looseProducts.length > 0;
+  const hasResults = sections.length > 0;
+  const resultCount = new Set(sections.flatMap((section) => section.products.map((product) => product.id))).size;
 
   return (
     <div className={styles.page}>
@@ -74,48 +94,67 @@ export function MenuBrowser({ menu, restaurant }: Props) {
         <ThemeToggle />
       </header>
 
-      <section className={styles.profile}>
-        <div className={styles.profileRow}>
-          <RestaurantAvatar logoUrl={restaurant.logoUrl} initials={restaurant.initials} size={88} />
-          <dl className={styles.stats}>
-            <div>
-              <dd>{countProducts(menu)}</dd>
-              <dt>itens</dt>
-            </div>
-            <div>
-              <dd>{menu.categories.length}</dd>
-              <dt>categorias</dt>
-            </div>
-          </dl>
-        </div>
-        <div className={styles.bio}>
-          <h1>{restaurant.name}</h1>
-          {restaurant.tagline && <p className={styles.muted}>{restaurant.tagline}</p>}
-          <p>Para pedir, chame o garçom.</p>
-        </div>
-      </section>
-
-      {isEmpty ? (
-        <p className={styles.empty}>Este cardápio ainda não tem itens disponíveis.</p>
-      ) : (
-        <>
-          <div ref={storiesRef}>
-            <CategoryStories categories={menu.categories} activeId={categoryId} onSelect={selectCategory} />
+      {!isSearching && (
+        <section className={styles.profile}>
+          <div className={styles.profileRow}>
+            <RestaurantAvatar logoUrl={restaurant.logoUrl} initials={restaurant.initials} size={88} />
+            <dl className={styles.stats}>
+              <div>
+                <dd>{countProducts(menu)}</dd>
+                <dt>itens</dt>
+              </div>
+              <div>
+                <dd>{menu.categories.length}</dd>
+                <dt>categorias</dt>
+              </div>
+            </dl>
           </div>
+          <div className={styles.bio}>
+            <h1>{restaurant.name}</h1>
+            {restaurant.tagline && <p className={styles.muted}>{restaurant.tagline}</p>}
+            <p>Para pedir, chame o garçom.</p>
+          </div>
+        </section>
+      )}
 
+      {!hasItems && <p className={styles.empty}>Este cardápio ainda não tem itens disponíveis.</p>}
+
+      {hasItems && <SearchBox value={query} onChange={changeQuery} />}
+
+      <div ref={storiesRef}>
+        {hasResults && <CategoryStories categories={visibleMenu.categories} activeId={categoryId} onSelect={selectCategory} />}
+      </div>
+
+      {hasItems && !hasResults && (
+        <div className={styles.empty}>
+          <p>Nenhum item encontrado para “{query.trim()}”. Tente outro nome.</p>
+          <button type="button" className={styles.clearButton} onClick={() => changeQuery("")}>
+            Limpar busca
+          </button>
+        </div>
+      )}
+
+      {hasResults && (
+        <>
           {isCompact && (
             <div className={styles.compactBar}>
-              <CategoryChips categories={menu.categories} activeId={categoryId} onSelect={selectFromCompactBar} />
+              <CategoryChips categories={visibleMenu.categories} activeId={categoryId} onSelect={selectFromCompactBar} />
               <ViewModeTabs active={view} onSelect={selectView} compact />
             </div>
           )}
 
           <ViewModeTabs active={view} onSelect={selectView} />
 
+          {isSearching && (
+            <p className={styles.resultCount} role="status">
+              {resultCount === 1 ? "1 item" : `${resultCount} itens`} para “{query.trim()}”
+            </p>
+          )}
+
           <div ref={contentRef} className={styles.content}>
-            {view === "grade" && <ProductGrid sections={sections} />}
-            {view === "feed" && <ProductFeed sections={sections} restaurant={restaurant} />}
-            {view === "lista" && <ProductList sections={sections} />}
+            {view === "grade" && <ProductGrid sections={sections} productHref={productHref} />}
+            {view === "feed" && <ProductFeed sections={sections} productHref={productHref} restaurant={restaurant} />}
+            {view === "lista" && <ProductList sections={sections} productHref={productHref} />}
           </div>
         </>
       )}

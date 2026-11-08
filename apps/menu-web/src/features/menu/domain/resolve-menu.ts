@@ -76,7 +76,7 @@ export function resolveMenu(response: IMenuResponse, { now }: { now: Date }): Me
     if (entity.type !== "SIZED_ITEM") return [];
     const sizes = options(entity.links, path);
     if (sizes.length === 0) return [];
-    return [{ id: `${entity.id}-sizes`, name: "Escolha o tamanho", min: 1, max: 1, modifierType: "SIZE", options: sizes }];
+    return [{ id: `${entity.id}-sizes`, name: "Escolha o tamanho", min: 1, max: 1, modifierType: "SIZE", isComboChoice: false, options: sizes }];
   }
 
   function groups(entity: IPosEntity, types: PosEntityType[], path: Path): MenuOptionGroup[] {
@@ -89,6 +89,7 @@ export function resolveMenu(response: IMenuResponse, { now }: { now: Date }): Me
         min: group.min,
         max: group.max,
         modifierType: group.modifierType ?? ("MODI" as const),
+        isComboChoice: group.type !== "MODIFIERS",
         options: groupOptions,
       }];
     });
@@ -110,6 +111,7 @@ export function resolveMenu(response: IMenuResponse, { now }: { now: Date }): Me
 
     return {
       id: entity.id,
+      type: entity.type as MenuProduct["type"],
       name: entity.name,
       description: entity.description ?? null,
       price: isSized ? fromPrice(sizes) : dineInPrice(entity),

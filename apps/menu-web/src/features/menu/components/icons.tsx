@@ -10,7 +10,11 @@ function Icon({ size = 22, children }: { size?: number; children: ReactNode }) {
 
 export const ChevronLeftIcon = () => <Icon size={24}><path d="m15 18-6-6 6-6" /></Icon>;
 
-export const GridIcon = () => <Icon><rect x="3" y="3" width="18" height="18" rx="1" /><path d="M9 3v18M15 3v18M3 9h18M3 15h18" /></Icon>;
+export const SearchIcon = () => <Icon size={18}><circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" /></Icon>;
+
+export const CloseIcon = () => <Icon size={18}><path d="M6 6l12 12M18 6 6 18" /></Icon>;
+
+export const GridIcon =() => <Icon><rect x="3" y="3" width="18" height="18" rx="1" /><path d="M9 3v18M15 3v18M3 9h18M3 15h18" /></Icon>;
 
 export const FeedIcon = () => <Icon><rect x="4" y="3" width="16" height="18" rx="2" /></Icon>;
 

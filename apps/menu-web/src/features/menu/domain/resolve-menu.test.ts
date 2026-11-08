@@ -130,6 +130,18 @@ describe("resolveMenu com o exemplo 5.20 do contrato", () => {
     assert.deepEqual(cola.groups[0].options.map((o) => o.extraPrice), [2.5, 3.2]);
   });
 
+  test("informa o tipo do produto", () => {
+    const combo = product(category(contractMenu().categories, "300").products, "3001");
+    assert.equal(combo.type, "COMBO_MEAL");
+  });
+
+  test("marca as escolhas de combo", () => {
+    const combo = product(category(contractMenu().categories, "300").products, "3001");
+    assert.ok(combo.groups.every((g) => g.isComboChoice));
+    const classic = product(category(contractMenu().categories, "100").products, "1001");
+    assert.ok(classic.groups.every((g) => !g.isComboChoice));
+  });
+
   test("resolve combo com escolhas na ordem e acréscimo da opção", () => {
     const combo = product(category(contractMenu().categories, "300").products, "3001");
     assert.deepEqual(combo.groups.map((g) => g.id), ["3001-MAIN", "3001-SIDE-1", "3001-SIDE-2"]);
