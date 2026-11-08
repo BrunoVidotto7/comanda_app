@@ -262,3 +262,48 @@
 **Pendências:** pedidos enviados ainda não aparecem na mesa, o que fica para a 4C. Contrato de envio, retirada de ingredientes em `OrderItem` e cálculo de totais continuam sem definição.
 
 **Commit:** registrada na branch `feature/app-pedido`, integrada a `develop`, seguindo o fluxo definido na decisão 014.
+
+## 2026-11-08 — Fase 4C: mesas, comandas e fechamento
+
+**Etapa:** consulta de mesas abertas e comandas, cardápio para consulta, fechamento e preparação para perfis.
+
+**Arquivos criados em `apps/waiter-mobile`:**
+
+- `lib/core/time.dart` e `lib/core/widgets/{choice_pills,load_error_view,search_field,surface_card}.dart`.
+- `lib/features/checks/`: `domain/{table_check,check_repository}.dart`, `data/{mock_checks,mock_check_store,mock_check_repository}.dart`, `presentation/{check_providers,check_widgets,open_tables_screen,close_check_screen}.dart`.
+- `lib/features/catalog/presentation/{menu_consult_screen,catalog_widgets}.dart`.
+- `lib/features/auth/domain/access_policy.dart`.
+- `test/checks_flow_test.dart`, `test/core/time_test.dart`, `test/features/checks/*`, `test/features/catalog/catalog_labels_test.dart`, `test/features/auth/access_policy_test.dart`.
+
+**Arquivos removidos:** `lib/app/pending_tab_screen.dart`, a aba provisória.
+
+**Arquivos modificados:** `lib/app/{auth_redirect,providers,router,theme}.dart`, sessão e contas mock, mock de pedidos, telas de cardápio, opções, revisão, confirmação e mesa, testes existentes e os documentos em `docs/`.
+
+**Funcionalidades:**
+
+- Mesas abertas de todo o restaurante, com total, origem, itens e horário, busca por mesa, filtro por origem e atualização ao puxar a lista.
+- Comanda da mesa em lista única, alimentada pelos pedidos enviados, inclusive em comanda já aberta.
+- Confirmação com atalho para ver a comanda da mesa.
+- Fechamento com conferência do consumo, aviso de itens não enviados e tratamento de falha.
+- Cardápio para consulta, com busca, filtro por categoria e detalhes expansíveis.
+- Sessão com perfil, conta de caixa de demonstração e ponto único de verificação de acesso, que libera tudo na V1.
+
+**Decisões técnicas:** ver decisões 026 a 029.
+
+**Validação:**
+
+- `flutter test`: 156 aprovados, 0 falhas. `flutter analyze`: sem problemas. A web não foi alterada nesta etapa.
+- Emulador Android (API 37): mesas abertas, detalhes do cardápio, comanda aberta e fechamento com a conta de caixa, conferidos por captura de tela.
+- Pedido enviado aparecendo na comanda, soma em comanda aberta, filtros, buscas, erros, falha no fechamento, descarte de itens não enviados e tela de 320 x 568: cobertos por testes de widget, sem passagem manual no emulador.
+
+**Não verificado:** iOS (sem Mac), aparelho físico e teclado virtual no emulador.
+
+**Problemas e soluções:**
+
+- A mensagem de fechamento cobria o botão do teclado de mesa por 4 segundos; passou a durar 2.
+- Os filtros ficavam centralizados quando cabiam na tela; passaram a alinhar à esquerda.
+- Um teste terminava com a comanda ainda recarregando sob a confirmação, o que deixava um temporizador pendente; o teste passou a concluir a navegação.
+
+**Pendências:** matriz de permissões, regras de pagamento, divisão de conta, descontos, taxas e cancelamentos; nome do garçom na comanda (os Models só têm `employeeId`); contrato para ler e fechar comandas pelo app.
+
+**Commit:** registrada na branch `feature/app-comandas`, integrada a `develop`, seguindo o fluxo definido na decisão 014.

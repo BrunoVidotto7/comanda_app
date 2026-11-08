@@ -7,7 +7,7 @@ Sistema de gerenciamento para vários restaurantes (nome provisório), composto 
 | Menu digital | Cliente, via QR Code | Next.js 16 e TypeScript | `apps/menu-web` |
 | App do garçom e do caixa | Equipe do restaurante | Flutter 3.47 e Dart | `apps/waiter-mobile` |
 
-**Estado atual:** Fase 4B concluída. O menu web está completo com dados mock; o app Flutter tem login, identificação da mesa e lançamento de pedidos com envio simulado, e a próxima etapa é a consulta de mesas e comandas com o fechamento (4C). O backend é desenvolvido em outro projeto, e as aplicações usarão dados mockados até haver contratos confirmados.
+**Estado atual:** Fase 4 concluída. O menu web e o app Flutter estão completos com dados mock, do pedido ao fechamento da comanda, e a próxima etapa são os testes e o refinamento (Fase 5). O backend é desenvolvido em outro projeto, e as aplicações usarão dados mockados até haver contratos confirmados.
 
 ## Estrutura
 
@@ -36,7 +36,7 @@ flutter pub get
 flutter run
 ```
 
-Contas de demonstração do app: `garcom` (Chill Burger, mesas 1 a 20) e `garcom.praca` (Bar da Praça, mesas 1 a 8), ambas com senha `1234`.
+Contas de demonstração do app: `garcom` e `caixa` (Chill Burger, mesas 1 a 20) e `garcom.praca` (Bar da Praça, mesas 1 a 8), todas com senha `1234`.
 
 ## Validação
 
