@@ -8,6 +8,8 @@ export interface RestaurantPresentation {
   tagline: string | null;
   logoUrl: string | null;
   coverUrl: string | null;
+  /** Fuso IANA do restaurante, como "America/Sao_Paulo". */
+  timeZone: string | null;
 }
 
 export interface RestaurantProfile {

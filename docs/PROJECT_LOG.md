@@ -106,6 +106,41 @@
 - O `tsc` falhou uma vez por tipos gerados para a rota temporária. Passou depois do build seguinte.
 
 **Pendências:**
-- Definir na Fase 3B como aplicar os horários das seções em relação ao fuso do restaurante.
 - A foto `refrigerante.jpg` mostra uma marca real; substituir antes de qualquer uso público.
-- Nenhum commit foi feito.
+
+**Commit:** Fases 1, 2 e 3A registradas no commit inicial `cab9148`, a pedido do responsável.
+
+## 2026-11-08 — Fase 3B: telas principais do menu
+
+**Etapa:** apresentação, identificação do restaurante, destaques, listagem e três modos.
+
+**Arquivos criados:**
+- `apps/menu-web/src/app/[restaurante]/page.tsx`, `apps/menu-web/src/app/[restaurante]/menu/page.tsx`, `apps/menu-web/src/app/icon.svg`
+- `apps/menu-web/src/features/menu/components/`: `PresentationScreen`, `MenuBrowser`, `CategoryNavigation`, `ViewModeTabs`, `ProductViews`, `RestaurantAvatar`, `ThemeToggle`, `icons` e estilos
+- `apps/menu-web/src/features/menu/domain/`: `browse.ts`, `restaurant.ts`, `time-window.ts` e testes
+
+**Arquivos modificados:** `resolve-menu.ts` (regra de horário reaproveitada), `menu-repository.ts` e perfis mock (`timeZone`), `layout.tsx` (tema salvo), `page.tsx` da raiz, `tokens.css` e a documentação.
+
+**Funcionalidades implementadas:** tela de apresentação com status de funcionamento; cabeçalho no estilo de perfil; destaques por categoria com opção "Todos"; barra fixa de categorias ao rolar; modos grade, um por vez e lista; item esgotado identificado; imagem provisória para produto sem foto; tema claro e escuro salvo no navegador; categoria e modo preservados na URL.
+
+**Decisões técnicas:** 011 a 013 em `docs/decisions/README.md`.
+
+**Validação executada:**
+
+| Verificação | Resultado |
+|:--|:--|
+| `npm test` | 73 testes aprovados |
+| `npm run lint`, `npx tsc --noEmit`, `npm run build` | Sem erros |
+| Roteiro no Chrome sem interface, em servidor de produção | Trocas de modo e categoria, recarga da página, tema, parâmetros inválidos e os dois restaurantes conferidos; nenhum erro no console |
+| Largura de 320, 390 e 1280 px | Sem rolagem horizontal |
+| Restaurante inexistente | HTTP 404 |
+
+**Problemas encontrados e soluções:**
+- O nome "Hambúrgueres" era cortado no destaque. O destaque ficou mais largo.
+- O navegador acusava falta de favicon. Foi criado `icon.svg`.
+
+**Não validado:** navegador Safari e aparelho físico. A validação usou o Chrome em largura de celular.
+
+**Pendências para a Fase 3C:** busca, detalhe do produto, adicionais, estados de carregamento e erro, e página 404 em português. Por enquanto, tocar em um produto não abre nada.
+
+**Commit:** registrada na branch `feature/menu-telas-principais`, integrada a `develop`, seguindo o fluxo definido na decisão 014.

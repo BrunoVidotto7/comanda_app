@@ -64,7 +64,9 @@ Pontos em que os Models não são explícitos. A confirmar com o backend.
 | Ponto | Interpretação atual |
 |:--|:--|
 | `availableHours` com `close` menor que `open` | A janela atravessa a meia-noite |
-| Fuso horário das seções | Usa o relógio de quem processa a consulta; os Models não informam o fuso do restaurante |
+| Fuso horário | Campo provisório `presentation.timeZone` no perfil; os Models não informam o fuso do restaurante |
+| Status "aberto agora" | Calculado por `IStoreConfigurationResponse.hours`, ignorando linhas com `opening: 0` ou `seat: 0` |
+| Domínios das imagens reais | A definir, pois `next/image` exige autorizar os domínios em `next.config.ts` |
 | Valores `SOFT`, `SUGARED` e `NGCI` em `allergens` | Não exibidos, pois o significado não está definido |
 | Perfil do restaurante | `store` segue `IStoreConfigurationResponse`; `presentation` (logo, capa, descrição) é provisório |
 | Preço a partir de, em produtos com tamanhos | Menor preço entre os tamanhos disponíveis |

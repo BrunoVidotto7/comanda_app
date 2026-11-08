@@ -26,6 +26,10 @@ Os tokens do protótipo são simples e o tema claro/escuro é resolvido com vari
 
 Na Fase 2 só existem as dependências geradas pelos próprios projetos.
 
+## 007. Identificadores do app são provisórios (2026-11-08)
+
+O app foi criado com `com.comanda.waiter_mobile`, pois "Comanda" é um nome provisório. Convém definir o identificador final antes de publicar nas lojas, pois ele não pode ser trocado depois da publicação.
+
 ## 008. Testes de domínio da web com o executor nativo do Node (2026-11-08)
 
 O Node 22 executa TypeScript e tem `node:test`, então as regras puras não precisam de biblioteca. Por isso, os módulos de `data` e `domain` importam uns aos outros com a extensão `.ts`. A web passou a usar `"type": "module"`. Um executor de testes de componentes só será avaliado se as próximas etapas precisarem.
@@ -38,6 +42,18 @@ O Node 22 executa TypeScript e tem `node:test`, então as regras puras não prec
 
 Nos mocks, `IMAGE.url` usa caminhos como `/mock/classico.jpg`, servidos pela própria aplicação. O contrato exige HTTPS público, o que passa a valer com dados reais.
 
-## 007. Identificadores do app são provisórios (2026-11-08)
+## 011. Horários calculados no fuso do restaurante (2026-11-08)
 
-O app foi criado com `com.comanda.waiter_mobile`, pois "Comanda" é um nome provisório. Convém definir o identificador final antes de publicar nas lojas, pois ele não pode ser trocado depois da publicação.
+Os Models não informam o fuso. O perfil provisório tem o campo `presentation.timeZone`, e o servidor usa esse fuso para decidir horários de categorias e o status de funcionamento. Assim, o resultado não depende de onde o servidor está hospedado.
+
+## 012. Filtros e modos sem nova consulta ao servidor (2026-11-08)
+
+O cardápio inteiro já chega à página, então a troca de categoria e de modo usa a URL e `history.replaceState`. A resposta é imediata no celular, e o endereço pode ser recarregado sem perder o estado.
+
+## 013. Identidade visual segue o protótipo (2026-11-08)
+
+Cores e fonte vêm do protótipo aprovado. Da referência leadsfood foram adotados os padrões de navegação, como a barra fixa de categorias ao rolar. O destaque visual fica nas fotografias.
+
+## 014. Fluxo de branches (2026-11-08)
+
+`main` é a branch de deploy e recebe apenas o merge final de `develop`. Todo trabalho novo parte de `develop` em uma branch própria e volta para `develop` por merge. Ninguém faz commit direto em `main`. O commit inicial `cab9148` é anterior a essa regra e é a base das duas branches.
