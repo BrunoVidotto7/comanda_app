@@ -117,3 +117,7 @@ A sessão traz o perfil, garçom ou caixa, e `canPerform` centraliza a verifica�
 ## 029. Origem da comanda em vez do nome do garçom (2026-11-08)
 
 A lista mostra todas as comandas do restaurante e indica "App" ou "Caixa" por `isOpenedByPosEmployee`, como no protótipo. O nome de quem atende não aparece porque os Models só têm `employeeId`.
+
+## 030. Confirmação ao sair da conta (2026-11-08)
+
+"Sair" fica no alto da tela principal e descarta os rascunhos de todas as mesas. A confirmação acrescenta um toque a uma ação rara e evita perder pedidos por engano.

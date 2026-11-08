@@ -307,3 +307,47 @@
 **Pendências:** matriz de permissões, regras de pagamento, divisão de conta, descontos, taxas e cancelamentos; nome do garçom na comanda (os Models só têm `employeeId`); contrato para ler e fechar comandas pelo app.
 
 **Commit:** registrada na branch `feature/app-comandas`, integrada a `develop`, seguindo o fluxo definido na decisão 014.
+
+## 2026-11-08 — Fase 5: testes e refinamento
+
+**Etapa:** verificação dos fluxos, estados, acessibilidade, usabilidade e consistência dos mocks.
+
+**Arquivos criados:** `apps/waiter-mobile/test/quality_test.dart` e `apps/waiter-mobile/test/mock_consistency_test.dart`.
+
+**Arquivos modificados:** `table_entry_screen.dart`, `option_group_section.dart`, `test/widget_test.dart`, `test/order_flow_test.dart` e os documentos em `docs/`.
+
+**Lista de verificação por tela do app** (testes de widget, 390 x 844):
+
+| Tela | Toque e contraste | Texto ampliado 1,3x e 1,6x |
+|:--|:--|:--|
+| Login, teclado de mesa | Aprovado | Aprovado |
+| Mesas abertas, cardápio para consulta | Aprovado | Aprovado |
+| Comanda, fechamento | Aprovado | Aprovado |
+| Catálogo, personalização, revisão, confirmação | Aprovado | Aprovado |
+
+**Também verificado:**
+
+- Mocks: identificadores únicos, ligações válidas, limites de grupos, regra de ingredientes, comandas com mesas, produtos e totais coerentes.
+- Botão voltar do sistema na confirmação e durante o envio.
+- Toques repetidos no login, no envio e no fechamento geram uma única operação.
+- Indicador de carregamento em mesas abertas, cardápio e comanda.
+- Emulador Android: busca por código e pedido enviado aparecendo na comanda.
+- Web: recuperação depois de falha temporária, com uma simulação removida ao final, confirmada na página de produto. As páginas de apresentação e de menu usam o mesmo componente de erro, mas o servidor ainda iniciava nessas duas tentativas.
+
+**Problemas e soluções:**
+
+- O traço do teclado sem número tinha contraste insuficiente; passou a usar cor mais escura.
+- O botão de adicionar molho não tinha rótulo para leitores de tela; agora tem.
+- A dica do grupo de opções estourava a largura com texto ampliado; agora quebra a linha.
+- "Sair" descartava pedidos não enviados sem aviso; agora pede confirmação (decisão 030).
+
+**Validação final:**
+
+- App: `flutter test` com 188 aprovados e 0 falhas; `flutter analyze` sem problemas.
+- Web: `npm test` com 97 aprovados e 0 falhas; lint, TypeScript e build sem erros; `npm audit --omit=dev` sem vulnerabilidades.
+
+**Não verificado:** iOS (sem Mac), aparelho físico, Safari e teclado virtual completo. O emulador exibe apenas uma barra flutuante, e o comportamento com teclado aberto está coberto por teste de widget.
+
+**Pendências:** definição da API das aplicações, contratos de autenticação, mesas, pedidos e comandas, regras de pagamento e permissões, identificador final do app, fonte definitiva e fotos definitivas (`refrigerante.jpg` mostra marca real).
+
+**Commit:** registrada na branch `feature/refinamento`, integrada a `develop`, seguindo o fluxo definido na decisão 014.

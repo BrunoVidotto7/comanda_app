@@ -47,9 +47,12 @@ class OptionGroupSection extends StatelessWidget {
                 ),
               ),
             ),
-            Text(
-              optionGroupHint(group),
-              style: const TextStyle(fontSize: 13, color: AppColors.muted),
+            Flexible(
+              child: Text(
+                optionGroupHint(group),
+                textAlign: TextAlign.end,
+                style: const TextStyle(fontSize: 13, color: AppColors.muted),
+              ),
             ),
           ],
         ),
@@ -134,9 +137,12 @@ class OptionGroupSection extends StatelessWidget {
       );
     }
     final onTap = _rowTap(option, picked);
-    return Switch(
-      value: picked > 0,
-      onChanged: onTap == null ? null : (_) => onTap(),
+    return Semantics(
+      label: option.name,
+      child: Switch(
+        value: picked > 0,
+        onChanged: onTap == null ? null : (_) => onTap(),
+      ),
     );
   }
 }
