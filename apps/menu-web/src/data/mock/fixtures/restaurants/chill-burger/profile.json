@@ -1,0 +1,21 @@
+{
+  "store": {
+    "locationName": "Chill Burger",
+    "phone": "+55 11 4000-0000",
+    "liveFlag": 1,
+    "hours": [
+      { "day": 1, "open": "11:00:00.000", "close": "22:00:00.000", "seat": 1, "opening": 1 },
+      { "day": 2, "open": "11:00:00.000", "close": "22:00:00.000", "seat": 1, "opening": 1 },
+      { "day": 3, "open": "11:00:00.000", "close": "22:00:00.000", "seat": 1, "opening": 1 },
+      { "day": 4, "open": "11:00:00.000", "close": "22:00:00.000", "seat": 1, "opening": 1 },
+      { "day": 5, "open": "11:00:00.000", "close": "23:00:00.000", "seat": 1, "opening": 1 },
+      { "day": 6, "open": "11:00:00.000", "close": "23:00:00.000", "seat": 1, "opening": 1 },
+      { "day": 7, "open": "12:00:00.000", "close": "23:00:00.000", "seat": 1, "opening": 1 }
+    ]
+  },
+  "presentation": {
+    "tagline": "Hambúrgueres e combos",
+    "logoUrl": "/mock/logo-chill.jpg",
+    "coverUrl": "/mock/fachada.jpg"
+  }
+}

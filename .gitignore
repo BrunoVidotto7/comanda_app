@@ -1,0 +1,5 @@
+# Regras específicas de cada aplicação ficam em apps/*/.gitignore.
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/

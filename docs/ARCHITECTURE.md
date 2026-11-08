@@ -1,0 +1,66 @@
+# Arquitetura
+
+Este documento separa o que já existe do que está planejado. Só a seção "Estado atual" descreve código implementado.
+
+## Estado atual
+
+- Monorepo com `apps/menu-web` (Next.js 16.4.5, App Router, TypeScript, sem Tailwind) e `apps/waiter-mobile` (Flutter 3.47.5, Android e iOS).
+- As duas aplicações têm apenas uma tela provisória.
+- Não há dependências além das geradas pelos próprios projetos.
+- `contracts/MODELS.md` é a cópia versionada da referência de modelos.
+- `contracts/fixtures/` guarda os mocks de dois restaurantes (`chill-burger` e `bar-da-praca`) e as fotos otimizadas. `scripts/sync-fixtures.mjs` copia esses arquivos para a web, e um teste acusa cópias desatualizadas.
+- Na web, já existem:
+  - `src/data/`: tipos dos Models, interface `MenuRepository`, mock e ponto único de troca em `index.ts`.
+  - `src/features/menu/domain/`: `resolveMenu`, que converte o grafo do contrato na árvore usada pelas telas.
+  - `src/styles/tokens.css`: tokens dos temas claro e escuro.
+- Testes da web usam o executor nativo do Node (`npm test`).
+
+## Princípios
+
+- As aplicações são independentes e não compartilham código, pois usam tecnologias diferentes.
+- O único dado compartilhado será o cardápio mock, para que os dois apps mostrem os mesmos produtos.
+- As telas nunca acessam dados diretamente. Elas dependem de repositórios abstratos, com uma implementação mock agora e uma real quando houver contrato.
+- Bibliotecas entram apenas na etapa em que forem usadas.
+
+## Comunicação com o backend
+
+As aplicações não se comunicam entre si. Cada uma falará com o backend por uma API que **ainda não foi definida**.
+
+O `MODELS.md` descreve a comunicação entre a plataforma de pedidos e a integração com o POS. Esses endpoints são internos e transportam credenciais em `config`, então nunca serão chamados pelo site ou pelo app. Detalhes em [BACKEND_INTEGRATION.md](BACKEND_INTEGRATION.md).
+
+## Vários restaurantes
+
+O sistema atenderá vários restaurantes, e toda consulta de dados recebe a identificação do restaurante.
+
+- **Web (planejado):** rotas sob `/[restaurante]`, com o identificador vindo do QR Code. A URL não identifica a mesa.
+- **App (planejado):** o restaurante faz parte da sessão do usuário.
+- **Mocks (planejado):** uma pasta por restaurante em `contracts/fixtures/restaurants/<id>/`, com pelo menos dois restaurantes para comprovar o isolamento dos dados.
+- O formato definitivo do identificador depende do backend. Os Models só citam `venueId` em `RegistrationRequest`.
+
+## Organização planejada: menu-web
+
+```
+src/
+├─ app/[restaurante]/   Apresentação, menu e produto, com loading e error
+├─ features/menu/
+│  ├─ components/       Destaques, busca, modos de visualização, detalhe
+│  └─ domain/           Resolvedor do grafo, busca, disponibilidade
+├─ data/                Tipos, MenuRepository, mock e ponto único de troca
+└─ styles/              Tokens de tema
+```
+
+Categoria, busca e modo de visualização ficam na URL, para sobreviverem à troca de modo e ao retorno do detalhe.
+
+## Organização planejada: waiter-mobile
+
+```
+lib/
+├─ app/                 Rotas, tema e injeção de dependências
+├─ core/                Dinheiro, erros e widgets comuns
+└─ features/{auth,tables,catalog,order,checks}/
+   ├─ data/             Implementações mock e DTOs
+   ├─ domain/           Entidades, regras e interfaces de repositório
+   └─ presentation/     Telas e estado
+```
+
+Perfis: a sessão carrega o perfil do usuário, e existe um único ponto de verificação de acesso, que libera tudo na V1. Nenhuma matriz de permissões será criada sem definição.

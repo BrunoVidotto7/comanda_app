@@ -1,0 +1,35 @@
+{
+  "root": [
+    { "id": "D", "type": "CATEGORY" },
+    { "id": "H", "type": "CATEGORY" },
+    { "id": "X", "type": "CATEGORY" }
+  ],
+  "entities": [
+    { "id": "D", "name": "Drinks", "type": "CATEGORY", "available": true, "links": [
+      { "id": "D", "type": "IMAGE" }, { "id": "D-01", "type": "ITEM" }, { "id": "D-02", "type": "ITEM" }, { "id": "D-03", "type": "ITEM" }
+    ] },
+    { "id": "H", "name": "Happy Hour", "type": "CATEGORY", "description": "Somente de segunda a sexta, das 17h às 20h", "available": true, "availableHours": [
+      { "dayOfWeek": "MONDAY", "open": "17:00:00", "close": "20:00:00" },
+      { "dayOfWeek": "TUESDAY", "open": "17:00:00", "close": "20:00:00" },
+      { "dayOfWeek": "WEDNESDAY", "open": "17:00:00", "close": "20:00:00" },
+      { "dayOfWeek": "THURSDAY", "open": "17:00:00", "close": "20:00:00" },
+      { "dayOfWeek": "FRIDAY", "open": "17:00:00", "close": "20:00:00" }
+    ], "links": [
+      { "id": "H-01", "type": "ITEM" }
+    ] },
+    { "id": "X", "name": "Temporada", "type": "CATEGORY", "available": false, "links": [
+      { "id": "X-01", "type": "ITEM" }
+    ] },
+
+    { "id": "D-01", "name": "Caipirinha", "type": "ITEM", "price": 18.00, "description": "Cachaça, limão e açúcar", "available": true, "alcoholic": true, "ageRestriction": 18, "plu": "D01", "links": [ { "id": "D-01", "type": "IMAGE" } ] },
+    { "id": "D-02", "name": "Sangria de Frutas", "type": "ITEM", "price": 22.00, "dineInPriceOverride": 20.00, "description": "Vinho tinto com frutas vermelhas", "available": true, "alcoholic": true, "ageRestriction": 18, "plu": "D02", "allergens": ["SULPHITES"], "links": [ { "id": "D-02", "type": "IMAGE" } ] },
+    { "id": "D-03", "name": "Coquetel de Coco", "type": "ITEM", "price": 21.00, "description": "Rum, leite de coco e gelo", "available": false, "alcoholic": true, "ageRestriction": 18, "plu": "D03", "links": [ { "id": "D-03", "type": "IMAGE" } ] },
+    { "id": "H-01", "name": "Chope em Dobro", "type": "ITEM", "price": 12.00, "description": "Dois copos de 300 ml", "available": true, "alcoholic": true, "ageRestriction": 18, "plu": "H01", "allergens": ["BARLEY"], "links": [] },
+    { "id": "X-01", "name": "Quentão", "type": "ITEM", "price": 15.00, "description": "Disponível apenas nas festas de inverno", "available": true, "alcoholic": true, "ageRestriction": 18, "plu": "X01", "links": [] },
+
+    { "id": "D", "name": "Drinks", "type": "IMAGE", "url": "/mock/caipirinha.jpg", "altText": "Taça de drink com limão", "links": [] },
+    { "id": "D-01", "name": "Caipirinha", "type": "IMAGE", "url": "/mock/caipirinha.jpg", "altText": "Taça de drink com limão", "links": [] },
+    { "id": "D-02", "name": "Sangria de Frutas", "type": "IMAGE", "url": "/mock/frutas-vermelhas.jpg", "altText": "Copo de sangria com frutas vermelhas", "links": [] },
+    { "id": "D-03", "name": "Coquetel de Coco", "type": "IMAGE", "url": "/mock/coco.jpg", "altText": "Dois copos de coquetel de coco", "links": [] }
+  ]
+}
