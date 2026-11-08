@@ -5,8 +5,9 @@ Este documento separa o que já existe do que está planejado. Só a seção "Es
 ## Estado atual
 
 - Monorepo com `apps/menu-web` (Next.js 16.4.5, App Router, TypeScript, sem Tailwind) e `apps/waiter-mobile` (Flutter 3.47.5, Android e iOS).
-- A web tem as rotas `/[restaurante]` (apresentação), `/[restaurante]/menu` (identificação, destaques, busca e três modos) e `/[restaurante]/menu/[produto]` (detalhe com adicionais), com telas de carregamento, erro e página não encontrada. O app Flutter tem apenas uma tela provisória.
-- Não há dependências além das geradas pelos próprios projetos.
+- A web tem as rotas `/[restaurante]` (apresentação), `/[restaurante]/menu` (identificação, destaques, busca e três modos) e `/[restaurante]/menu/[produto]` (detalhe com adicionais), com telas de carregamento, erro e página não encontrada. O app Flutter tem login, proteção de rotas, tela principal com teclado de mesa e três abas, e tela da mesa vazia. As abas "Mesas abertas" e "Cardápio" são provisórias.
+- A web não tem dependências além das geradas pelo projeto. O app usa `go_router`, `flutter_riverpod` e `flutter_localizations`.
+- No app, `lib/app/providers.dart` é o ponto único de troca entre mocks e implementações reais.
 - `contracts/MODELS.md` é a cópia versionada da referência de modelos.
 - `contracts/fixtures/` guarda os mocks de dois restaurantes (`chill-burger` e `bar-da-praca`) e as fotos otimizadas. `scripts/sync-fixtures.mjs` copia esses arquivos para a web, e um teste acusa cópias desatualizadas.
 - Na web, já existem:
@@ -33,7 +34,7 @@ O `MODELS.md` descreve a comunicação entre a plataforma de pedidos e a integra
 O sistema atenderá vários restaurantes, e toda consulta de dados recebe a identificação do restaurante.
 
 - **Web (planejado):** rotas sob `/[restaurante]`, com o identificador vindo do QR Code. A URL não identifica a mesa.
-- **App (planejado):** o restaurante faz parte da sessão do usuário.
+- **App:** o restaurante faz parte da sessão do usuário, e as consultas de mesa recebem esse identificador.
 - **Mocks (planejado):** uma pasta por restaurante em `contracts/fixtures/restaurants/<id>/`, com pelo menos dois restaurantes para comprovar o isolamento dos dados.
 - O formato definitivo do identificador depende do backend. Os Models só citam `venueId` em `RegistrationRequest`.
 

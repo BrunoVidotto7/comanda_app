@@ -65,3 +65,19 @@ Segue a especificação. A busca ignora acentos e maiúsculas, e o nome de uma c
 ## 016. Detalhe do produto em rota própria (2026-11-08)
 
 O detalhe tem endereço próprio, com carregamento e erro independentes. Ao voltar de um produto aberto pelo menu, a navegação usa o histórico do navegador e mantém a posição da rolagem. Em um link aberto diretamente, o botão leva ao menu.
+
+## 017. Tela principal do app é a identificação da mesa (2026-11-08)
+
+Segue o protótipo: depois do login, o garçom cai no teclado numérico, com três abas na parte inferior. O teclado fica próximo do botão de abrir, ao alcance do polegar.
+
+## 018. Sessão em memória e contas de demonstração por restaurante (2026-11-08)
+
+Fechar o app exige novo login, pois persistir a sessão depende do contrato de autenticação. Há uma conta para cada restaurante mock, o que comprova o isolamento. A dica de demonstração vem de `loginHintProvider`, que deve ser `null` com a autenticação real.
+
+## 019. App somente em retrato e com a fonte do sistema (2026-11-08)
+
+O app é otimizado para smartphones em uso com uma mão, então a orientação fica travada em retrato. A fonte do sistema evita uma dependência ou um asset extra nesta etapa. Adotar Plus Jakarta Sans, como no protótipo, é uma troca simples no tema.
+
+## 020. Mesa identificada apenas pelo número (2026-11-08)
+
+Os Models só definem `ValidateTableRequest`, com `tableNumber` textual, e não têm entidade mesa. `TableRepository.tableExists` reflete isso. A lista de mesas do mock é fictícia e serve para simular a validação. Zero à esquerda é ignorado no teclado, para 07 e 7 serem a mesma mesa.
