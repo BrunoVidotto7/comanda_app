@@ -135,6 +135,13 @@ void main() {
 
       await tester.tap(find.text('Sair'));
       await tester.pumpAndSettle();
+      await tester.tap(
+        find.descendant(
+          of: find.byType(AlertDialog),
+          matching: find.text('Sair'),
+        ),
+      );
+      await tester.pumpAndSettle();
 
       expect(find.widgetWithText(FilledButton, 'Entrar'), findsOneWidget);
     });

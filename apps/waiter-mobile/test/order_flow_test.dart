@@ -473,6 +473,13 @@ void main() {
 
       await tester.tap(find.text('Sair'));
       await tester.pumpAndSettle();
+      await tester.tap(
+        find.descendant(
+          of: find.byType(AlertDialog),
+          matching: find.text('Sair'),
+        ),
+      );
+      await tester.pumpAndSettle();
       await tester.enterText(find.byKey(const Key('login-username')), 'garcom');
       await tester.enterText(find.byKey(const Key('login-password')), '1234');
       await tester.tap(find.widgetWithText(FilledButton, 'Entrar'));

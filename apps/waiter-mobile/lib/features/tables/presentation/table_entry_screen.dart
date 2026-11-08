@@ -63,6 +63,27 @@ class _TableEntryScreenState extends ConsumerState<TableEntryScreen> {
     if (exists) context.push<void>(AppRoutes.tableDetail(number));
   }
 
+  Future<void> _confirmSignOut() async {
+    final confirmed = await showDialog<bool>(
+      context: context,
+      builder: (context) => AlertDialog(
+        title: const Text('Sair da conta?'),
+        content: const Text('Os pedidos não enviados serão perdidos.'),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.of(context).pop(false),
+            child: const Text('Continuar'),
+          ),
+          TextButton(
+            onPressed: () => Navigator.of(context).pop(true),
+            child: const Text('Sair'),
+          ),
+        ],
+      ),
+    );
+    if (confirmed == true) await ref.read(sessionProvider.notifier).signOut();
+  }
+
   @override
   Widget build(BuildContext context) {
     final session = ref.watch(sessionProvider);
@@ -87,7 +108,7 @@ class _TableEntryScreenState extends ConsumerState<TableEntryScreen> {
         ),
         actions: [
           TextButton(
-            onPressed: () => ref.read(sessionProvider.notifier).signOut(),
+            onPressed: _confirmSignOut,
             style: TextButton.styleFrom(
               foregroundColor: AppColors.white,
               minimumSize: const Size(48, 48),
@@ -193,7 +214,7 @@ class _NumberDisplay extends StatelessWidget {
               fontSize: compact ? 40 : 64,
               fontWeight: FontWeight.w700,
               letterSpacing: 2,
-              color: number.isEmpty ? AppColors.outline : AppColors.ink,
+              color: number.isEmpty ? AppColors.muted : AppColors.ink,
             ),
           ),
         ),
