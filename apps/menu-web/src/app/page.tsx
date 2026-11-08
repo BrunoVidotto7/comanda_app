@@ -1,8 +1,8 @@
 export default function Home() {
   return (
-    <main>
+    <main style={{ padding: 24 }}>
       <h1>Comanda</h1>
-      <p>Cardápio digital em construção.</p>
+      <p>Para ver o cardápio, leia o QR Code disponível na mesa do restaurante.</p>
     </main>
   );
 }

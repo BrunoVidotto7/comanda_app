@@ -14,6 +14,8 @@
   --color-warning-bg: #3a2e12;
   --color-warning-text: #fcd34d;
   --color-scrim: rgb(0 0 0 / 62%);
+  --color-cta-bg: #22c55e;
+  --color-cta-text: #000000;
 
   --radius-sm: 6px;
   --radius-md: 10px;
@@ -37,6 +39,8 @@
   --color-placeholder-text: #44403c;
   --color-warning-bg: #fef3c7;
   --color-warning-text: #92400e;
+  --color-cta-bg: #166534;
+  --color-cta-text: #ffffff;
 
   color-scheme: light;
 }
@@ -52,4 +56,14 @@ body {
   background: var(--color-bg);
   color: var(--color-text);
   font-family: var(--font-sans), system-ui, sans-serif;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
 }

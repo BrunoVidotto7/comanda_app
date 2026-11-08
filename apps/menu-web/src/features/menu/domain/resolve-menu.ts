@@ -11,6 +11,7 @@ import type {
 } from "../../../data/contracts.ts";
 import { classifyTags } from "./dietary-tags.ts";
 import type { Menu, MenuCategory, MenuImage, MenuOption, MenuOptionGroup, MenuProduct } from "./menu.ts";
+import { isWithinWindow } from "./time-window.ts";
 
 const PRODUCT_TYPES: PosEntityType[] = ["ITEM", "SIZED_ITEM", "COMBO_MEAL"];
 const OPTION_TYPES: PosEntityType[] = ["ITEM", "SIZED_ITEM"];
@@ -20,25 +21,9 @@ const NOT_OFFERED = 0;
 type Path = ReadonlySet<string>;
 
 const entityKey = (type: PosEntityType, id: string) => `${type}:${id}`;
-const toMinutes = (time: string) => {
-  const [hours, minutes] = time.split(":").map(Number);
-  return hours * 60 + minutes;
-};
-
-function isWithinWindow(window: IPosEntitySectionHours, now: Date): boolean {
-  const today = DAYS[now.getDay()];
-  const yesterday = DAYS[(now.getDay() + 6) % 7];
-  const current = now.getHours() * 60 + now.getMinutes();
-  const open = toMinutes(window.open);
-  const close = toMinutes(window.close);
-
-  if (open <= close) return window.dayOfWeek === today && current >= open && current < close;
-  // A janela atravessa a meia-noite.
-  return (window.dayOfWeek === today && current >= open) || (window.dayOfWeek === yesterday && current < close);
-}
 
 function isScheduledNow(hours: IPosEntitySectionHours[] | null | undefined, now: Date): boolean {
-  return !hours?.length || hours.some((window) => isWithinWindow(window, now));
+  return !hours?.length || hours.some((w) => isWithinWindow(now, DAYS.indexOf(w.dayOfWeek), w.open, w.close));
 }
 
 const dineInPrice = (item: IPosEntityItem) => item.dineInPriceOverride ?? item.price;

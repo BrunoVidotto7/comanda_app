@@ -16,6 +16,7 @@
   "presentation": {
     "tagline": "Hambúrgueres e combos",
     "logoUrl": "/mock/logo-chill.jpg",
-    "coverUrl": "/mock/fachada.jpg"
+    "coverUrl": "/mock/fachada.jpg",
+    "timeZone": "America/Sao_Paulo"
   }
 }
