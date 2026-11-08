@@ -57,3 +57,11 @@ Cores e fonte vêm do protótipo aprovado. Da referência leadsfood foram adotad
 ## 014. Fluxo de branches (2026-11-08)
 
 `main` é a branch de deploy e recebe apenas o merge final de `develop`. Todo trabalho novo parte de `develop` em uma branch própria e volta para `develop` por merge. Ninguém faz commit direto em `main`. O commit inicial `cab9148` é anterior a essa regra e é a base das duas branches.
+
+## 015. Busca limitada a nome do prato e da categoria (2026-11-08)
+
+Segue a especificação. A busca ignora acentos e maiúsculas, e o nome de uma categoria traz todos os seus produtos. Enquanto há busca ativa, o bloco de perfil sai da tela para os resultados aparecerem acima do teclado.
+
+## 016. Detalhe do produto em rota própria (2026-11-08)
+
+O detalhe tem endereço próprio, com carregamento e erro independentes. Ao voltar de um produto aberto pelo menu, a navegação usa o histórico do navegador e mantém a posição da rolagem. Em um link aberto diretamente, o botão leva ao menu.

@@ -8,7 +8,7 @@ Cada etapa termina com validação, atualização do `PROJECT_LOG.md` e aprovaç
 | 2. Estrutura | Git, monorepo, projetos iniciais, documentação | Lint, build, análise, testes, execução | Concluída |
 | 3A. Base web | Fixtures por restaurante, resolvedor, repositório, tema | Testes do grafo com o exemplo 5.20 | Concluída |
 | 3B. Menu | Apresentação, identificação, destaques, listagem, três modos | Navegador em largura mobile | Concluída |
-| 3C. Consulta | Busca, detalhe, adicionais, estados, refinamento | Fluxos e responsividade | Pendente |
+| 3C. Consulta | Busca, detalhe, adicionais, estados, refinamento | Fluxos e responsividade | Concluída |
 | 4A. Base app | Navegação, tema, login, tela principal, mesa | Testes de widget e execução no Android | Pendente |
 | 4B. Pedido | Catálogo, item, revisão, envio e confirmação simulados | Testes de regras e fluxo completo | Pendente |
 | 4C. Gestão | Mesas, comandas, cardápio, fechamento, perfis | Fluxo do pedido ao fechamento | Pendente |
