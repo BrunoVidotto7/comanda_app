@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { describe, test } from "node:test";
 
-import { countProducts, parseCategoryId, parseViewMode, selectSections } from "./browse.ts";
+import { countProducts, countSectionProducts, parseCategoryId, parseViewMode, selectSections } from "./browse.ts";
 import type { Menu, MenuCategory, MenuProduct } from "./menu.ts";
 
 const product = (id: string): MenuProduct => ({
@@ -93,5 +93,16 @@ describe("selectSections", () => {
 describe("countProducts", () => {
   test("counts each product once, even in two categories", () => {
     assert.equal(countProducts(menu), 4);
+  });
+});
+
+describe("countSectionProducts", () => {
+  test("counts each product once across the given sections", () => {
+    const shared = product("shared");
+    const sections = [
+      { id: "a", name: "A", products: [shared, product("a1")] },
+      { id: "b", name: "B", products: [shared] },
+    ];
+    assert.equal(countSectionProducts(sections), 2);
   });
 });

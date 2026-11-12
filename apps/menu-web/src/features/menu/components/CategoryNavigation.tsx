@@ -3,7 +3,7 @@ import Image from "next/image";
 import type { MenuCategory, MenuImage } from "@/features/menu/domain/menu";
 
 import { AllCategoriesIcon, PhotoIcon } from "./icons";
-import styles from "./menu.module.css";
+import styles from "./categories.module.css";
 
 interface Props {
   categories: MenuCategory[];

@@ -351,3 +351,58 @@
 **Pending:** definition of the applications' API, contracts for authentication, tables, orders and checks, payment and permission rules, the app's final identifier, the final font and the final photos (`refrigerante.jpg` shows a real brand).
 
 **Commit:** recorded on the `feature/refinamento` branch, merged into `develop`, following the flow defined in decision 014.
+
+## 2026-11-12 — Waiter app refactoring
+
+**Stage:** code review of `apps/waiter-mobile`, followed by bug fixes and refactoring. No new features.
+
+**Bugs fixed:**
+
+- The read-only menu tab kept the result of its first load, so sections with hours (such as Happy Hour) never opened or closed while the app stayed open. The menu is now resolved again at every minute change, without a new query (`clockProvider`, `currentMinuteProvider`).
+- The product and confirmation routes crashed when opened without `extra`, as in a direct link; they now redirect to the previous screen of the flow.
+- An expanded product on the read-only menu collapsed when the menu was rebuilt; it is now tracked by id.
+
+**Refactoring:**
+
+- Test helpers shared in `test/helpers/` instead of copies in each flow test.
+- Shared widgets in `lib/core/widgets/` (`BackChevronButton`, `InlineErrorText`, `EmptyMessage`, `StatusTag`, `LineSummary`, `DividedCard`, `TotalCard`, `SearchFilterBar`).
+- Colors and repeated text styles moved to `lib/core/theme/`, so `core` no longer depends on `app`.
+- Order submission and check closing moved to `SubmitOrderController` and `CloseCheckController`; `restaurantIdProvider` replaces the repeated session checks.
+- `AppRoutes` moved to `lib/app/routes.dart`, with `state.tableNumber` and a `tableRoute` helper. The table flow stays nested in the Mesa tab, so going straight to a table keeps the keypad below it.
+
+**Validation:** `flutter test` with 198 passed and 0 failures (188 before); `flutter analyze` with no issues. Each regression test was checked to fail without its fix.
+
+**Commit:** recorded on the `feature/refatoracao` branch, merged into `develop`.
+
+## 2026-11-12 — Documentation and code comments in English
+
+**Stage:** the documentation, code comments and test descriptions were translated to English. UI text, mock data and proper names stay in Portuguese. From now on, branch names and commit messages are also written in English.
+
+**Commits:** `feature/docs-ingles` and `feature/english-comments`, merged into `develop`.
+
+## 2026-11-12 — Web menu refactoring
+
+**Stage:** code review of `apps/menu-web`, followed by a bug fix, refactoring and per-page metadata.
+
+**Bug fixed:** the product page rendered a stray "0" when the age restriction was zero. The product tags now come from `productTags()` in the domain.
+
+**Refactoring:**
+
+- `domain/menu-url.ts` holds the query parameter names and builds the menu and product links.
+- `domain/text.ts` shares `stripAccents` and `countLabel`; `countSectionProducts` and `restaurantSummary` replace logic repeated in components.
+- Shared components `TopBar` and `SoldOutOverlay`; the grid and list modes share their section markup.
+- `menu.module.css` (576 lines, 6 components) split into one module per component.
+- Presentation, menu and product pages set their own title and description (`domain/page-info.ts`). `loadRestaurant` and `loadMenu` use React `cache()`, so each page still makes 1 or 2 queries.
+
+**Validation:**
+
+| Check | Result |
+|:--|:--|
+| `npm test` | 119 passed, 0 failures (97 before) |
+| `npm run lint`, `npx tsc --noEmit`, `npm run build` | No errors |
+| Screenshots of 10 pages at 390 px, before and after | Identical, except the home page (intended) and a sub-pixel kerning change in the product tags |
+| Production server | Titles checked on every page; repository queries counted per request |
+
+**Not fixed:** a product link with a malformed encoding (such as `%E0%A4%A`) returns HTTP 500. Next.js rejects it in every dynamic route before the page code runs; fixing it would require a middleware, which is not worth it for a URL nobody types. Not-found pages answer HTTP 200 with `noindex`, which is Next.js behavior when a route has a loading screen.
+
+**Commit:** recorded on the `feature/menu-web-refactor` branch, merged into `develop`.

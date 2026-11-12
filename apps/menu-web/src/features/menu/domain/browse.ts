@@ -36,7 +36,9 @@ export function selectSections(menu: Menu, categoryId: string | null): MenuSecti
   return [...menu.categories.flatMap(categorySections), ...loose];
 }
 
-export function countProducts(menu: Menu): number {
-  const ids = selectSections(menu, null).flatMap((section) => section.products.map((p) => p.id));
-  return new Set(ids).size;
+/** Counts each product once, even when it appears in more than one section. */
+export function countSectionProducts(sections: MenuSection[]): number {
+  return new Set(sections.flatMap((section) => section.products.map((p) => p.id))).size;
 }
+
+export const countProducts = (menu: Menu) => countSectionProducts(selectSections(menu, null));

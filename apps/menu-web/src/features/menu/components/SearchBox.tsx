@@ -1,5 +1,5 @@
 import { CloseIcon, SearchIcon } from "./icons";
-import styles from "./menu.module.css";
+import styles from "./search.module.css";
 
 interface Props {
   value: string;

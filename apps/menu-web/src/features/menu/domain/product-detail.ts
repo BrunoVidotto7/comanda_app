@@ -29,6 +29,10 @@ export function productPriceLabel(product: MenuProduct): string {
   return product.priceIsFrom ? `a partir de ${price}` : price;
 }
 
+/** Price label, or "Esgotado" when the product is unavailable. */
+export const productStatusLabel = (product: MenuProduct) =>
+  product.available ? productPriceLabel(product) : "Esgotado";
+
 export function groupHint(group: MenuOptionGroup): string {
   if (group.min === group.max) return `escolha ${group.min}`;
   return group.min > 0 ? `de ${group.min} a ${group.max}` : `até ${group.max}`;
@@ -39,4 +43,19 @@ export function optionPriceLabel(option: MenuOption, group: MenuOptionGroup): st
   if (group.modifierType === "SIZE") return formatPrice(option.extraPrice);
   if (option.extraPrice === 0) return group.isComboChoice ? "incluso" : "grátis";
   return `+ ${formatPrice(option.extraPrice)}`;
+}
+
+export interface ProductTag {
+  label: string;
+  /** Information the customer must not miss, such as allergens. */
+  warning: boolean;
+}
+
+export function productTags(product: MenuProduct): ProductTag[] {
+  return [
+    ...(product.ageRestriction ? [{ label: `Maiores de ${product.ageRestriction} anos`, warning: true }] : []),
+    ...(product.calories ? [{ label: `${product.calories} kcal`, warning: false }] : []),
+    ...product.dietaryTags.map((tag) => ({ label: tag, warning: false })),
+    ...product.allergens.map((tag) => ({ label: `Contém ${tag.toLowerCase()}`, warning: true })),
+  ];
 }

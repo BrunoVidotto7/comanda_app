@@ -2,7 +2,15 @@ import assert from "node:assert/strict";
 import { describe, test } from "node:test";
 
 import type { IHours } from "../../../data/contracts.ts";
-import { formatPrice, getOpeningStatus, restaurantHandle, restaurantInitials, venueNow } from "./restaurant.ts";
+import type { RestaurantProfile } from "../../../data/menu-repository.ts";
+import {
+  formatPrice,
+  getOpeningStatus,
+  restaurantHandle,
+  restaurantInitials,
+  restaurantSummary,
+  venueNow,
+} from "./restaurant.ts";
 
 const hour = (day: number, open: string, close: string, extra: Partial<IHours> = {}): IHours => ({
   day,
@@ -81,5 +89,28 @@ describe("formatPrice", () => {
 
   test("shows no rounding error", () => {
     assert.equal(normalized(formatPrice(0.1 + 0.2)), "R$ 0,30");
+  });
+});
+
+describe("restaurantSummary", () => {
+  const profile = (locationName: string | undefined): RestaurantProfile => ({
+    id: "bar-da-praca",
+    store: { locationName } as RestaurantProfile["store"],
+    presentation: { tagline: "Petiscos", logoUrl: "/mock/logo.png", coverUrl: null, timeZone: null },
+  });
+
+  test("derives the name, handle and initials from the profile", () => {
+    assert.deepEqual(restaurantSummary(profile("Bar da Praça")), {
+      id: "bar-da-praca",
+      name: "Bar da Praça",
+      handle: "bardapraca",
+      initials: "BP",
+      tagline: "Petiscos",
+      logoUrl: "/mock/logo.png",
+    });
+  });
+
+  test("falls back to a generic name when the store has none", () => {
+    assert.equal(restaurantSummary(profile(undefined)).name, "Cardápio");
   });
 });
