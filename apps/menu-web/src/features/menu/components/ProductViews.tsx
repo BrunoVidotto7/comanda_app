@@ -7,9 +7,9 @@ import { useState } from "react";
 import type { MenuSection } from "@/features/menu/domain/browse";
 import type { MenuImage, MenuProduct } from "@/features/menu/domain/menu";
 import { productPriceLabel } from "@/features/menu/domain/product-detail";
+import type { RestaurantSummary } from "@/features/menu/domain/restaurant";
 
 import { PhotoIcon } from "./icons";
-import type { RestaurantSummary } from "./MenuBrowser";
 import styles from "./menu.module.css";
 import { RestaurantAvatar } from "./RestaurantAvatar";
 

@@ -1,7 +1,7 @@
 import type { Menu, MenuCategory, MenuProduct } from "./menu.ts";
+import { stripAccents } from "./text.ts";
 
-const normalize = (text: string) =>
-  text.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().trim();
+const normalize = (text: string) => stripAccents(text).toLowerCase().trim();
 
 function filterCategory(category: MenuCategory, term: string): MenuCategory | null {
   if (normalize(category.name).includes(term)) return category;
