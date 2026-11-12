@@ -1,23 +1,17 @@
 import 'dart:async';
 
 import 'package:flutter/material.dart';
-import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:waiter_mobile/app/app.dart';
-import 'package:waiter_mobile/app/providers.dart';
-import 'package:waiter_mobile/core/clock.dart';
 import 'package:waiter_mobile/features/auth/data/mock_auth_repository.dart';
 import 'package:waiter_mobile/features/auth/domain/auth_repository.dart';
 import 'package:waiter_mobile/features/auth/domain/user_session.dart';
-import 'package:waiter_mobile/features/catalog/data/mock_catalog_repository.dart';
-import 'package:waiter_mobile/features/checks/data/mock_check_repository.dart';
-import 'package:waiter_mobile/features/checks/data/mock_check_store.dart';
 import 'package:waiter_mobile/features/checks/domain/check_repository.dart';
 import 'package:waiter_mobile/features/checks/domain/table_check.dart';
-import 'package:waiter_mobile/features/order/data/mock_order_repository.dart';
 import 'package:waiter_mobile/features/order/domain/order_draft.dart';
 import 'package:waiter_mobile/features/order/domain/order_repository.dart';
-import 'package:waiter_mobile/features/tables/data/mock_table_repository.dart';
+
+import 'helpers/app_actions.dart';
+import 'helpers/app_harness.dart';
 
 class _CountingAuth implements AuthRepository {
   _CountingAuth(this._real);
@@ -80,85 +74,16 @@ class _PendingClose implements CheckRepository {
   }
 }
 
-Future<void> _startApp(
-  WidgetTester tester, {
-  AuthRepository? auth,
-  OrderRepository? orders,
-  CheckRepository Function(CheckRepository real)? checks,
-  Duration loadDelay = Duration.zero,
-  Size size = const Size(390, 844),
-}) async {
-  tester.view.physicalSize = size;
-  tester.view.devicePixelRatio = 1;
-  addTearDown(tester.view.reset);
-  final store = MockCheckStore(clock: () => DateTime(2026, 11, 9, 18));
-  final realChecks = MockCheckRepository(store: store, delay: loadDelay);
-
-  await tester.pumpWidget(
-    ProviderScope(
-      overrides: [
-        authRepositoryProvider.overrideWithValue(
-          auth ?? MockAuthRepository(delay: Duration.zero),
-        ),
-        tableRepositoryProvider.overrideWithValue(
-          MockTableRepository(delay: Duration.zero),
-        ),
-        catalogRepositoryProvider.overrideWithValue(
-          MockCatalogRepository(delay: loadDelay),
-        ),
-        clockProvider.overrideWithValue(() => DateTime(2026, 11, 9, 18)),
-        orderRepositoryProvider.overrideWithValue(
-          orders ?? MockOrderRepository(store: store, delay: Duration.zero),
-        ),
-        checkRepositoryProvider.overrideWithValue(
-          checks?.call(realChecks) ?? realChecks,
-        ),
-      ],
-      child: const ComandaApp(),
-    ),
-  );
-  await tester.pumpAndSettle();
-}
-
-Future<void> _fillLogin(WidgetTester tester) async {
-  await tester.enterText(find.byKey(const Key('login-username')), 'garcom');
-  await tester.enterText(find.byKey(const Key('login-password')), '1234');
-}
-
-Future<void> _signIn(WidgetTester tester) async {
-  await _fillLogin(tester);
-  await tester.tap(find.widgetWithText(FilledButton, 'Entrar'));
-  await tester.pumpAndSettle();
-}
-
-Future<void> _openTable(WidgetTester tester, String number) async {
-  for (final digit in number.split('')) {
-    await tester.tap(find.widgetWithText(InkWell, digit));
-    await tester.pump();
-  }
-  await tester.tap(find.widgetWithText(FilledButton, 'Abrir mesa $number'));
-  await tester.pumpAndSettle();
-}
-
 Future<void> _openItem(WidgetTester tester) async {
-  await tester.tap(find.text('Adicionar itens'));
-  await tester.pumpAndSettle();
-  await tester.enterText(find.byKey(const Key('catalog-search')), '1001');
-  await tester.pumpAndSettle();
-  await tester.tap(find.text('Hambúrguer Clássico'));
-  await tester.pumpAndSettle();
+  await openCatalog(tester);
+  await openProduct(tester, '1001', 'Hambúrguer Clássico');
 }
 
 Future<void> _addItemAndReview(WidgetTester tester) async {
   await _openItem(tester);
-  await tester.tap(find.byKey(const Key('item-submit')));
-  await tester.pumpAndSettle();
-  await tester.tap(find.text('Ver resumo'));
-  await tester.pumpAndSettle();
+  await submitItem(tester);
+  await openReview(tester);
 }
-
-Finder _nav(String label) =>
-    find.descendant(of: find.byType(NavigationBar), matching: find.text(label));
 
 Future<void> _meetsGuidelines(WidgetTester tester) async {
   await expectLater(tester, meetsGuideline(androidTapTargetGuideline));
@@ -173,23 +98,23 @@ Future<void> _visitAllScreens(
   Future<void> Function(String screen) check,
 ) async {
   await check('login');
-  await _signIn(tester);
+  await signIn(tester);
   await check('teclado');
 
-  await tester.tap(_nav('Mesas abertas'));
+  await tester.tap(navItem('Mesas abertas'));
   await tester.pumpAndSettle();
   await check('mesas abertas');
 
-  await tester.tap(_nav('Cardápio'));
+  await tester.tap(navItem('Cardápio'));
   await tester.pumpAndSettle();
   await check('cardápio');
   await tester.tap(find.text('Hambúrguer Clássico'));
   await tester.pumpAndSettle();
   await check('cardápio expandido');
 
-  await tester.tap(_nav('Mesa'));
+  await tester.tap(navItem('Mesa'));
   await tester.pumpAndSettle();
-  await _openTable(tester, '9');
+  await openTable(tester, '9');
   await check('comanda');
 
   await tester.tap(find.text('Fechar comanda'));
@@ -227,7 +152,7 @@ void main() {
     tester,
   ) async {
     final handle = tester.ensureSemantics();
-    await _startApp(tester);
+    await pumpApp(tester);
 
     await _visitAllScreens(tester, (_) => _meetsGuidelines(tester));
 
@@ -238,7 +163,7 @@ void main() {
     testWidgets('telas aceitam texto ampliado em $scale vez', (tester) async {
       tester.platformDispatcher.textScaleFactorTestValue = scale;
       addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
-      await _startApp(tester);
+      await pumpApp(tester);
 
       await _visitAllScreens(tester, (screen) async {
         expect(tester.takeException(), isNull, reason: screen);
@@ -250,9 +175,9 @@ void main() {
     testWidgets('da confirmação vai ao teclado, não ao pedido enviado', (
       tester,
     ) async {
-      await _startApp(tester);
-      await _signIn(tester);
-      await _openTable(tester, '12');
+      await pumpApp(tester);
+      await signIn(tester);
+      await openTable(tester, '12');
       await _addItemAndReview(tester);
       await tester.tap(find.text('Enviar para a cozinha'));
       await tester.pumpAndSettle();
@@ -265,9 +190,9 @@ void main() {
 
     testWidgets('durante o envio não sai da revisão', (tester) async {
       final orders = _PendingOrders();
-      await _startApp(tester, orders: orders);
-      await _signIn(tester);
-      await _openTable(tester, '12');
+      await pumpApp(tester, orders: orders);
+      await signIn(tester);
+      await openTable(tester, '12');
       await _addItemAndReview(tester);
       await tester.tap(find.text('Enviar para a cozinha'));
       await tester.pump();
@@ -284,8 +209,8 @@ void main() {
       final auth = _CountingAuth(
         MockAuthRepository(delay: const Duration(milliseconds: 50)),
       );
-      await _startApp(tester, auth: auth);
-      await _fillLogin(tester);
+      await pumpApp(tester, auth: auth);
+      await fillLogin(tester);
 
       await tester.tap(find.byType(FilledButton));
       await tester.pump();
@@ -297,9 +222,9 @@ void main() {
 
     testWidgets('pedido é enviado uma única vez', (tester) async {
       final orders = _PendingOrders();
-      await _startApp(tester, orders: orders);
-      await _signIn(tester);
-      await _openTable(tester, '12');
+      await pumpApp(tester, orders: orders);
+      await signIn(tester);
+      await openTable(tester, '12');
       await _addItemAndReview(tester);
 
       await tester.tap(find.text('Enviar para a cozinha'));
@@ -312,9 +237,9 @@ void main() {
 
     testWidgets('fechamento é enviado uma única vez', (tester) async {
       late _PendingClose checks;
-      await _startApp(tester, checks: (real) => checks = _PendingClose(real));
-      await _signIn(tester);
-      await _openTable(tester, '9');
+      await pumpApp(tester, checks: (real) => checks = _PendingClose(real));
+      await signIn(tester);
+      await openTable(tester, '9');
       await tester.tap(find.text('Fechar comanda'));
       await tester.pumpAndSettle();
 
@@ -329,8 +254,8 @@ void main() {
 
   group('sair da conta', () {
     testWidgets('pede confirmação e pode ser cancelado', (tester) async {
-      await _startApp(tester);
-      await _signIn(tester);
+      await pumpApp(tester);
+      await signIn(tester);
 
       await tester.tap(find.text('Sair'));
       await tester.pumpAndSettle();
@@ -358,24 +283,24 @@ void main() {
     }
 
     testWidgets('mesas abertas mostram indicador', (tester) async {
-      await _startApp(tester, loadDelay: delay);
-      await _signIn(tester);
+      await pumpApp(tester, loadDelay: delay);
+      await signIn(tester);
 
-      await tester.tap(_nav('Mesas abertas'));
+      await tester.tap(navItem('Mesas abertas'));
       await expectSpinnerThenContent(tester, find.text('3 mesas'));
     });
 
     testWidgets('cardápio mostra indicador', (tester) async {
-      await _startApp(tester, loadDelay: delay);
-      await _signIn(tester);
+      await pumpApp(tester, loadDelay: delay);
+      await signIn(tester);
 
-      await tester.tap(_nav('Cardápio'));
+      await tester.tap(navItem('Cardápio'));
       await expectSpinnerThenContent(tester, find.text('Hambúrguer Clássico'));
     });
 
     testWidgets('comanda mostra indicador', (tester) async {
-      await _startApp(tester, loadDelay: delay);
-      await _signIn(tester);
+      await pumpApp(tester, loadDelay: delay);
+      await signIn(tester);
       for (final digit in ['9']) {
         await tester.tap(find.widgetWithText(InkWell, digit));
         await tester.pump();
