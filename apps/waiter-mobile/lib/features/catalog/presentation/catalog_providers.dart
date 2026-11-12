@@ -6,16 +6,15 @@ import '../../auth/presentation/session_controller.dart';
 import '../domain/catalog.dart';
 import '../domain/catalog_repository.dart';
 
-/// Cardápio carregado do restaurante. Recarregar exige invalidar este
-/// provider.
+/// The restaurant's loaded menu. Reloading requires invalidating this provider.
 final catalogMenuProvider = FutureProvider.autoDispose<CatalogMenu>((ref) {
   return ref
       .watch(catalogRepositoryProvider)
       .getMenu(restaurantId: ref.watch(restaurantIdProvider));
 }, retry: (_, _) => null);
 
-/// Cardápio disponível agora. As telas ficam abertas por muito tempo, então
-/// os horários das seções são reaplicados a cada minuto, sem nova consulta.
+/// Menu available now. Screens stay open for a long time, so the section hours
+/// are reapplied every minute, without a new query.
 final catalogProvider = Provider.autoDispose<AsyncValue<Catalog>>((ref) {
   final now = ref.watch(currentMinuteProvider);
   return ref.watch(catalogMenuProvider).whenData((menu) => menu.resolveAt(now));

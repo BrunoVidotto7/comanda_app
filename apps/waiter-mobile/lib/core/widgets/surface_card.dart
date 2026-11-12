@@ -23,7 +23,7 @@ class SurfaceCard extends StatelessWidget {
   }
 }
 
-/// Cartão com linhas separadas por um traço fino.
+/// Card with rows separated by a thin line.
 class DividedCard extends StatelessWidget {
   const DividedCard({required this.children, super.key});
 
@@ -53,7 +53,7 @@ class DividedCard extends StatelessWidget {
   }
 }
 
-/// Total de um pedido ou de uma comanda.
+/// Total of an order or a check.
 class TotalCard extends StatelessWidget {
   const TotalCard({required this.label, required this.totalCents, super.key});
 

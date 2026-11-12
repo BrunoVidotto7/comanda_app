@@ -13,7 +13,7 @@ export const metadata: Metadata = {
   description: "Cardápio digital",
 };
 
-// Aplica o tema salvo antes da primeira pintura, para evitar troca visível de cores.
+// Applies the saved theme before the first paint, to avoid a visible color switch.
 const applySavedTheme = `try{var t=localStorage.getItem("comanda-theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch(e){}`;
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

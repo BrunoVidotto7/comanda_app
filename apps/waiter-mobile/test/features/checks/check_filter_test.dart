@@ -21,20 +21,20 @@ List<String> _tables(List<TableCheck> checks) =>
     checks.map((c) => c.tableNumber).toList();
 
 void main() {
-  test('ordena da comanda mais antiga para a mais recente', () {
+  test('sorts from the oldest check to the newest', () {
     expect(_tables(filterChecks(_checks)), ['3', '15', '12']);
   });
 
-  test('busca pelo início do número da mesa', () {
+  test('searches by the start of the table number', () {
     expect(_tables(filterChecks(_checks, query: '1')), ['15', '12']);
     expect(_tables(filterChecks(_checks, query: '5')), isEmpty);
   });
 
-  test('ignora espaços em volta da busca', () {
+  test('ignores spaces around the search', () {
     expect(_tables(filterChecks(_checks, query: ' 3 ')), ['3']);
   });
 
-  test('filtra por origem da comanda', () {
+  test('filters by check origin', () {
     expect(_tables(filterChecks(_checks, origin: CheckOrigin.app)), ['12']);
     expect(_tables(filterChecks(_checks, origin: CheckOrigin.pos)), [
       '3',
@@ -42,7 +42,7 @@ void main() {
     ]);
   });
 
-  test('conta as unidades das linhas', () {
+  test('counts the units of the lines', () {
     final check = TableCheck(
       number: '1',
       tableNumber: '1',

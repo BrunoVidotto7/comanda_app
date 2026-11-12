@@ -8,7 +8,7 @@ interface Props {
   size: number;
 }
 
-/** Logo do restaurante com anel de destaque, ou as iniciais quando não há logo. */
+/** Restaurant logo with a highlight ring, or the initials when there is no logo. */
 export function RestaurantAvatar({ logoUrl, initials, size }: Props) {
   return (
     <div className={styles.ring} style={{ width: size, height: size }}>

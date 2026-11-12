@@ -63,7 +63,7 @@ class _CatalogScreenState extends ConsumerState<CatalogScreen> {
     final catalog = ref.watch(catalogProvider);
     final draft = ref.watch(orderDraftProvider(widget.tableNumber));
 
-    // A confirmação de item adicionado não deve acompanhar o garçom.
+    // The item-added confirmation should not follow the waiter around.
     return PopScope(
       onPopInvokedWithResult: (didPop, _) {
         if (didPop) ScaffoldMessenger.of(context).hideCurrentSnackBar();

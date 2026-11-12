@@ -4,7 +4,7 @@ import 'package:waiter_mobile/features/order/data/mock_order_repository.dart';
 import 'package:waiter_mobile/features/order/domain/order_repository.dart';
 
 void main() {
-  test('devolve um número de pedido diferente a cada envio', () async {
+  test('returns a different order number for each submission', () async {
     final repository = MockOrderRepository(
       store: MockCheckStore(),
       delay: Duration.zero,
@@ -24,7 +24,7 @@ void main() {
     expect(first.displayNumber, isNot(second.displayNumber));
   });
 
-  test('prioriza o número curto do pedido, como os Models indicam', () {
+  test('prefers the short order number, as the Models indicate', () {
     expect(
       const SubmittedOrder(
         number: '4521/8890',

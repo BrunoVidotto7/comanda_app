@@ -7,7 +7,7 @@ String _read(String path) =>
 
 void main() {
   for (final restaurant in ['chill-burger', 'bar-da-praca']) {
-    test('o cardápio mock de $restaurant está sincronizado', () {
+    test('the $restaurant mock menu is in sync', () {
       expect(
         _read('assets/mock/restaurants/$restaurant/menu.json'),
         _read('../../contracts/fixtures/restaurants/$restaurant/menu.json'),

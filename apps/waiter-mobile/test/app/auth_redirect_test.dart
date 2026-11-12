@@ -2,19 +2,19 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:waiter_mobile/app/auth_redirect.dart';
 
 void main() {
-  test('sem sessão, qualquer tela leva ao login', () {
+  test('without a session, any screen leads to login', () {
     expect(authRedirect(isSignedIn: false, location: '/mesa'), '/login');
   });
 
-  test('sem sessão, o login permanece', () {
+  test('without a session, login stays', () {
     expect(authRedirect(isSignedIn: false, location: '/login'), isNull);
   });
 
-  test('com sessão, o login leva à tela principal', () {
+  test('with a session, login leads to the home screen', () {
     expect(authRedirect(isSignedIn: true, location: '/login'), '/mesa');
   });
 
-  test('com sessão, as demais telas permanecem', () {
+  test('with a session, the other screens stay', () {
     expect(authRedirect(isSignedIn: true, location: '/mesa/12'), isNull);
   });
 }

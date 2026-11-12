@@ -62,63 +62,63 @@ describe("findProduct", () => {
     looseProducts: [product("9")],
   };
 
-  test("encontra produto e o nome da categoria", () => {
+  test("finds the product and the category name", () => {
     const found = findProduct(menu, productSlug(product("1")));
     assert.equal(found?.product.type, "ITEM");
     assert.equal(found?.categoryName, "Categoria a");
   });
 
-  test("encontra produto em subcategoria", () => {
+  test("finds a product in a subcategory", () => {
     assert.equal(findProduct(menu, productSlug(product("2")))?.categoryName, "Categoria s");
   });
 
-  test("diferencia produtos de mesmo id e tipos diferentes", () => {
+  test("tells apart products with the same id and different types", () => {
     assert.equal(findProduct(menu, productSlug(product("1", "COMBO_MEAL")))?.categoryName, "Categoria b");
   });
 
-  test("encontra produto fora de categorias", () => {
+  test("finds a product outside categories", () => {
     const found = findProduct(menu, productSlug(product("9")));
     assert.equal(found?.product.id, "9");
     assert.equal(found?.categoryName, null);
   });
 
-  test("retorna null para produto inexistente", () => {
+  test("returns null for a nonexistent product", () => {
     assert.equal(findProduct(menu, "item-404"), null);
   });
 });
 
 describe("groupHint", () => {
-  test("escolha obrigatória de quantidade fixa", () => {
+  test("required choice of a fixed quantity", () => {
     assert.equal(groupHint(group({ min: 1, max: 1 })), "escolha 1");
   });
 
-  test("limite máximo em grupo opcional", () => {
+  test("maximum limit in an optional group", () => {
     assert.equal(groupHint(group({ min: 0, max: 3 })), "até 3");
   });
 
-  test("intervalo de escolhas", () => {
+  test("range of choices", () => {
     assert.equal(groupHint(group({ min: 1, max: 3 })), "de 1 a 3");
   });
 });
 
 describe("optionPriceLabel", () => {
-  test("acréscimo em adicional pago", () => {
+  test("surcharge on a paid add-on", () => {
     assert.equal(normalized(optionPriceLabel(option({ extraPrice: 1 }), group())), "+ R$ 1,00");
   });
 
-  test("adicional sem custo", () => {
+  test("free add-on", () => {
     assert.equal(optionPriceLabel(option({ extraPrice: 0 }), group()), "grátis");
   });
 
-  test("opção de combo sem acréscimo", () => {
+  test("combo option without a surcharge", () => {
     assert.equal(optionPriceLabel(option({ extraPrice: 0 }), group({ isComboChoice: true })), "incluso");
   });
 
-  test("tamanho mostra o preço integral", () => {
+  test("size shows the full price", () => {
     assert.equal(normalized(optionPriceLabel(option({ extraPrice: 2.5 }), group({ modifierType: "SIZE" }))), "R$ 2,50");
   });
 
-  test("opção indisponível informa esgotado", () => {
+  test("unavailable option shows sold out", () => {
     assert.equal(optionPriceLabel(option({ available: false }), group()), "Esgotado");
   });
 });

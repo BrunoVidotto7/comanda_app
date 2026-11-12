@@ -12,7 +12,7 @@ UserSession _session(UserRole role) => UserSession(
 
 void main() {
   for (final role in UserRole.values) {
-    test('na V1, $role pode fechar comanda', () {
+    test('in V1, $role can close a check', () {
       expect(canPerform(_session(role), AppAction.closeCheck), isTrue);
     });
   }

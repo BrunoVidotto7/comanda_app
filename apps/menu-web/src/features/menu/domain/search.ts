@@ -15,7 +15,7 @@ function filterProducts(products: MenuProduct[], term: string): MenuProduct[] {
   return products.filter((product) => normalize(product.name).includes(term));
 }
 
-/** Mantém o que corresponde à busca pelo nome do prato ou da categoria. */
+/** Keeps what matches the search by dish or category name. */
 export function filterMenu(menu: Menu, query: string): Menu {
   const term = normalize(query);
   if (!term) return menu;

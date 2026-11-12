@@ -4,7 +4,7 @@ import '../money.dart';
 import '../theme/app_colors.dart';
 import '../theme/app_text.dart';
 
-/// Linha de pedido ou de comanda: nome, escolhas, observação e valor.
+/// Order or check line: name, choices, note and amount.
 class LineSummary extends StatelessWidget {
   const LineSummary({
     required this.name,
@@ -21,10 +21,10 @@ class LineSummary extends StatelessWidget {
   final String notes;
   final int totalCents;
 
-  /// Exibida antes do nome, como "2×", quando informada.
+  /// Shown before the name, as "2×", when given.
   final int? quantity;
 
-  /// Textos menores, para a consulta da comanda.
+  /// Smaller text, for viewing the check.
   final bool compact;
 
   @override

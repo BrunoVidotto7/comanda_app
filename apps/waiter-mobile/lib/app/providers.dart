@@ -13,7 +13,7 @@ import '../features/order/domain/order_repository.dart';
 import '../features/tables/data/mock_table_repository.dart';
 import '../features/tables/domain/table_repository.dart';
 
-// Ponto único de troca entre os mocks e as implementações reais.
+// Single swap point between the mocks and the real implementations.
 
 final authRepositoryProvider = Provider<AuthRepository>(
   (ref) => MockAuthRepository(),
@@ -37,5 +37,5 @@ final checkRepositoryProvider = Provider<CheckRepository>(
   (ref) => MockCheckRepository(store: ref.watch(_mockCheckStoreProvider)),
 );
 
-/// Dica exibida no login. Deve ser `null` com a autenticação real.
+/// Hint shown on the login screen. Must be `null` with real authentication.
 final loginHintProvider = Provider<String?>((ref) => mockLoginHint);

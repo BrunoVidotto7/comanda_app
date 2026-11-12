@@ -2,8 +2,8 @@ import '../../order/domain/order_draft.dart';
 import '../domain/table_check.dart';
 import 'mock_checks.dart';
 
-/// Memória compartilhada pelos mocks de pedido e de comanda, para que um
-/// pedido enviado apareça na comanda da mesa. Reinicia junto com o app.
+/// Memory shared by the order and check mocks, so that a submitted order
+/// appears on the table's check. Resets with the app.
 class MockCheckStore {
   MockCheckStore({DateTime Function()? clock})
     : _clock = clock ?? DateTime.now {
@@ -23,7 +23,7 @@ class MockCheckStore {
   TableCheck? check(String restaurantId, String tableNumber) =>
       _checks[restaurantId]?[tableNumber];
 
-  /// Acrescenta as linhas à comanda da mesa, abrindo-a se preciso.
+  /// Adds the lines to the table's check, opening it if needed.
   void addOrder(
     String restaurantId,
     String tableNumber,
@@ -56,7 +56,7 @@ class MockCheckStore {
     );
   }
 
-  /// Devolve `false` quando a mesa não tem comanda aberta.
+  /// Returns `false` when the table has no open check.
   bool close(String restaurantId, String tableNumber) =>
       _checks[restaurantId]?.remove(tableNumber) != null;
 }

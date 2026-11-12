@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
-/// Voltar do cabeçalho escuro. Fica desativado durante um envio.
+/// Back button on the dark header. Disabled during a submission.
 class BackChevronButton extends StatelessWidget {
   const BackChevronButton({
     required this.tooltip,

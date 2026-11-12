@@ -7,7 +7,7 @@ import type { MouseEvent } from "react";
 import { ChevronLeftIcon } from "./icons";
 import styles from "./menu.module.css";
 
-/** Volta pelo histórico quando veio do menu, para manter a posição da rolagem. */
+/** Goes back through history when coming from the menu, to keep the scroll position. */
 export function BackLink({ href, cameFromMenu }: { href: string; cameFromMenu: boolean }) {
   const router = useRouter();
 

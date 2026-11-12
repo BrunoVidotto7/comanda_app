@@ -45,24 +45,21 @@ void main() {
     lines: lines,
   );
 
-  test(
-    'traz as comandas abertas do restaurante, de todas as origens',
-    () async {
-      final open = await checks.getOpenChecks(restaurantId: _restaurant);
+  test("brings the restaurant's open checks, from every origin", () async {
+    final open = await checks.getOpenChecks(restaurantId: _restaurant);
 
-      expect(open.map((c) => c.tableNumber), containsAll(['3', '15', '9']));
-      expect(open.any((c) => c.openedByPos), isTrue);
-      expect(open.any((c) => !c.openedByPos), isTrue);
-    },
-  );
+    expect(open.map((c) => c.tableNumber), containsAll(['3', '15', '9']));
+    expect(open.any((c) => c.openedByPos), isTrue);
+    expect(open.any((c) => !c.openedByPos), isTrue);
+  });
 
-  test('mantém as comandas isoladas por restaurante', () async {
+  test('keeps the checks isolated per restaurant', () async {
     final open = await checks.getOpenChecks(restaurantId: 'bar-da-praca');
 
     expect(open.map((c) => c.tableNumber), ['5']);
   });
 
-  test('o total da comanda inicial é a soma das linhas', () async {
+  test('the initial check total is the sum of the lines', () async {
     final open = await checks.getOpenChecks(restaurantId: _restaurant);
 
     for (final check in open) {
@@ -73,14 +70,14 @@ void main() {
     }
   });
 
-  test('mesa sem comanda devolve vazio', () async {
+  test('a table without a check returns empty', () async {
     expect(
       await checks.getCheck(restaurantId: _restaurant, tableNumber: '12'),
       isNull,
     );
   });
 
-  test('o envio do pedido abre a comanda da mesa', () async {
+  test("submitting the order opens the table's check", () async {
     await send('12', _lines('Chope', 520, quantity: 2));
 
     final check = await checks.getCheck(
@@ -96,7 +93,7 @@ void main() {
     expect(check.openedAt, DateTime(2026, 11, 9, 18));
   });
 
-  test('novo pedido entra na mesma comanda, em lista única', () async {
+  test('a new order goes into the same check, in a single list', () async {
     await send('12', _lines('Chope', 520));
     final first = await checks.getCheck(
       restaurantId: _restaurant,
@@ -114,14 +111,14 @@ void main() {
     expect(second.totalCents, 820);
   });
 
-  test('fechar remove a comanda das abertas', () async {
+  test('closing removes the check from the open ones', () async {
     await checks.closeCheck(restaurantId: _restaurant, tableNumber: '3');
 
     final open = await checks.getOpenChecks(restaurantId: _restaurant);
     expect(open.map((c) => c.tableNumber), isNot(contains('3')));
   });
 
-  test('fechar comanda inexistente informa o erro', () {
+  test('closing a nonexistent check reports the error', () {
     expect(
       checks.closeCheck(restaurantId: _restaurant, tableNumber: '12'),
       throwsA(isA<CheckNotFoundException>()),

@@ -3,9 +3,9 @@ import type { MenuRepository, RestaurantProfile } from "../menu-repository.ts";
 import { fixtures } from "./fixtures.ts";
 
 export interface MockOptions {
-  /** Latência simulada, para exercitar os estados de carregamento. */
+  /** Simulated latency, to exercise the loading states. */
   delayMs?: number;
-  /** Faz toda consulta falhar, para exercitar os estados de erro. */
+  /** Makes every query fail, to exercise the error states. */
   shouldFail?: boolean;
 }
 

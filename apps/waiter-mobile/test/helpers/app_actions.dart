@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
-// Passos de uso do app repetidos pelos testes de fluxo.
+// App usage steps repeated by the flow tests.
 
 Future<void> fillLogin(
   WidgetTester tester, {
@@ -37,14 +37,14 @@ Future<void> typeTable(WidgetTester tester, String number) async {
   }
 }
 
-/// Digita o número no teclado e abre a mesa.
+/// Types the number on the keypad and opens the table.
 Future<void> openTable(WidgetTester tester, String number) async {
   await typeTable(tester, number);
   await tester.tap(find.widgetWithText(FilledButton, 'Abrir mesa $number'));
   await tester.pumpAndSettle();
 }
 
-/// Da tela da mesa, abre o cardápio para lançar itens.
+/// From the table screen, opens the menu to place items.
 Future<void> openCatalog(WidgetTester tester) async {
   await tester.tap(find.text('Adicionar itens'));
   await tester.pumpAndSettle();
@@ -55,20 +55,20 @@ Future<void> searchCatalog(WidgetTester tester, String query) async {
   await tester.pumpAndSettle();
 }
 
-/// No cardápio, busca pelo código e abre a personalização do produto.
+/// On the menu, searches by code and opens the product customization.
 Future<void> openProduct(WidgetTester tester, String code, String name) async {
   await searchCatalog(tester, code);
   await tester.tap(find.text(name));
   await tester.pumpAndSettle();
 }
 
-/// Na personalização, adiciona o item ao pedido.
+/// On the customization screen, adds the item to the order.
 Future<void> submitItem(WidgetTester tester) async {
   await tester.tap(find.byKey(const Key('item-submit')));
   await tester.pumpAndSettle();
 }
 
-/// No cardápio, adiciona um Hambúrguer Clássico sem alterações.
+/// On the menu, adds a Hambúrguer Clássico without changes.
 Future<void> addClassic(WidgetTester tester) async {
   await openProduct(tester, '1001', 'Hambúrguer Clássico');
   await submitItem(tester);
@@ -79,7 +79,7 @@ Future<void> openReview(WidgetTester tester) async {
   await tester.pumpAndSettle();
 }
 
-/// No cardápio, revisa e envia o pedido em montagem.
+/// On the menu, reviews and submits the order draft.
 Future<void> sendDraft(WidgetTester tester) async {
   await openReview(tester);
   await tester.tap(find.text('Enviar para a cozinha'));

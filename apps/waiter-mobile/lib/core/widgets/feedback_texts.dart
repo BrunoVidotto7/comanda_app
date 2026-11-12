@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../theme/app_colors.dart';
 
-/// Erro de uma ação, anunciado pelo leitor de tela assim que aparece.
+/// Error from an action, announced by the screen reader as soon as it appears.
 class InlineErrorText extends StatelessWidget {
   const InlineErrorText(
     this.message, {
@@ -32,7 +32,7 @@ class InlineErrorText extends StatelessWidget {
   }
 }
 
-/// Aviso de lista vazia ou de conteúdo ausente.
+/// Notice for an empty list or missing content.
 class EmptyMessage extends StatelessWidget {
   const EmptyMessage(this.message, {super.key});
 

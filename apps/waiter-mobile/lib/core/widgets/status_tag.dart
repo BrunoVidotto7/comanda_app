@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
-/// Etiqueta curta de estado, como "Esgotado" ou "Comanda aberta".
+/// Short status tag, such as "Esgotado" (sold out) or "Comanda aberta" (check
+/// open).
 class StatusTag extends StatelessWidget {
   const StatusTag({
     required this.label,
@@ -14,7 +15,7 @@ class StatusTag extends StatelessWidget {
   final Color background;
   final Color foreground;
 
-  /// Versão menor, para acompanhar um texto na mesma linha.
+  /// Smaller version, to sit next to text on the same line.
   final bool compact;
 
   @override

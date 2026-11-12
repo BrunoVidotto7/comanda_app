@@ -1,6 +1,6 @@
 import 'routes.dart';
 
-/// Devolve o destino obrigatório conforme a sessão, ou `null` para permanecer.
+/// Returns the required destination for the session, or `null` to stay.
 String? authRedirect({required bool isSignedIn, required String location}) {
   final isOnLogin = location == AppRoutes.login;
   if (!isSignedIn) return isOnLogin ? null : AppRoutes.login;

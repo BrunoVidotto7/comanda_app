@@ -6,7 +6,7 @@ import '../../checks/presentation/check_providers.dart';
 import '../domain/order_repository.dart';
 import 'order_draft_controller.dart';
 
-/// Resumo exibido na confirmação de um pedido enviado.
+/// Summary shown on the confirmation of a submitted order.
 class OrderSentSummary {
   const OrderSentSummary({
     required this.order,
@@ -19,8 +19,8 @@ class OrderSentSummary {
   final int totalCents;
 }
 
-/// Envio do pedido em montagem de uma mesa. O estado indica se há um envio
-/// em andamento e guarda a falha do último.
+/// Submission of a table's order draft. The state tells whether a submission is
+/// in progress and keeps the last failure.
 final submitOrderProvider = NotifierProvider.autoDispose
     .family<SubmitOrderController, AsyncValue<void>, String>(
       SubmitOrderController.new,
@@ -34,8 +34,8 @@ class SubmitOrderController extends Notifier<AsyncValue<void>> {
   @override
   AsyncValue<void> build() => const AsyncData(null);
 
-  /// Devolve o resumo do pedido enviado, ou `null` se nada foi enviado. Em
-  /// caso de sucesso, limpa o rascunho e atualiza as consultas de comandas.
+  /// Returns the summary of the submitted order, or `null` if nothing was sent.
+  /// On success, clears the draft and refreshes the check queries.
   Future<OrderSentSummary?> submit() async {
     final session = ref.read(sessionProvider);
     final draft = ref.read(orderDraftProvider(tableNumber));

@@ -3,13 +3,14 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../app/providers.dart';
 import '../domain/user_session.dart';
 
-/// Sessão atual, mantida em memória: fechar o app exige novo login.
+/// Current session, kept in memory: closing the app requires a new login.
 final sessionProvider = NotifierProvider<SessionController, UserSession?>(
   SessionController.new,
 );
 
-/// Restaurante da sessão, para as consultas das telas internas. Sem sessão,
-/// lança [StateError]: essas telas só existem com alguém conectado.
+/// The session's restaurant, for the queries of the inner screens. Without a
+/// session, throws [StateError]: those screens only exist with someone signed
+/// in.
 final restaurantIdProvider = Provider<String>((ref) {
   final session = ref.watch(sessionProvider);
   if (session == null) throw StateError('Sessão encerrada');

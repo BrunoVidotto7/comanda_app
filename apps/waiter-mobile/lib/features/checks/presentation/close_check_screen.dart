@@ -16,8 +16,8 @@ import 'check_providers.dart';
 import 'check_widgets.dart';
 import 'close_check_controller.dart';
 
-/// Conferência do consumo antes de fechar. Não trata pagamento, divisão de
-/// conta, descontos ou taxas, que ainda não foram definidos.
+/// Review of what was consumed before closing. Does not handle payment, bill
+/// splitting, discounts or fees, which have not been defined yet.
 class CloseCheckScreen extends ConsumerStatefulWidget {
   const CloseCheckScreen({required this.tableNumber, super.key});
 

@@ -1,7 +1,7 @@
 import '../../../core/money.dart';
 import '../domain/catalog.dart';
 
-// Textos do cardápio exibidos nas telas.
+// Menu texts shown on the screens.
 
 String catalogPriceLabel(CatalogProduct product) {
   final parts = <String>[];

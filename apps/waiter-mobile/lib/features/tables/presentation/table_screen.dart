@@ -15,7 +15,7 @@ import '../../checks/presentation/check_providers.dart';
 import '../../checks/presentation/check_widgets.dart';
 import '../../order/presentation/order_draft_controller.dart';
 
-/// Mesa identificada, com a comanda aberta quando houver.
+/// Identified table, with its open check when there is one.
 class TableScreen extends ConsumerWidget {
   const TableScreen({required this.number, super.key});
 

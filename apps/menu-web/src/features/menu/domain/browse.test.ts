@@ -37,46 +37,46 @@ const menu: Menu = {
 };
 
 describe("parseViewMode", () => {
-  test("aceita os três modos", () => {
+  test("accepts the three modes", () => {
     assert.equal(parseViewMode("grade"), "grade");
     assert.equal(parseViewMode("feed"), "feed");
     assert.equal(parseViewMode("lista"), "lista");
   });
 
-  test("usa grade para valor ausente ou inválido", () => {
+  test("uses grid for a missing or invalid value", () => {
     assert.equal(parseViewMode(null), "grade");
     assert.equal(parseViewMode("outro"), "grade");
   });
 });
 
 describe("parseCategoryId", () => {
-  test("mantém categoria existente", () => {
+  test("keeps an existing category", () => {
     assert.equal(parseCategoryId("b", menu), "b");
   });
 
-  test("descarta categoria inexistente", () => {
+  test("discards a nonexistent category", () => {
     assert.equal(parseCategoryId("zzz", menu), null);
     assert.equal(parseCategoryId(null, menu), null);
   });
 
-  test("não aceita subcategoria como destaque", () => {
+  test("does not accept a subcategory as a highlight", () => {
     assert.equal(parseCategoryId("a1", menu), null);
   });
 });
 
 describe("selectSections", () => {
-  test("agrupa tudo por categoria quando nenhuma está selecionada", () => {
+  test("groups everything by category when none is selected", () => {
     assert.deepEqual(
       selectSections(menu, null).map((s) => [s.id, s.products.map((p) => p.id)]),
       [["a", ["1"]], ["a1", ["2"]], ["b", ["3", "1"]], ["loose", ["9"]]],
     );
   });
 
-  test("mostra só a categoria selecionada e suas subcategorias", () => {
+  test("shows only the selected category and its subcategories", () => {
     assert.deepEqual(selectSections(menu, "a").map((s) => s.id), ["a", "a1"]);
   });
 
-  test("não cria seção para categoria sem produto próprio", () => {
+  test("does not create a section for a category without its own products", () => {
     const withEmptyParent: Menu = {
       categories: [category("p", [], [category("f", ["5"])])],
       looseProducts: [],
@@ -84,14 +84,14 @@ describe("selectSections", () => {
     assert.deepEqual(selectSections(withEmptyParent, null).map((s) => s.id), ["f"]);
   });
 
-  test("não cria seção de avulsos quando não há", () => {
+  test("does not create a loose-products section when there are none", () => {
     const noLoose: Menu = { ...menu, looseProducts: [] };
     assert.ok(selectSections(noLoose, null).every((s) => s.id !== "loose"));
   });
 });
 
 describe("countProducts", () => {
-  test("conta cada produto uma vez, mesmo em duas categorias", () => {
+  test("counts each product once, even in two categories", () => {
     assert.equal(countProducts(menu), 4);
   });
 });

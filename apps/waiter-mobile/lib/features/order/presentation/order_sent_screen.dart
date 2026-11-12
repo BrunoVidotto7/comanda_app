@@ -9,7 +9,8 @@ import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_text.dart';
 import 'submit_order_controller.dart';
 
-/// Confirmação do envio. Voltar leva à tela de mesa, nunca ao pedido já enviado.
+/// Submission confirmation. Going back leads to the table screen, never to the
+/// order already sent.
 class OrderSentScreen extends StatelessWidget {
   const OrderSentScreen({
     required this.tableNumber,

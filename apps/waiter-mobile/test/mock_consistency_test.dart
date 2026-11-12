@@ -44,23 +44,23 @@ Iterable<CatalogProduct> _products(Catalog catalog) {
 
 void main() {
   for (final restaurant in _restaurants) {
-    group('cardápio mock de $restaurant conforme os Models', () {
+    group('$restaurant mock menu follows the Models', () {
       final menu = PosMenuDto.fromJson(_menuJson(restaurant));
       String key(String type, String id) => '$type:$id';
       final keys = menu.entities.map((e) => key(e.type, e.id)).toList();
 
-      test('tipo e id identificam cada entidade uma única vez', () {
+      test('type and id identify each entity only once', () {
         expect(keys.toSet(), hasLength(keys.length));
       });
 
-      test('todos os tipos existem no contrato', () {
+      test('all types exist in the contract', () {
         expect(
           menu.entities.map((e) => e.type).toSet().difference(_validTypes),
           isEmpty,
         );
       });
 
-      test('todas as ligações apontam para entidades existentes', () {
+      test('all links point to existing entities', () {
         final links = [...menu.root, ...menu.entities.expand((e) => e.links)];
         final known = keys.toSet();
         final broken = links
@@ -70,7 +70,7 @@ void main() {
         expect(broken, isEmpty);
       });
 
-      test('itens têm preço e disponibilidade', () {
+      test('items have price and availability', () {
         for (final item in menu.entities.where(
           (e) => _sellable.contains(e.type),
         )) {
@@ -79,7 +79,7 @@ void main() {
         }
       });
 
-      test('grupos têm limites válidos e opções', () {
+      test('groups have valid limits and options', () {
         for (final group in menu.entities.where(
           (e) => _groupTypes.contains(e.type),
         )) {
@@ -90,7 +90,7 @@ void main() {
         }
       });
 
-      test('ingredientes removíveis seguem a regra do tipo INGR', () {
+      test('removable ingredients follow the INGR type rule', () {
         final byKey = {for (final e in menu.entities) key(e.type, e.id): e};
         final ingredientGroups = menu.entities.where(
           (e) => e.modifierType == 'INGR',
@@ -105,22 +105,22 @@ void main() {
       });
     });
 
-    test('$restaurant tem mesas mock', () {
+    test('$restaurant has mock tables', () {
       expect(mockTablesByRestaurant[restaurant], isNotEmpty);
     });
   }
 
-  test('contas mock pertencem a restaurantes existentes', () {
+  test('mock accounts belong to existing restaurants', () {
     for (final user in mockUsers.values) {
       expect(_restaurants, contains(user.session.restaurantId));
     }
   });
 
-  group('comandas mock', () {
+  group('mock checks', () {
     final seeded = seedMockChecks(DateTime(2026, 11, 9, 18));
 
     for (final MapEntry(key: restaurant, value: checks) in seeded.entries) {
-      test('$restaurant usa mesas e produtos do próprio restaurante', () {
+      test('$restaurant uses tables and products from its own restaurant', () {
         final catalog = _products(_catalog(restaurant));
         for (final check in checks) {
           expect(
@@ -137,7 +137,7 @@ void main() {
         }
       });
 
-      test('$restaurant tem totais iguais à soma das linhas', () {
+      test('$restaurant has totals equal to the sum of the lines', () {
         for (final check in checks) {
           expect(
             check.lines.fold<int>(0, (sum, l) => sum + l.totalCents),
@@ -147,7 +147,7 @@ void main() {
       });
     }
 
-    test('produtos sem personalização usam o preço do cardápio', () {
+    test('products without customization use the menu price', () {
       for (final MapEntry(key: restaurant, value: checks) in seeded.entries) {
         final catalog = {
           for (final p in _products(_catalog(restaurant))) p.name: p,

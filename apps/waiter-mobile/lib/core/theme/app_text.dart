@@ -2,15 +2,14 @@ import 'package:flutter/material.dart';
 
 import 'app_colors.dart';
 
-/// Estilos de texto que se repetem entre as telas. Os demais são próprios
-/// de cada componente.
+/// Text styles repeated across screens. The others belong to each component.
 abstract final class AppText {
-  /// Rodapés e informações auxiliares, como horários e avisos curtos.
+  /// Footers and auxiliary information, such as times and short notices.
   static const caption = TextStyle(fontSize: 13, color: AppColors.muted);
 
-  /// Segunda linha de itens de lista, como preços e contagens.
+  /// Second line of list items, such as prices and counts.
   static const secondary = TextStyle(fontSize: 14, color: AppColors.muted);
 
-  /// Texto digitado nos campos grandes.
+  /// Text typed into the large fields.
   static const input = TextStyle(fontSize: 18, fontWeight: FontWeight.w500);
 }

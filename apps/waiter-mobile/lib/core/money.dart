@@ -1,5 +1,5 @@
-/// Converte um valor do contrato, na unidade principal da moeda, em centavos.
-/// As contas do app usam inteiros para não acumular erro de arredondamento.
+/// Converts a contract value, in the currency's main unit, into cents. The
+/// app's calculations use integers to avoid accumulating rounding errors.
 int toCents(num value) => (value * 100).round();
 
 String formatBrl(int cents) {

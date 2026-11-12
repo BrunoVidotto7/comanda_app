@@ -73,8 +73,8 @@ final _extras = _group('EXTRAS', [_cheese, _bacon, _addSauce]);
 const _saucePath = 'EXTRAS/Adicionar molho/MOLHO';
 
 void main() {
-  group('estado inicial', () {
-    test('começa com quantidade um e ingredientes padrão mantidos', () {
+  group('initial state', () {
+    test('starts with quantity one and the default ingredients kept', () {
       final config = ItemConfiguration.initial(_product([_ingredients]));
 
       expect(config.quantity, 1);
@@ -82,7 +82,7 @@ void main() {
       expect(config.quantityOf('ING', _tomato), 1);
     });
 
-    test('não pré-seleciona opção padrão esgotada', () {
+    test('does not preselect a sold-out default option', () {
       final soldOut = _option('X', available: false, defaultQuantity: 1);
       final config = ItemConfiguration.initial(
         _product([
@@ -93,7 +93,7 @@ void main() {
       expect(config.quantityOf('G', soldOut), 0);
     });
 
-    test('respeita a quantidade mínima da opção', () {
+    test("respects the option's minimum quantity", () {
       final required = _option('X', minChoices: 2, maxChoices: 3);
       final config = ItemConfiguration.initial(
         _product([
@@ -105,10 +105,10 @@ void main() {
     });
   });
 
-  group('limites', () {
+  group('limits', () {
     final product = _product([_extras]);
 
-    test('limita a quantidade da opção ao máximo dela', () {
+    test('limits the option quantity to its maximum', () {
       var config = ItemConfiguration.initial(product);
       config = config.setOption('EXTRAS', _extras, _cheese, 2);
 
@@ -119,7 +119,7 @@ void main() {
       expect(config.quantityOf('EXTRAS', _cheese), 2);
     });
 
-    test('limita o total do grupo', () {
+    test('limits the group total', () {
       final a = _option('A', maxChoices: 5);
       final b = _option('B', maxChoices: 5);
       final group = _group('G', [a, b], max: 3);
@@ -132,7 +132,7 @@ void main() {
       expect(config.canIncrease('G', group, a), isFalse);
     });
 
-    test('não seleciona opção esgotada', () {
+    test('does not select a sold-out option', () {
       final config = ItemConfiguration.initial(product)
           .setOption('EXTRAS', _extras, _bacon, 1);
 
@@ -140,7 +140,7 @@ void main() {
       expect(config.canIncrease('EXTRAS', _extras, _bacon), isFalse);
     });
 
-    test('não reduz abaixo do mínimo da opção', () {
+    test("does not go below the option's minimum", () {
       final required = _option('X', minChoices: 1, maxChoices: 3);
       final group = _group('G', [required]);
       final config = ItemConfiguration.initial(_product([group]))
@@ -150,7 +150,7 @@ void main() {
     });
   });
 
-  group('escolha única', () {
+  group('single choice', () {
     final small = _option('P', price: 250);
     final large = _option('G', price: 320);
     final sizes = _group(
@@ -162,7 +162,7 @@ void main() {
     );
     final product = _product([sizes], price: 250, type: ProductType.sized);
 
-    test('escolher outra opção substitui a anterior', () {
+    test('choosing another option replaces the previous one', () {
       final config = ItemConfiguration.initial(product)
           .setOption('TAM', sizes, small, 1)
           .setOption('TAM', sizes, large, 1);
@@ -171,7 +171,7 @@ void main() {
       expect(config.quantityOf('TAM', large), 1);
     });
 
-    test('ingredientes com máximo um continuam independentes', () {
+    test('ingredients with maximum one stay independent', () {
       final ingredients = _group(
         'ING',
         [_lettuce, _tomato],
@@ -186,10 +186,10 @@ void main() {
     });
   });
 
-  group('grupos aninhados', () {
+  group('nested groups', () {
     final product = _product([_extras]);
 
-    test('ao retirar a opção, descarta as escolhas aninhadas', () {
+    test('removing the option discards the nested choices', () {
       final config = ItemConfiguration.initial(product)
           .setOption('EXTRAS', _extras, _addSauce, 1)
           .setOption(_saucePath, _sauces, _bbq, 1)
@@ -199,20 +199,20 @@ void main() {
       expect(config.quantityOf(_saucePath, _bbq), 0);
     });
 
-    test('monta o caminho do grupo aninhado', () {
+    test('builds the nested group path', () {
       expect(nestedGroupPath('EXTRAS', _addSauce, _sauces), _saucePath);
     });
   });
 
-  group('obrigatórios', () {
-    test('não exige grupo aninhado de opção não escolhida', () {
+  group('required groups', () {
+    test('does not require a nested group of an unchosen option', () {
       expect(
         ItemConfiguration.initial(_product([_extras])).missingGroups,
         isEmpty,
       );
     });
 
-    test('exige grupo aninhado da opção escolhida', () {
+    test('requires the nested group of the chosen option', () {
       final config = ItemConfiguration.initial(_product([_extras]))
           .setOption('EXTRAS', _extras, _addSauce, 1);
 
@@ -223,15 +223,15 @@ void main() {
       );
     });
 
-    test('exige grupo com mínimo', () {
+    test('requires a group with a minimum', () {
       final group = _group('G', [_option('A')], min: 1, max: 1);
 
       expect(ItemConfiguration.initial(_product([group])).missingGroups, ['G']);
     });
   });
 
-  group('valores', () {
-    test('soma adicionais e multiplica pela quantidade', () {
+  group('amounts', () {
+    test('adds add-ons and multiplies by the quantity', () {
       final config = ItemConfiguration.initial(_product([_extras]))
           .setOption('EXTRAS', _extras, _cheese, 2)
           .withQuantity(3);
@@ -240,7 +240,7 @@ void main() {
       expect(config.totalCents, 3450);
     });
 
-    test('em produto com tamanho, usa o preço integral do tamanho', () {
+    test('for a product with sizes, uses the full size price', () {
       final large = _option('G', price: 320);
       final sizes = _group(
         'TAM',
@@ -256,7 +256,7 @@ void main() {
       expect(config.unitCents, 320);
     });
 
-    test('inclui acréscimo de opção aninhada', () {
+    test('includes the surcharge of a nested option', () {
       final premium = _option('Trufado', price: 300);
       final inner = _group('I', [premium], max: 1);
       final carrier = _option('Molho', nested: [inner]);
@@ -268,7 +268,7 @@ void main() {
       expect(config.unitCents, 1250);
     });
 
-    test('limita a quantidade do item entre um e vinte', () {
+    test('limits the item quantity between one and twenty', () {
       final config = ItemConfiguration.initial(_product(const []));
 
       expect(config.withQuantity(0).quantity, 1);
@@ -276,8 +276,8 @@ void main() {
     });
   });
 
-  group('resumo', () {
-    test('descreve retiradas, adicionais e molho', () {
+  group('summary', () {
+    test('describes removals, add-ons and sauce', () {
       final config =
           ItemConfiguration.initial(_product([_ingredients, _extras]))
               .setOption('ING', _ingredients, _tomato, 0)
@@ -288,14 +288,14 @@ void main() {
       expect(config.summary, ['sem Tomate', '+ Queijo', '+ Barbecue']);
     });
 
-    test('indica quantidade do adicional', () {
+    test('shows the add-on quantity', () {
       final config = ItemConfiguration.initial(_product([_extras]))
           .setOption('EXTRAS', _extras, _cheese, 2);
 
       expect(config.summary, ['+ 2× Queijo']);
     });
 
-    test('mostra tamanho e escolhas de combo sem sinal de acréscimo', () {
+    test('shows size and combo choices without a surcharge sign', () {
       final large = _option('Grande', price: 320);
       final sizes = _group(
         'T',
@@ -313,7 +313,7 @@ void main() {
       expect(config.summary, ['Grande', 'Batata']);
     });
 
-    test('não lista ingredientes mantidos', () {
+    test('does not list kept ingredients', () {
       expect(
         ItemConfiguration.initial(_product([_ingredients])).summary,
         isEmpty,
@@ -321,7 +321,7 @@ void main() {
     });
   });
 
-  test('guarda a observação sem espaços em volta', () {
+  test('keeps the note without surrounding spaces', () {
     final config = ItemConfiguration.initial(_product(const []))
         .withNotes('  bem passado ');
 

@@ -92,7 +92,7 @@ Future<void> _meetsGuidelines(WidgetTester tester) async {
   await expectLater(tester, meetsGuideline(textContrastGuideline));
 }
 
-/// Percorre as telas principais e executa [check] em cada uma.
+/// Goes through the main screens and runs [check] on each one.
 Future<void> _visitAllScreens(
   WidgetTester tester,
   Future<void> Function(String screen) check,
@@ -148,9 +148,7 @@ Future<void> _visitAllScreens(
 }
 
 void main() {
-  testWidgets('áreas de toque e contraste seguem as diretrizes', (
-    tester,
-  ) async {
+  testWidgets('tap targets and contrast follow the guidelines', (tester) async {
     final handle = tester.ensureSemantics();
     await pumpApp(tester);
 
@@ -160,7 +158,7 @@ void main() {
   });
 
   for (final scale in [1.3, 1.6]) {
-    testWidgets('telas aceitam texto ampliado em $scale vez', (tester) async {
+    testWidgets('screens accept text scaled ${scale}x', (tester) async {
       tester.platformDispatcher.textScaleFactorTestValue = scale;
       addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
       await pumpApp(tester);
@@ -171,24 +169,25 @@ void main() {
     });
   }
 
-  group('botão voltar do sistema', () {
-    testWidgets('da confirmação vai ao teclado, não ao pedido enviado', (
-      tester,
-    ) async {
-      await pumpApp(tester);
-      await signIn(tester);
-      await openTable(tester, '12');
-      await _addItemAndReview(tester);
-      await tester.tap(find.text('Enviar para a cozinha'));
-      await tester.pumpAndSettle();
+  group('system back button', () {
+    testWidgets(
+      'from the confirmation goes to the keypad, not to the sent order',
+      (tester) async {
+        await pumpApp(tester);
+        await signIn(tester);
+        await openTable(tester, '12');
+        await _addItemAndReview(tester);
+        await tester.tap(find.text('Enviar para a cozinha'));
+        await tester.pumpAndSettle();
 
-      await tester.binding.handlePopRoute();
-      await tester.pumpAndSettle();
+        await tester.binding.handlePopRoute();
+        await tester.pumpAndSettle();
 
-      expect(find.text('Qual é a mesa?'), findsOneWidget);
-    });
+        expect(find.text('Qual é a mesa?'), findsOneWidget);
+      },
+    );
 
-    testWidgets('durante o envio não sai da revisão', (tester) async {
+    testWidgets('does not leave the review during submission', (tester) async {
       final orders = _PendingOrders();
       await pumpApp(tester, orders: orders);
       await signIn(tester);
@@ -204,8 +203,8 @@ void main() {
     });
   });
 
-  group('toques repetidos', () {
-    testWidgets('login é enviado uma única vez', (tester) async {
+  group('repeated taps', () {
+    testWidgets('login is submitted only once', (tester) async {
       final auth = _CountingAuth(
         MockAuthRepository(delay: const Duration(milliseconds: 50)),
       );
@@ -220,7 +219,7 @@ void main() {
       expect(auth.calls, 1);
     });
 
-    testWidgets('pedido é enviado uma única vez', (tester) async {
+    testWidgets('the order is submitted only once', (tester) async {
       final orders = _PendingOrders();
       await pumpApp(tester, orders: orders);
       await signIn(tester);
@@ -235,7 +234,7 @@ void main() {
       expect(orders.calls, 1);
     });
 
-    testWidgets('fechamento é enviado uma única vez', (tester) async {
+    testWidgets('closing is submitted only once', (tester) async {
       late _PendingClose checks;
       await pumpApp(tester, checks: (real) => checks = _PendingClose(real));
       await signIn(tester);
@@ -252,8 +251,8 @@ void main() {
     });
   });
 
-  group('sair da conta', () {
-    testWidgets('pede confirmação e pode ser cancelado', (tester) async {
+  group('signing out', () {
+    testWidgets('asks for confirmation and can be canceled', (tester) async {
       await pumpApp(tester);
       await signIn(tester);
 
@@ -268,7 +267,7 @@ void main() {
     });
   });
 
-  group('carregamento', () {
+  group('loading', () {
     const delay = Duration(milliseconds: 500);
 
     Future<void> expectSpinnerThenContent(
@@ -282,7 +281,7 @@ void main() {
       expect(content, findsOneWidget);
     }
 
-    testWidgets('mesas abertas mostram indicador', (tester) async {
+    testWidgets('open tables show an indicator', (tester) async {
       await pumpApp(tester, loadDelay: delay);
       await signIn(tester);
 
@@ -290,7 +289,7 @@ void main() {
       await expectSpinnerThenContent(tester, find.text('3 mesas'));
     });
 
-    testWidgets('cardápio mostra indicador', (tester) async {
+    testWidgets('the menu shows an indicator', (tester) async {
       await pumpApp(tester, loadDelay: delay);
       await signIn(tester);
 
@@ -298,7 +297,7 @@ void main() {
       await expectSpinnerThenContent(tester, find.text('Hambúrguer Clássico'));
     });
 
-    testWidgets('comanda mostra indicador', (tester) async {
+    testWidgets('the check shows an indicator', (tester) async {
       await pumpApp(tester, loadDelay: delay);
       await signIn(tester);
       for (final digit in ['9']) {

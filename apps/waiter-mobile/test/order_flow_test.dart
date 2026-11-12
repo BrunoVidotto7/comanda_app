@@ -34,7 +34,7 @@ class _FlakyOrderRepository implements OrderRepository {
       : Future.value(const SubmittedOrder(number: '9000'));
 }
 
-/// Abre a mesa e o cardápio dela.
+/// Opens the table and its menu.
 Future<void> _openTableCatalog(
   WidgetTester tester, {
   String table = '12',
@@ -53,8 +53,8 @@ String _ctaLabel(WidgetTester tester) => tester
     .data!;
 
 void main() {
-  group('cardápio', () {
-    testWidgets('lista produtos com categoria, código e preço', (tester) async {
+  group('menu', () {
+    testWidgets('lists products with category, code and price', (tester) async {
       await pumpSignedIn(tester);
       await _openTableCatalog(tester);
 
@@ -65,7 +65,7 @@ void main() {
       expect(find.text('R\$ 9,50'), findsOneWidget);
     });
 
-    testWidgets('busca por código e por nome sem acento', (tester) async {
+    testWidgets('searches by code and by name without accents', (tester) async {
       await pumpSignedIn(tester);
       await _openTableCatalog(tester);
 
@@ -77,7 +77,7 @@ void main() {
       expect(find.text('Hambúrguer Clássico'), findsOneWidget);
     });
 
-    testWidgets('informa quando a busca não encontra nada', (tester) async {
+    testWidgets('reports when the search finds nothing', (tester) async {
       await pumpSignedIn(tester);
       await _openTableCatalog(tester);
 
@@ -89,7 +89,7 @@ void main() {
       );
     });
 
-    testWidgets('produto esgotado aparece identificado e não abre', (
+    testWidgets('a sold-out product is marked and does not open', (
       tester,
     ) async {
       await pumpSignedIn(tester);
@@ -103,7 +103,7 @@ void main() {
       expect(find.byKey(const Key('catalog-search')), findsOneWidget);
     });
 
-    testWidgets('mostra erro e recupera ao tentar novamente', (tester) async {
+    testWidgets('shows an error and recovers on retry', (tester) async {
       final catalog = _FlakyCatalogRepository(
         MockCatalogRepository(delay: Duration.zero),
       );
@@ -123,10 +123,8 @@ void main() {
     });
   });
 
-  group('personalização', () {
-    testWidgets('mostra preços e identifica adicional esgotado', (
-      tester,
-    ) async {
+  group('customization', () {
+    testWidgets('shows prices and marks a sold-out add-on', (tester) async {
       await pumpSignedIn(tester);
       await _openTableCatalog(tester);
       await openProduct(tester, '1001', 'Hambúrguer Clássico');
@@ -138,32 +136,35 @@ void main() {
       expect(_ctaLabel(tester), 'Adicionar 1 ao pedido · R\$ 9,50');
     });
 
-    testWidgets('retira ingrediente, soma adicional e leva à revisão', (
+    testWidgets(
+      'removes an ingredient, adds an add-on and goes to the review',
+      (tester) async {
+        await pumpSignedIn(tester);
+        await _openTableCatalog(tester);
+        await openProduct(tester, '1001', 'Hambúrguer Clássico');
+
+        await tester.tap(find.text('Tomate'));
+        await tester.pump();
+        expect(find.text('sem tomate'), findsOneWidget);
+
+        await tester.tap(find.byTooltip('Mais Queijo extra'));
+        await tester.pump();
+        await tester.tap(find.byTooltip('Aumentar quantidade'));
+        await tester.pump();
+        expect(_ctaLabel(tester), 'Adicionar 2 ao pedido · R\$ 21,00');
+
+        await submitItem(tester);
+        expect(find.text('Novo pedido · 2 itens'), findsOneWidget);
+        expect(find.text('R\$ 21,00'), findsOneWidget);
+
+        await openReview(tester);
+        expect(find.text('sem Tomate · + Queijo extra'), findsOneWidget);
+      },
+    );
+
+    testWidgets('requires the sauce after turning the option on', (
       tester,
     ) async {
-      await pumpSignedIn(tester);
-      await _openTableCatalog(tester);
-      await openProduct(tester, '1001', 'Hambúrguer Clássico');
-
-      await tester.tap(find.text('Tomate'));
-      await tester.pump();
-      expect(find.text('sem tomate'), findsOneWidget);
-
-      await tester.tap(find.byTooltip('Mais Queijo extra'));
-      await tester.pump();
-      await tester.tap(find.byTooltip('Aumentar quantidade'));
-      await tester.pump();
-      expect(_ctaLabel(tester), 'Adicionar 2 ao pedido · R\$ 21,00');
-
-      await submitItem(tester);
-      expect(find.text('Novo pedido · 2 itens'), findsOneWidget);
-      expect(find.text('R\$ 21,00'), findsOneWidget);
-
-      await openReview(tester);
-      expect(find.text('sem Tomate · + Queijo extra'), findsOneWidget);
-    });
-
-    testWidgets('exige o molho depois de ativar a opção', (tester) async {
       await pumpSignedIn(tester);
       await _openTableCatalog(tester);
       await openProduct(tester, '1001', 'Hambúrguer Clássico');
@@ -183,7 +184,7 @@ void main() {
       expect(_ctaLabel(tester), 'Adicionar 1 ao pedido · R\$ 9,50');
     });
 
-    testWidgets('produto com tamanho exige a escolha e usa o preço dela', (
+    testWidgets('a product with sizes requires the choice and uses its price', (
       tester,
     ) async {
       await pumpSignedIn(tester);
@@ -198,7 +199,7 @@ void main() {
       expect(_ctaLabel(tester), 'Adicionar 1 ao pedido · R\$ 3,20');
     });
 
-    testWidgets('combo mostra escolha incluída e opção esgotada', (
+    testWidgets('a combo shows the included choice and a sold-out option', (
       tester,
     ) async {
       await pumpSignedIn(tester);
@@ -210,7 +211,7 @@ void main() {
       expect(_ctaLabel(tester), 'Falta: Escolha o hambúrguer');
     });
 
-    testWidgets('observação aparece na revisão', (tester) async {
+    testWidgets('the note appears in the review', (tester) async {
       await pumpSignedIn(tester);
       await _openTableCatalog(tester);
       await openProduct(tester, '1001', 'Hambúrguer Clássico');
@@ -226,7 +227,7 @@ void main() {
       expect(find.text('“Bem passado”'), findsOneWidget);
     });
 
-    testWidgets('limpa a busca depois de adicionar', (tester) async {
+    testWidgets('clears the search after adding', (tester) async {
       await pumpSignedIn(tester);
       await _openTableCatalog(tester);
 
@@ -239,8 +240,8 @@ void main() {
     });
   });
 
-  group('revisão', () {
-    testWidgets('altera a quantidade e atualiza o total', (tester) async {
+  group('review', () {
+    testWidgets('changes the quantity and updates the total', (tester) async {
       await pumpSignedIn(tester);
       await _openTableCatalog(tester);
       await addClassic(tester);
@@ -252,7 +253,7 @@ void main() {
       expect(find.text('R\$ 19,00'), findsNWidgets(2));
     });
 
-    testWidgets('edita o item mantendo as escolhas', (tester) async {
+    testWidgets('edits the item keeping the choices', (tester) async {
       await pumpSignedIn(tester);
       await _openTableCatalog(tester);
       await openProduct(tester, '1001', 'Hambúrguer Clássico');
@@ -277,7 +278,7 @@ void main() {
       expect(find.text('Editar'), findsOneWidget);
     });
 
-    testWidgets('remove e desfaz a remoção', (tester) async {
+    testWidgets('removes and undoes the removal', (tester) async {
       await pumpSignedIn(tester);
       await _openTableCatalog(tester);
       await addClassic(tester);
@@ -294,7 +295,7 @@ void main() {
       expect(find.text('Hambúrguer Clássico'), findsOneWidget);
     });
 
-    testWidgets('adicionar mais itens volta ao cardápio', (tester) async {
+    testWidgets('adding more items goes back to the menu', (tester) async {
       await pumpSignedIn(tester);
       await _openTableCatalog(tester);
       await addClassic(tester);
@@ -308,31 +309,32 @@ void main() {
     });
   });
 
-  group('envio', () {
-    testWidgets('confirma com mesa, número e resumo, e limpa o pedido', (
-      tester,
-    ) async {
-      await pumpSignedIn(tester);
-      await _openTableCatalog(tester);
-      await addClassic(tester);
-      await openReview(tester);
+  group('submission', () {
+    testWidgets(
+      'confirms with table, number and summary, and clears the order',
+      (tester) async {
+        await pumpSignedIn(tester);
+        await _openTableCatalog(tester);
+        await addClassic(tester);
+        await openReview(tester);
 
-      await tester.tap(find.text('Enviar para a cozinha'));
-      await tester.pumpAndSettle();
+        await tester.tap(find.text('Enviar para a cozinha'));
+        await tester.pumpAndSettle();
 
-      expect(find.text('Pedido enviado para a cozinha!'), findsOneWidget);
-      expect(find.text('Mesa 12 · 1 item · R\$ 9,50'), findsOneWidget);
-      expect(find.text('4521'), findsOneWidget);
+        expect(find.text('Pedido enviado para a cozinha!'), findsOneWidget);
+        expect(find.text('Mesa 12 · 1 item · R\$ 9,50'), findsOneWidget);
+        expect(find.text('4521'), findsOneWidget);
 
-      await tester.tap(find.text('Nova mesa'));
-      await tester.pumpAndSettle();
-      expect(find.text('Qual é a mesa?'), findsOneWidget);
+        await tester.tap(find.text('Nova mesa'));
+        await tester.pumpAndSettle();
+        expect(find.text('Qual é a mesa?'), findsOneWidget);
 
-      await openTable(tester, '12');
-      expect(find.text('Adicionar itens'), findsOneWidget);
-    });
+        await openTable(tester, '12');
+        expect(find.text('Adicionar itens'), findsOneWidget);
+      },
+    );
 
-    testWidgets('em caso de falha, mantém o pedido e permite reenviar', (
+    testWidgets('on failure, keeps the order and allows resending', (
       tester,
     ) async {
       final orders = _FlakyOrderRepository();
@@ -360,8 +362,10 @@ void main() {
     });
   });
 
-  group('rascunho', () {
-    testWidgets('fica separado por mesa e continua ao voltar', (tester) async {
+  group('draft', () {
+    testWidgets('stays separate per table and continues when coming back', (
+      tester,
+    ) async {
       await pumpSignedIn(tester);
       await _openTableCatalog(tester);
       await addClassic(tester);
@@ -381,7 +385,7 @@ void main() {
       expect(find.text('Continuar pedido · 1 item'), findsOneWidget);
     });
 
-    testWidgets('é descartado ao sair da conta', (tester) async {
+    testWidgets('is discarded when signing out', (tester) async {
       await pumpSignedIn(tester);
       await _openTableCatalog(tester);
       await addClassic(tester);
@@ -409,11 +413,13 @@ void main() {
     });
   });
 
-  group('rotas sem dados de navegação', () {
+  group('routes without navigation data', () {
     void goTo(WidgetTester tester, String location) =>
         GoRouter.of(tester.element(find.byType(Scaffold).first)).go(location);
 
-    testWidgets('produto sem item volta ao cardápio da mesa', (tester) async {
+    testWidgets("product without an item goes back to the table's menu", (
+      tester,
+    ) async {
       await pumpSignedIn(tester);
 
       goTo(tester, '/mesa/12/itens/produto');
@@ -423,7 +429,9 @@ void main() {
       expect(find.text('Mesa 12 · Adicionar itens'), findsOneWidget);
     });
 
-    testWidgets('confirmação sem pedido volta à mesa', (tester) async {
+    testWidgets('confirmation without an order goes back to the table', (
+      tester,
+    ) async {
       await pumpSignedIn(tester);
 
       goTo(tester, '/mesa/12/enviado');
@@ -435,8 +443,8 @@ void main() {
     });
   });
 
-  group('telas pequenas', () {
-    testWidgets('fluxo completo cabe em 320 x 568', (tester) async {
+  group('small screens', () {
+    testWidgets('the full flow fits in 320 x 568', (tester) async {
       await pumpSignedIn(tester, size: const Size(320, 568));
       await _openTableCatalog(tester);
       expect(tester.takeException(), isNull);

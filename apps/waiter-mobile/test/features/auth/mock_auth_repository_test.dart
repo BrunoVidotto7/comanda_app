@@ -5,7 +5,7 @@ import 'package:waiter_mobile/features/auth/domain/auth_repository.dart';
 void main() {
   final repository = MockAuthRepository(delay: Duration.zero);
 
-  test('entra com o usuário de demonstração e traz o restaurante', () async {
+  test('signs in with the demo user and brings the restaurant', () async {
     final session = await repository.signIn(
       username: 'garcom',
       password: '1234',
@@ -15,7 +15,7 @@ void main() {
     expect(session.restaurantName, 'Chill Burger');
   });
 
-  test('cada usuário pertence ao próprio restaurante', () async {
+  test('each user belongs to their own restaurant', () async {
     final session = await repository.signIn(
       username: 'garcom.praca',
       password: '1234',
@@ -24,7 +24,7 @@ void main() {
     expect(session.restaurantId, 'bar-da-praca');
   });
 
-  test('ignora espaços digitados em volta do usuário', () async {
+  test('ignores spaces typed around the username', () async {
     final session = await repository.signIn(
       username: ' garcom ',
       password: '1234',
@@ -33,14 +33,14 @@ void main() {
     expect(session.restaurantId, 'chill-burger');
   });
 
-  test('recusa senha incorreta', () {
+  test('rejects a wrong password', () {
     expect(
       repository.signIn(username: 'garcom', password: 'errada'),
       throwsA(isA<InvalidCredentialsException>()),
     );
   });
 
-  test('recusa usuário inexistente', () {
+  test('rejects a nonexistent user', () {
     expect(
       repository.signIn(username: 'ninguem', password: '1234'),
       throwsA(isA<InvalidCredentialsException>()),

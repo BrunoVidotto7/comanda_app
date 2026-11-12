@@ -2,19 +2,19 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:waiter_mobile/core/money.dart';
 
 void main() {
-  test('formata centavos em reais', () {
+  test('formats cents as reais', () {
     expect(formatBrl(950), 'R\$ 9,50');
   });
 
-  test('mantém dois dígitos de centavos', () {
+  test('keeps two digits for cents', () {
     expect(formatBrl(1205), 'R\$ 12,05');
   });
 
-  test('separa milhares com ponto', () {
+  test('separates thousands with a dot', () {
     expect(formatBrl(123456789), 'R\$ 1.234.567,89');
   });
 
-  test('converte o valor do contrato sem erro de arredondamento', () {
+  test('converts the contract value without rounding error', () {
     expect(toCents(8.95), 895);
     expect(toCents(1.1), 110);
   });

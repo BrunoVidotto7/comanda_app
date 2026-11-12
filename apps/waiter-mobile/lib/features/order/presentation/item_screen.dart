@@ -13,8 +13,8 @@ import '../domain/item_configuration.dart';
 import 'option_group_section.dart';
 import 'order_draft_controller.dart';
 
-/// Abre a personalização de um produto novo, ou de uma linha do pedido
-/// quando [lineId] é informado.
+/// Opens the customization of a new product, or of an order line when [lineId]
+/// is given.
 class ItemEditorRequest {
   const ItemEditorRequest({required this.configuration, this.lineId});
 

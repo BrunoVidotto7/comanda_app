@@ -4,8 +4,8 @@ import '../../auth/presentation/session_controller.dart';
 import '../domain/item_configuration.dart';
 import '../domain/order_draft.dart';
 
-/// Rascunho de pedido por número de mesa, em memória. É descartado ao trocar
-/// de usuário, junto com a sessão.
+/// Order draft per table number, in memory. It is discarded when the user
+/// changes, along with the session.
 final orderDraftProvider =
     NotifierProvider.family<OrderDraftController, OrderDraft, String>(
       OrderDraftController.new,

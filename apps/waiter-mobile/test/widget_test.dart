@@ -28,16 +28,16 @@ class _FailingTableRepository implements TableRepository {
 
 void main() {
   group('login', () {
-    testWidgets('abre no login e informa a conta de demonstração', (
-      tester,
-    ) async {
+    testWidgets('opens on login and shows the demo account', (tester) async {
       await pumpApp(tester);
 
       expect(find.widgetWithText(FilledButton, 'Entrar'), findsOneWidget);
       expect(find.textContaining('usuário garcom'), findsOneWidget);
     });
 
-    testWidgets('pede usuário e senha quando estão vazios', (tester) async {
+    testWidgets('asks for username and password when they are empty', (
+      tester,
+    ) async {
       await pumpApp(tester);
 
       await tester.tap(find.widgetWithText(FilledButton, 'Entrar'));
@@ -46,9 +46,7 @@ void main() {
       expect(find.text('Informe usuário e senha.'), findsOneWidget);
     });
 
-    testWidgets('informa credenciais incorretas e permanece no login', (
-      tester,
-    ) async {
+    testWidgets('reports wrong credentials and stays on login', (tester) async {
       await pumpApp(tester);
 
       await signIn(tester, password: 'errada');
@@ -57,7 +55,7 @@ void main() {
       expect(find.text('Qual é a mesa?'), findsNothing);
     });
 
-    testWidgets('informa falha de comunicação', (tester) async {
+    testWidgets('reports a communication failure', (tester) async {
       await pumpApp(tester, auth: _FailingAuthRepository());
 
       await signIn(tester);
@@ -68,7 +66,7 @@ void main() {
       );
     });
 
-    testWidgets('entra na tela principal com o restaurante do usuário', (
+    testWidgets("enters the home screen with the user's restaurant", (
       tester,
     ) async {
       await pumpApp(tester);
@@ -79,7 +77,7 @@ void main() {
       expect(find.text('Bar da Praça'), findsOneWidget);
     });
 
-    testWidgets('sair volta ao login', (tester) async {
+    testWidgets('signing out goes back to login', (tester) async {
       await pumpApp(tester);
       await signIn(tester);
 
@@ -97,8 +95,8 @@ void main() {
     });
   });
 
-  group('navegação principal', () {
-    testWidgets('troca entre as três abas', (tester) async {
+  group('main navigation', () {
+    testWidgets('switches between the three tabs', (tester) async {
       await pumpApp(tester);
       await signIn(tester);
 
@@ -116,8 +114,8 @@ void main() {
     });
   });
 
-  group('identificação da mesa', () {
-    testWidgets('só libera o botão depois de digitar', (tester) async {
+  group('table identification', () {
+    testWidgets('only enables the button after typing', (tester) async {
       await pumpApp(tester);
       await signIn(tester);
 
@@ -134,7 +132,7 @@ void main() {
       );
     });
 
-    testWidgets('apagar e limpar alteram o número', (tester) async {
+    testWidgets('delete and clear change the number', (tester) async {
       await pumpApp(tester);
       await signIn(tester);
       await typeTable(tester, '123');
@@ -154,23 +152,24 @@ void main() {
       );
     });
 
-    testWidgets('avisa quando a mesa não existe e permite corrigir', (
-      tester,
-    ) async {
-      await pumpApp(tester);
-      await signIn(tester);
-      await typeTable(tester, '99');
+    testWidgets(
+      'warns when the table does not exist and allows correcting it',
+      (tester) async {
+        await pumpApp(tester);
+        await signIn(tester);
+        await typeTable(tester, '99');
 
-      await tester.tap(find.widgetWithText(FilledButton, 'Abrir mesa 99'));
-      await tester.pumpAndSettle();
+        await tester.tap(find.widgetWithText(FilledButton, 'Abrir mesa 99'));
+        await tester.pumpAndSettle();
 
-      expect(find.text('A mesa 99 não existe.'), findsOneWidget);
+        expect(find.text('A mesa 99 não existe.'), findsOneWidget);
 
-      await typeTable(tester, '1');
-      expect(find.text('A mesa 99 não existe.'), findsNothing);
-    });
+        await typeTable(tester, '1');
+        expect(find.text('A mesa 99 não existe.'), findsNothing);
+      },
+    );
 
-    testWidgets('informa falha na consulta da mesa', (tester) async {
+    testWidgets('reports a failure in the table query', (tester) async {
       await pumpApp(tester, tables: _FailingTableRepository());
       await signIn(tester);
       await typeTable(tester, '12');
@@ -184,7 +183,7 @@ void main() {
       );
     });
 
-    testWidgets('abre a mesa e, ao voltar, o teclado está limpo', (
+    testWidgets('opens the table and, when going back, the keypad is cleared', (
       tester,
     ) async {
       await pumpApp(tester);
@@ -207,8 +206,8 @@ void main() {
     });
   });
 
-  group('telas pequenas', () {
-    testWidgets('login continua utilizável com o teclado do celular aberto', (
+  group('small screens', () {
+    testWidgets('login stays usable with the phone keyboard open', (
       tester,
     ) async {
       tester.view.viewInsets = const FakeViewPadding(bottom: 280);
@@ -226,7 +225,7 @@ void main() {
       );
     });
 
-    testWidgets('login e teclado cabem em 320 x 568', (tester) async {
+    testWidgets('login and keypad fit in 320 x 568', (tester) async {
       await pumpApp(tester, size: const Size(320, 568));
       expect(tester.takeException(), isNull);
 

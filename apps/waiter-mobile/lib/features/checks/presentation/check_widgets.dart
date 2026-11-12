@@ -30,7 +30,7 @@ class CheckLinesCard extends StatelessWidget {
   }
 }
 
-/// Lista e total de uma comanda aberta.
+/// Lines and total of an open check.
 class CheckSummary extends StatelessWidget {
   const CheckSummary({required this.check, super.key});
 

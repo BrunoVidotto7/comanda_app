@@ -17,7 +17,7 @@ import '../../../core/widgets/status_tag.dart';
 import '../domain/table_check.dart';
 import 'check_providers.dart';
 
-/// Todas as comandas abertas do restaurante, de qualquer garçom ou do caixa.
+/// All of the restaurant's open checks, from any waiter or the cashier.
 class OpenTablesScreen extends ConsumerStatefulWidget {
   const OpenTablesScreen({super.key});
 

@@ -41,8 +41,8 @@ class _FlakyCheckRepository implements CheckRepository {
 }
 
 void main() {
-  group('mesas abertas', () {
-    testWidgets('lista as comandas com total, origem, itens e horário', (
+  group('open tables', () {
+    testWidgets('lists the checks with total, origin, items and time', (
       tester,
     ) async {
       await pumpSignedIn(tester);
@@ -56,7 +56,7 @@ void main() {
       expect(find.textContaining('Atualizado às'), findsOneWidget);
     });
 
-    testWidgets('filtra pela origem da comanda', (tester) async {
+    testWidgets('filters by check origin', (tester) async {
       await pumpSignedIn(tester);
       await openTab(tester, 'Mesas abertas');
 
@@ -73,7 +73,7 @@ void main() {
       expect(find.text('R\$ 28,20'), findsOneWidget);
     });
 
-    testWidgets('busca pela mesa e informa quando não encontra', (
+    testWidgets('searches by table and reports when nothing is found', (
       tester,
     ) async {
       await pumpSignedIn(tester);
@@ -89,7 +89,7 @@ void main() {
       expect(find.text('Nenhuma mesa aberta encontrada.'), findsOneWidget);
     });
 
-    testWidgets('mostra erro e recupera ao tentar novamente', (tester) async {
+    testWidgets('shows an error and recovers on retry', (tester) async {
       late _FlakyCheckRepository checks;
       await pumpSignedIn(
         tester,
@@ -107,7 +107,7 @@ void main() {
       expect(find.text('3 mesas'), findsOneWidget);
     });
 
-    testWidgets('abre a comanda e volta para a lista', (tester) async {
+    testWidgets('opens the check and goes back to the list', (tester) async {
       await pumpSignedIn(tester);
       await openTab(tester, 'Mesas abertas');
 
@@ -127,8 +127,10 @@ void main() {
     });
   });
 
-  group('comanda da mesa', () {
-    testWidgets('mesa sem comanda não oferece fechamento', (tester) async {
+  group('table check', () {
+    testWidgets('a table without a check does not offer closing', (
+      tester,
+    ) async {
       await pumpSignedIn(tester);
       await openTable(tester, '12');
 
@@ -137,7 +139,7 @@ void main() {
       expect(find.text('Fechar comanda'), findsNothing);
     });
 
-    testWidgets('mostra erro e recupera ao tentar novamente', (tester) async {
+    testWidgets('shows an error and recovers on retry', (tester) async {
       late _FlakyCheckRepository checks;
       await pumpSignedIn(
         tester,
@@ -155,7 +157,7 @@ void main() {
       expect(find.text('Comanda aberta'), findsOneWidget);
     });
 
-    testWidgets('pedido enviado aparece na comanda e nas mesas abertas', (
+    testWidgets('a submitted order appears on the check and in open tables', (
       tester,
     ) async {
       await pumpSignedIn(tester);
@@ -178,7 +180,9 @@ void main() {
       expect(find.text('4 mesas'), findsOneWidget);
     });
 
-    testWidgets('novo pedido soma na comanda já aberta', (tester) async {
+    testWidgets('a new order adds to the check that is already open', (
+      tester,
+    ) async {
       await pumpSignedIn(tester);
       await openTable(tester, '9');
       await openCatalog(tester);
@@ -192,14 +196,14 @@ void main() {
     });
   });
 
-  group('fechamento', () {
+  group('closing', () {
     Future<void> openClose(WidgetTester tester) async {
       await openTable(tester, '9');
       await tester.tap(find.text('Fechar comanda'));
       await tester.pumpAndSettle();
     }
 
-    testWidgets('confere o consumo antes de confirmar', (tester) async {
+    testWidgets('reviews what was consumed before confirming', (tester) async {
       await pumpSignedIn(tester);
       await openClose(tester);
 
@@ -211,7 +215,7 @@ void main() {
       expect(find.text('Confirmar fechamento'), findsOneWidget);
     });
 
-    testWidgets('fecha e retira a mesa da lista', (tester) async {
+    testWidgets('closes and removes the table from the list', (tester) async {
       await pumpSignedIn(tester);
       await openClose(tester);
 
@@ -223,7 +227,7 @@ void main() {
       expect(find.text('R\$ 13,70'), findsNothing);
     });
 
-    testWidgets('em caso de falha, mantém a tela e permite repetir', (
+    testWidgets('on failure, keeps the screen and allows retrying', (
       tester,
     ) async {
       late _FlakyCheckRepository checks;
@@ -249,7 +253,7 @@ void main() {
       expect(find.text('Comanda da mesa 9 fechada'), findsOneWidget);
     });
 
-    testWidgets('avisa e descarta itens ainda não enviados', (tester) async {
+    testWidgets('warns about and discards items not sent yet', (tester) async {
       await pumpSignedIn(tester);
       await openTable(tester, '9');
       await openCatalog(tester);
@@ -272,7 +276,7 @@ void main() {
       expect(find.text('Nenhum pedido nesta mesa'), findsOneWidget);
     });
 
-    testWidgets('o caixa também fecha comanda', (tester) async {
+    testWidgets('the cashier can also close a check', (tester) async {
       await pumpSignedIn(tester, username: 'caixa');
       await openClose(tester);
 
@@ -283,8 +287,8 @@ void main() {
     });
   });
 
-  group('cardápio para consulta', () {
-    testWidgets('não oferece lançamento de itens', (tester) async {
+  group('read-only menu', () {
+    testWidgets('does not offer placing items', (tester) async {
       await pumpSignedIn(tester);
       await openTab(tester, 'Cardápio');
 
@@ -293,7 +297,7 @@ void main() {
       expect(find.byIcon(Icons.add), findsNothing);
     });
 
-    testWidgets('busca por código', (tester) async {
+    testWidgets('searches by code', (tester) async {
       await pumpSignedIn(tester);
       await openTab(tester, 'Cardápio');
 
@@ -304,7 +308,7 @@ void main() {
       expect(find.text('Hambúrguer Clássico'), findsNothing);
     });
 
-    testWidgets('filtra por categoria', (tester) async {
+    testWidgets('filters by category', (tester) async {
       await pumpSignedIn(tester);
       await openTab(tester, 'Cardápio');
 
@@ -317,7 +321,9 @@ void main() {
       expect(find.text('Hambúrguer Clássico'), findsNothing);
     });
 
-    testWidgets('expande descrição, opções e disponibilidade', (tester) async {
+    testWidgets('expands description, options and availability', (
+      tester,
+    ) async {
       await pumpSignedIn(tester);
       await openTab(tester, 'Cardápio');
 
@@ -339,9 +345,7 @@ void main() {
       expect(find.text('Queijo extra'), findsNothing);
     });
 
-    testWidgets('esconde a seção quando o horário dela termina', (
-      tester,
-    ) async {
+    testWidgets('hides the section when its hours end', (tester) async {
       var now = DateTime(2026, 11, 9, 19, 59);
       await pumpSignedIn(tester, username: 'garcom.praca', clock: () => now);
       await openTab(tester, 'Cardápio');
@@ -355,7 +359,7 @@ void main() {
       expect(find.text('Drinks'), findsWidgets);
     });
 
-    testWidgets('produto continua aberto quando o cardápio é refeito', (
+    testWidgets('product stays expanded when the menu is rebuilt', (
       tester,
     ) async {
       var now = DateTime(2026, 11, 9, 18);
@@ -373,10 +377,8 @@ void main() {
     });
   });
 
-  group('telas pequenas', () {
-    testWidgets('mesas, comanda e fechamento cabem em 320 x 568', (
-      tester,
-    ) async {
+  group('small screens', () {
+    testWidgets('tables, check and closing fit in 320 x 568', (tester) async {
       await pumpSignedIn(tester, size: const Size(320, 568));
       await openTab(tester, 'Mesas abertas');
       expect(tester.takeException(), isNull);

@@ -21,13 +21,13 @@ const _notOffered = 0;
 
 typedef _Linked = ({PosEntity entity, Set<String> path});
 
-/// Converte o grafo do contrato na árvore usada pelas telas, para DINEIN.
-/// Mantém as mesmas regras de `resolveMenu`, do menu web.
+/// Converts the contract graph into the tree used by the screens, for DINEIN.
+/// Keeps the same rules as `resolveMenu`, from the web menu.
 Catalog resolveCatalog(PosMenuDto menu, {required DateTime now}) =>
     _Resolver(menu, now).resolve();
 
-/// Cardápio no formato do contrato, resolvido sob demanda. Usa o relógio do
-/// aparelho, que está no restaurante, para os horários.
+/// Menu in the contract format, resolved on demand. Uses the device clock,
+/// which is in the restaurant, for the hours.
 class PosCatalogMenu implements CatalogMenu {
   const PosCatalogMenu(this._menu);
 
@@ -140,7 +140,7 @@ class _Resolver {
         ),
       );
     }
-    // Os Models pedem que os grupos de tamanho venham antes dos demais.
+    // The Models require size groups to come before the others.
     return [
       ...groups.where((g) => g.kind == ModifierKind.size),
       ...groups.where((g) => g.kind != ModifierKind.size),
@@ -213,7 +213,7 @@ class _Resolver {
     return int.parse(parts[0]) * 60 + int.parse(parts[1]);
   }
 
-  /// A janela atravessa a meia-noite quando `close` é menor que `open`.
+  /// The window crosses midnight when `close` is earlier than `open`.
   bool _isWithinWindow(PosSectionHours hours) {
     final day = _days.indexOf(hours.dayOfWeek);
     final today = _now.weekday % 7;

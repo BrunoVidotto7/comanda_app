@@ -3,7 +3,7 @@ import 'catalog.dart';
 class CatalogSection {
   const CatalogSection({required this.title, required this.products});
 
-  /// Nome da categoria, ou `null` para produtos fora de categoria.
+  /// Category name, or `null` for products outside any category.
   final String? title;
   final List<CatalogProduct> products;
 }
@@ -34,7 +34,7 @@ Iterable<CatalogSection> _sections(CatalogCategory category) sync* {
   }
 }
 
-/// Filtra por nome ou código, mantendo a ordem e o agrupamento do cardápio.
+/// Filters by name or code, keeping the menu order and grouping.
 List<CatalogSection> searchCatalog(Catalog catalog, String rawQuery) {
   final query = _normalize(rawQuery.trim());
   return [
@@ -53,7 +53,7 @@ List<CatalogSection> searchCatalog(Catalog catalog, String rawQuery) {
       .toList();
 }
 
-/// Restringe o cardápio a uma categoria principal. `null` mantém tudo.
+/// Restricts the menu to one main category. `null` keeps everything.
 Catalog catalogForCategory(Catalog catalog, String? categoryId) {
   if (categoryId == null) return catalog;
   return Catalog(
