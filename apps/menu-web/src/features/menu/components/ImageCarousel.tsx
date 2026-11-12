@@ -8,6 +8,7 @@ import type { MenuImage } from "@/features/menu/domain/menu";
 
 import { PhotoIcon } from "./icons";
 import styles from "./product.module.css";
+import { SoldOutOverlay } from "./SoldOutOverlay";
 
 export function ImageCarousel({ images, soldOut }: { images: MenuImage[]; soldOut: boolean }) {
   const [current, setCurrent] = useState(0);
@@ -37,7 +38,7 @@ export function ImageCarousel({ images, soldOut }: { images: MenuImage[]; soldOu
           {current + 1}/{images.length}
         </span>
       )}
-      {soldOut && <span className={styles.soldOut}>Esgotado</span>}
+      {soldOut && <SoldOutOverlay large />}
     </div>
   );
 }

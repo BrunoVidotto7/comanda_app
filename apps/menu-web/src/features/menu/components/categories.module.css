@@ -1,0 +1,104 @@
+.cover {
+  object-fit: cover;
+}
+
+.stories {
+  display: flex;
+  gap: 0;
+  padding: 16px 8px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.stories::-webkit-scrollbar,
+.chips::-webkit-scrollbar {
+  display: none;
+}
+
+.story {
+  flex: none;
+  width: 96px;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+.storyRing,
+.storyRingActive {
+  width: 66px;
+  height: 66px;
+  padding: 2px;
+  border-radius: 50%;
+  background: var(--color-ring-idle);
+}
+
+.storyRingActive {
+  background: var(--color-accent);
+}
+
+.storyInner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 3px solid var(--color-bg);
+  border-radius: 50%;
+  background: var(--color-surface);
+  color: var(--color-placeholder-text);
+}
+
+.storyLabel,
+.storyLabelActive {
+  max-width: 96px;
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow-wrap: anywhere;
+  text-align: center;
+  font-size: 12px;
+  line-height: 1.25;
+  font-weight: 500;
+}
+
+.storyLabelActive {
+  font-weight: 700;
+}
+
+.chips {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  gap: 8px;
+  padding: 8px 8px 8px 12px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.chip,
+.chipActive {
+  flex: none;
+  height: 36px;
+  padding: 0 14px;
+  border: 1px solid var(--color-border);
+  border-radius: 999px;
+  background: transparent;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--color-muted);
+  cursor: pointer;
+}
+
+.chipActive {
+  border-color: var(--color-text);
+  background: var(--color-text);
+  color: var(--color-bg);
+}

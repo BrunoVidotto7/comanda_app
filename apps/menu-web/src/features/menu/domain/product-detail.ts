@@ -29,6 +29,10 @@ export function productPriceLabel(product: MenuProduct): string {
   return product.priceIsFrom ? `a partir de ${price}` : price;
 }
 
+/** Price label, or "Esgotado" when the product is unavailable. */
+export const productStatusLabel = (product: MenuProduct) =>
+  product.available ? productPriceLabel(product) : "Esgotado";
+
 export function groupHint(group: MenuOptionGroup): string {
   if (group.min === group.max) return `escolha ${group.min}`;
   return group.min > 0 ? `de ${group.min} a ${group.max}` : `até ${group.max}`;

@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { describe, test } from "node:test";
 
 import type { Menu, MenuCategory, MenuOption, MenuOptionGroup, MenuProduct } from "./menu.ts";
-import { findProduct, groupHint, optionPriceLabel, productSlug, productTags } from "./product-detail.ts";
+import { findProduct, groupHint, optionPriceLabel, productSlug, productStatusLabel, productTags } from "./product-detail.ts";
 
 const normalized = (value: string) => value.replace(/\s/g, " ");
 
@@ -146,5 +146,15 @@ describe("productTags", () => {
 
   test("ignores an age restriction of zero", () => {
     assert.deepEqual(productTags({ ...product("p"), ageRestriction: 0 }), []);
+  });
+});
+
+describe("productStatusLabel", () => {
+  test("shows the price of an available product", () => {
+    assert.equal(normalized(productStatusLabel({ ...product("p"), price: 9.5 })), "R$ 9,50");
+  });
+
+  test("shows sold out for an unavailable product", () => {
+    assert.equal(productStatusLabel({ ...product("p"), available: false }), "Esgotado");
   });
 });

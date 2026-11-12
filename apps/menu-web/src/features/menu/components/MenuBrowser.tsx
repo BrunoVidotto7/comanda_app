@@ -25,6 +25,8 @@ import { ProductFeed, ProductGrid, ProductList } from "./ProductViews";
 import { RestaurantAvatar } from "./RestaurantAvatar";
 import { SearchBox } from "./SearchBox";
 import { ThemeToggle } from "./ThemeToggle";
+import topBarStyles from "./top-bar.module.css";
+import { TopBar } from "./TopBar";
 import { ViewModeTabs } from "./ViewModeTabs";
 
 interface Props {
@@ -79,13 +81,15 @@ export function MenuBrowser({ menu, restaurant }: Props) {
 
   return (
     <div className={styles.page}>
-      <header className={styles.topBar}>
-        <Link href={`/${restaurant.id}`} className={styles.iconButton} aria-label="Voltar para a apresentação">
-          <ChevronLeftIcon />
-        </Link>
-        <span className={styles.handle}>{restaurant.handle}</span>
-        <ThemeToggle />
-      </header>
+      <TopBar
+        start={
+          <Link href={`/${restaurant.id}`} className={topBarStyles.iconButton} aria-label="Voltar para a apresentação">
+            <ChevronLeftIcon />
+          </Link>
+        }
+        title={restaurant.handle}
+        end={<ThemeToggle />}
+      />
 
       {!isSearching && (
         <section className={styles.profile}>

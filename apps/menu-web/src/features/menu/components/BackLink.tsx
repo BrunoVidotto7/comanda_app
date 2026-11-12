@@ -5,7 +5,7 @@ import { useRouter } from "next/navigation";
 import type { MouseEvent } from "react";
 
 import { ChevronLeftIcon } from "./icons";
-import styles from "./menu.module.css";
+import styles from "./top-bar.module.css";
 
 /** Goes back through history when coming from the menu, to keep the scroll position. */
 export function BackLink({ href, cameFromMenu }: { href: string; cameFromMenu: boolean }) {

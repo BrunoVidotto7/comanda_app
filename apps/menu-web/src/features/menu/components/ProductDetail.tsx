@@ -1,10 +1,10 @@
 import type { MenuOptionGroup, MenuProduct } from "@/features/menu/domain/menu";
-import { groupHint, optionPriceLabel, productPriceLabel, productTags } from "@/features/menu/domain/product-detail";
+import { groupHint, optionPriceLabel, productStatusLabel, productTags } from "@/features/menu/domain/product-detail";
 
 import { BackLink } from "./BackLink";
 import { ImageCarousel } from "./ImageCarousel";
-import menuStyles from "./menu.module.css";
 import styles from "./product.module.css";
+import { TopBar } from "./TopBar";
 
 interface Props {
   product: MenuProduct;
@@ -61,19 +61,14 @@ export function ProductDetail({ product, categoryName, menuHref, cameFromMenu }:
 
   return (
     <article className={styles.page}>
-      <header className={menuStyles.topBar}>
-        <BackLink href={menuHref} cameFromMenu={cameFromMenu} />
-        <span className={menuStyles.handle}>{categoryName ?? "Cardápio"}</span>
-      </header>
+      <TopBar start={<BackLink href={menuHref} cameFromMenu={cameFromMenu} />} title={categoryName ?? "Cardápio"} />
 
       <ImageCarousel images={product.images} soldOut={!product.available} />
 
       <div className={styles.body}>
         <div className={styles.title}>
           <h1>{product.name}</h1>
-          <span className={product.available ? styles.price : styles.soldOutPrice}>
-            {product.available ? productPriceLabel(product) : "Esgotado"}
-          </span>
+          <span className={product.available ? styles.price : styles.soldOutPrice}>{productStatusLabel(product)}</span>
         </div>
 
         {product.description && <p className={styles.description}>{product.description}</p>}

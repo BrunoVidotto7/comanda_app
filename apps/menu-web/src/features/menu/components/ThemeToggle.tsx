@@ -1,7 +1,7 @@
 "use client";
 
 import { MoonIcon, SunIcon } from "./icons";
-import styles from "./menu.module.css";
+import styles from "./top-bar.module.css";
 
 function toggleTheme() {
   const next = document.documentElement.dataset.theme === "light" ? "dark" : "light";
