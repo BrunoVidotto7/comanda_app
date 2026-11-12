@@ -9,7 +9,7 @@ function toggleTheme() {
   try {
     localStorage.setItem("comanda-theme", next);
   } catch {
-    // Sem armazenamento disponível, o tema vale apenas para esta visita.
+    // Without available storage, the theme only applies to this visit.
   }
 }
 

@@ -1,13 +1,13 @@
 import 'package:go_router/go_router.dart';
 
-/// Caminhos do app. As telas navegam por estes helpers, nunca por texto solto.
+/// App paths. Screens navigate through these helpers, never through loose text.
 abstract final class AppRoutes {
   static const login = '/login';
   static const table = '/mesa';
   static const openTables = '/mesas-abertas';
   static const menu = '/cardapio';
 
-  /// Parâmetro do número da mesa nos caminhos do fluxo da mesa.
+  /// Table number parameter in the table flow paths.
   static const tableParam = 'numero';
 
   static String tableDetail(String number) => '$table/$number';
@@ -19,6 +19,6 @@ abstract final class AppRoutes {
 }
 
 extension TableRouteState on GoRouterState {
-  /// Número da mesa das rotas abaixo de `/mesa/:numero`.
+  /// Table number of the routes under `/mesa/:numero`.
   String get tableNumber => pathParameters[AppRoutes.tableParam]!;
 }

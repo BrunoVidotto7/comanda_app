@@ -3,7 +3,7 @@ import 'package:go_router/go_router.dart';
 
 import '../core/theme/app_colors.dart';
 
-/// Estrutura das três abas principais, com a barra ao alcance do polegar.
+/// Layout of the three main tabs, with the bar within thumb reach.
 class MainShell extends StatelessWidget {
   const MainShell({required this.shell, super.key});
 

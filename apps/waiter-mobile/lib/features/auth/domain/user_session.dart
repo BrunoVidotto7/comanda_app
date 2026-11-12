@@ -1,8 +1,8 @@
-/// Perfis citados na especificação. Provisório, como a sessão.
+/// Roles mentioned in the specification. Provisional, like the session.
 enum UserRole { waiter, cashier }
 
-/// Sessão do usuário. Tipo provisório: os Models não definem usuário,
-/// autenticação nem perfis (ver docs/BACKEND_INTEGRATION.md).
+/// User session. Provisional type: the Models do not define user,
+/// authentication or roles (see docs/BACKEND_INTEGRATION.md).
 class UserSession {
   const UserSession({
     required this.userId,
@@ -16,7 +16,7 @@ class UserSession {
   final String displayName;
   final UserRole role;
 
-  /// Texto opaco: o formato definitivo depende do backend.
+  /// Opaque text: the final format depends on the backend.
   final String restaurantId;
   final String restaurantName;
 }

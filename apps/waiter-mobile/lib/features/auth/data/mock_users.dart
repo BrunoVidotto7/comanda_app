@@ -7,8 +7,8 @@ class MockUser {
   final UserSession session;
 }
 
-/// Contas de demonstração: garçom e caixa em um restaurante, e um garçom em
-/// outro para comprovar o isolamento.
+/// Demo accounts: a waiter and a cashier in one restaurant, and a waiter in
+/// another to prove the isolation.
 const Map<String, MockUser> mockUsers = {
   'garcom': MockUser(
     password: '1234',

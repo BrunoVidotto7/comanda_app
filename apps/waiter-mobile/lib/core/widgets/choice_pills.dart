@@ -14,7 +14,7 @@ class PillChoice {
   final VoidCallback onTap;
 }
 
-/// Filtros em linha, usados sobre o cabeçalho escuro.
+/// Inline filters, used over the dark header.
 class ChoicePills extends StatelessWidget {
   const ChoicePills({required this.choices, super.key});
 

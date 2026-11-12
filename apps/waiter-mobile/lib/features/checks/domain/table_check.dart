@@ -1,4 +1,4 @@
-/// Linha da comanda, com base em `ICheckItem` (MODELS.md, 9.1).
+/// Check line, based on `ICheckItem` (MODELS.md, 9.1).
 class CheckLine {
   const CheckLine({
     required this.name,
@@ -15,8 +15,8 @@ class CheckLine {
   final int totalCents;
 }
 
-/// Comanda aberta, com base em `IPosCheck` (MODELS.md, 9.7). O número da mesa
-/// é provisório: os Models não têm esse campo na comanda.
+/// Open check, based on `IPosCheck` (MODELS.md, 9.7). The table number is
+/// provisional: the Models do not have this field on the check.
 class TableCheck {
   const TableCheck({
     required this.number,
@@ -33,7 +33,7 @@ class TableCheck {
   final int totalCents;
   final DateTime openedAt;
 
-  /// Corresponde a `isOpenedByPosEmployee`.
+  /// Maps to `isOpenedByPosEmployee`.
   final bool openedByPos;
 
   int get itemCount => lines.fold(0, (sum, line) => sum + line.quantity);
@@ -41,8 +41,8 @@ class TableCheck {
 
 enum CheckOrigin { all, app, pos }
 
-/// Filtra por início do número da mesa e origem, da comanda mais antiga
-/// para a mais recente.
+/// Filters by the start of the table number and by origin, from the oldest
+/// check to the newest.
 List<TableCheck> filterChecks(
   List<TableCheck> checks, {
   String query = '',

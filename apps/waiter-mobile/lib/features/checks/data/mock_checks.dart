@@ -1,7 +1,7 @@
 import '../domain/table_check.dart';
 
-/// Comandas fictícias já abertas, com produtos dos cardápios mock. As mesas
-/// foram escolhidas para deixar outras livres em demonstrações.
+/// Fictional checks already open, with products from the mock menus. The tables
+/// were chosen to leave others free for demos.
 Map<String, List<TableCheck>> seedMockChecks(DateTime now) => {
   'chill-burger': [
     TableCheck(

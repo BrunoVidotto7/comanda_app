@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-/// Cores do protótipo do garçom.
+/// Waiter prototype colors.
 abstract final class AppColors {
   static const primary = Color(0xFFB91C1C);
   static const primarySoft = Color(0xFFFEE2E2);

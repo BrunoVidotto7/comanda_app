@@ -1,7 +1,7 @@
 import type { Menu, MenuCategory, MenuOption, MenuOptionGroup, MenuProduct } from "./menu.ts";
 import { formatPrice } from "./restaurant.ts";
 
-/** Identifica o produto na URL. O contrato identifica entidades por tipo e id juntos. */
+/** Identifies the product in the URL. The contract identifies entities by type and id together. */
 export const productSlug = (product: Pick<MenuProduct, "id" | "type">) =>
   `${product.type.toLowerCase()}-${product.id}`;
 

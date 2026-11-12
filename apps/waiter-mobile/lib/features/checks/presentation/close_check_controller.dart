@@ -5,8 +5,8 @@ import '../../auth/presentation/session_controller.dart';
 import '../../order/presentation/order_draft_controller.dart';
 import 'check_providers.dart';
 
-/// Fechamento da comanda de uma mesa. O estado indica se há um fechamento
-/// em andamento e guarda a falha do último.
+/// Closing a table's check. The state tells whether a closing is in progress
+/// and keeps the last failure.
 final closeCheckProvider = NotifierProvider.autoDispose
     .family<CloseCheckController, AsyncValue<void>, String>(
       CloseCheckController.new,
@@ -20,8 +20,8 @@ class CloseCheckController extends Notifier<AsyncValue<void>> {
   @override
   AsyncValue<void> build() => const AsyncData(null);
 
-  /// Devolve `true` quando a comanda foi fechada. Descarta o pedido ainda
-  /// não enviado da mesa e atualiza as consultas de comandas.
+  /// Returns `true` when the check was closed. Discards the table's unsent
+  /// order and refreshes the check queries.
   Future<bool> close() async {
     final session = ref.read(sessionProvider);
     if (state.isLoading || session == null) return false;

@@ -1,7 +1,7 @@
 import 'catalog.dart';
 
-/// Cardápio carregado, ainda sem os horários das seções aplicados. Resolver
-/// para outro horário não exige uma nova consulta.
+/// Loaded menu, without the section hours applied yet. Resolving it for another
+/// time does not require a new query.
 abstract interface class CatalogMenu {
   Catalog resolveAt(DateTime now);
 }

@@ -5,7 +5,8 @@ class InvalidCredentialsException implements Exception {
 }
 
 abstract interface class AuthRepository {
-  /// Lança [InvalidCredentialsException] quando usuário ou senha não conferem.
+  /// Throws [InvalidCredentialsException] when the username or password does
+  /// not match.
   Future<UserSession> signIn({
     required String username,
     required String password,

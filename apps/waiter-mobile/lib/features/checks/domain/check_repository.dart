@@ -4,18 +4,18 @@ class CheckNotFoundException implements Exception {
   const CheckNotFoundException();
 }
 
-/// Consulta e fechamento de comandas. O fechamento não recebe pagamento:
-/// as regras e formas de pagamento ainda não foram definidas.
+/// Viewing and closing checks. Closing takes no payment: the payment rules and
+/// methods have not been defined yet.
 abstract interface class CheckRepository {
   Future<List<TableCheck>> getOpenChecks({required String restaurantId});
 
-  /// Devolve `null` quando a mesa não tem comanda aberta.
+  /// Returns `null` when the table has no open check.
   Future<TableCheck?> getCheck({
     required String restaurantId,
     required String tableNumber,
   });
 
-  /// Lança [CheckNotFoundException] quando a mesa não tem comanda aberta.
+  /// Throws [CheckNotFoundException] when the table has no open check.
   Future<void> closeCheck({
     required String restaurantId,
     required String tableNumber,

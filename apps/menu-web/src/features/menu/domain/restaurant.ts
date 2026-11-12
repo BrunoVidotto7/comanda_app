@@ -6,12 +6,12 @@ export type OpeningStatus = { open: true; closesAt: string } | { open: false };
 const NOT_APPLICABLE = 0;
 const stripAccents = (text: string) => text.normalize("NFD").replace(/[̀-ͯ]/g, "");
 
-/** Data cujos campos locais equivalem ao relógio do restaurante. Sem fuso, mantém o instante recebido. */
+/** Date whose local fields match the restaurant's clock. Without a time zone, keeps the given instant. */
 export function venueNow(timeZone: string | null, now: Date = new Date()): Date {
   return timeZone ? new Date(now.toLocaleString("en-US", { timeZone })) : now;
 }
 
-/** Nos Models, `IHours.day` vai de 1 (domingo) a 7 (sábado). */
+/** In the Models, `IHours.day` goes from 1 (Sunday) to 7 (Saturday). */
 export function getOpeningStatus(hours: IHours[] | null | undefined, now: Date): OpeningStatus | null {
   if (!hours?.length) return null;
   const current = hours

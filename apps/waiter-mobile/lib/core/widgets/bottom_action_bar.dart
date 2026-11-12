@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../theme/app_colors.dart';
 
-/// Faixa inferior fixa com a ação principal da tela.
+/// Fixed bottom strip with the screen's main action.
 class BottomActionBar extends StatelessWidget {
   const BottomActionBar({required this.child, super.key});
 

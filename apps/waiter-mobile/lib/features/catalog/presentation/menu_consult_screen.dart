@@ -14,7 +14,7 @@ import 'catalog_labels.dart';
 import 'catalog_providers.dart';
 import 'catalog_widgets.dart';
 
-/// Aba de consulta do cardápio completo, sem lançamento de itens.
+/// Tab for browsing the full menu, without placing items.
 class MenuConsultScreen extends ConsumerStatefulWidget {
   const MenuConsultScreen({super.key});
 
@@ -26,7 +26,7 @@ class _MenuConsultScreenState extends ConsumerState<MenuConsultScreen> {
   final _search = TextEditingController();
   String? _categoryId;
 
-  /// Guardado pelo id: o cardápio é recriado ao atualizar e a cada minuto.
+  /// Kept by id: the menu is rebuilt on refresh and every minute.
   String? _expandedId;
 
   @override

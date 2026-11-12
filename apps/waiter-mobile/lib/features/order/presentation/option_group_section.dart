@@ -15,7 +15,7 @@ typedef OptionChanged = void Function(
   int quantity,
 );
 
-/// Um grupo de opções, com os grupos aninhados das opções escolhidas.
+/// An option group, with the nested groups of the chosen options.
 class OptionGroupSection extends StatelessWidget {
   const OptionGroupSection({
     required this.path,
@@ -101,7 +101,7 @@ class OptionGroupSection extends StatelessWidget {
     ];
   }
 
-  /// `null` quando tocar na linha não muda nada ou o controle é o contador.
+  /// `null` when tapping the row changes nothing or the control is the stepper.
   VoidCallback? _rowTap(CatalogOption option, int picked) {
     if (!option.available) return null;
     if (isSingleChoice(group)) {

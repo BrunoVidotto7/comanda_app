@@ -33,7 +33,7 @@ const sizeGroupsFirst = (groups: MenuOptionGroup[]) => [
   ...groups.filter((g) => g.modifierType !== "SIZE"),
 ];
 
-/** Converte o grafo do contrato (seção 5) na árvore usada pelas telas, para pedidos DINEIN. */
+/** Converts the contract graph (section 5) into the tree used by the screens, for DINEIN orders. */
 export function resolveMenu(response: IMenuResponse, { now }: { now: Date }): Menu {
   const entities = new Map(response.entities.map((e) => [entityKey(e.type, e.id), e]));
 

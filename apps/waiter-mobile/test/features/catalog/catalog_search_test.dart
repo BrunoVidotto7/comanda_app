@@ -51,7 +51,7 @@ List<String> _names(List<CatalogSection> sections) => [
 ];
 
 void main() {
-  test('sem busca, lista tudo agrupado na ordem do cardápio', () {
+  test('without a search, lists everything grouped in menu order', () {
     final sections = searchCatalog(_catalog, '');
 
     expect(sections.map((s) => s.title), [
@@ -62,47 +62,47 @@ void main() {
     expect(_names(sections), hasLength(4));
   });
 
-  test('encontra pelo nome ignorando acentos e maiúsculas', () {
+  test('finds by name ignoring accents and case', () {
     expect(_names(searchCatalog(_catalog, 'hamburguer')), [
       'Hambúrguer Clássico',
     ]);
     expect(_names(searchCatalog(_catalog, 'PÃO')), ['Pão de Queijo']);
   });
 
-  test('encontra pelo início do código', () {
+  test('finds by the start of the code', () {
     expect(_names(searchCatalog(_catalog, '100')), [
       'Hambúrguer Clássico',
       'Vegetariano',
     ]);
   });
 
-  test('não encontra pelo meio do código', () {
+  test('does not find by the middle of the code', () {
     expect(_names(searchCatalog(_catalog, '001')), isEmpty);
   });
 
-  test('remove as seções sem resultado', () {
+  test('removes sections without results', () {
     expect(searchCatalog(_catalog, '1002').map((s) => s.title), [
       'Vegetarianos',
     ]);
   });
 
-  test('ignora espaços em volta da busca', () {
+  test('ignores spaces around the search', () {
     expect(_names(searchCatalog(_catalog, '  avulso ')), ['Avulso']);
   });
 
-  group('rótulo de preço', () {
-    test('mostra o preço simples', () {
+  group('price label', () {
+    test('shows the simple price', () {
       expect(catalogPriceLabel(_product('1', 'A', price: 950)), 'R\$ 9,50');
     });
 
-    test('avisa a restrição de idade', () {
+    test('warns about the age restriction', () {
       expect(
         catalogPriceLabel(_product('1', 'A', price: 520, age: 18)),
         'R\$ 5,20 · maiores de 18',
       );
     });
 
-    test('lista os tamanhos disponíveis', () {
+    test('lists the available sizes', () {
       CatalogOption size(String name, int cents, {bool available = true}) =>
           CatalogOption(
             id: name,

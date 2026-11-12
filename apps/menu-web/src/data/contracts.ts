@@ -1,6 +1,6 @@
 /**
- * Espelho dos modelos de `contracts/MODELS.md` usados pelo cardápio.
- * Os nomes dos campos seguem o documento exatamente, incluindo `dineinFlag`.
+ * Mirror of the `contracts/MODELS.md` models used by the menu.
+ * Field names follow the document exactly, including `dineinFlag`.
  */
 
 export type PosEntityType =

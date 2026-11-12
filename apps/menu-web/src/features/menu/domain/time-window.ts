@@ -4,8 +4,8 @@ const toMinutes = (time: string) => {
 };
 
 /**
- * Indica se `now` está na janela iniciada no dia informado (0 = domingo).
- * Quando `close` é menor que `open`, a janela atravessa a meia-noite.
+ * Tells whether `now` is in the window that starts on the given day (0 = Sunday).
+ * When `close` is earlier than `open`, the window crosses midnight.
  */
 export function isWithinWindow(now: Date, day: number, open: string, close: string): boolean {
   const today = now.getDay();

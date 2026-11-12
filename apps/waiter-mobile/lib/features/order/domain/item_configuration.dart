@@ -2,10 +2,10 @@ import 'dart:math' as math;
 
 import '../../catalog/domain/catalog.dart';
 
-/// Limite da interface, vindo do protótipo. Os Models não definem um máximo.
+/// UI limit, taken from the prototype. The Models do not define a maximum.
 const int maxItemQuantity = 20;
 
-/// Caminho que identifica um grupo aninhado dentro da opção que o abre.
+/// Path that identifies a nested group inside the option that opens it.
 String nestedGroupPath(
   String parentPath,
   CatalogOption option,
@@ -17,7 +17,7 @@ bool isSingleChoice(CatalogGroup group) =>
 
 typedef _Picks = Map<String, Map<String, int>>;
 
-/// Escolhas feitas em um produto: quantidade, opções e observação.
+/// Choices made for a product: quantity, options and note.
 class ItemConfiguration {
   const ItemConfiguration._(
     this._picks, {
@@ -132,7 +132,7 @@ class ItemConfiguration {
     picks.removeWhere((key, _) => key.startsWith('$path/${option.id}/'));
   }
 
-  /// Nomes dos grupos obrigatórios ainda sem a quantidade mínima.
+  /// Names of the required groups still below the minimum quantity.
   List<String> get missingGroups {
     final missing = <String>[];
     void visit(
@@ -182,7 +182,7 @@ class ItemConfiguration {
 
   int get totalCents => unitCents * quantity;
 
-  /// Descrição curta das escolhas, para a revisão e a cozinha.
+  /// Short description of the choices, for the review and the kitchen.
   List<String> get summary {
     final lines = <String>[];
 

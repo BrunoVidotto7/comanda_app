@@ -23,9 +23,9 @@ final routerProvider = Provider<GoRouter>((ref) {
   final sessionChanges = ValueNotifier<int>(0);
   ref.listen(sessionProvider, (_, _) => sessionChanges.value++);
 
-  /// Telas do fluxo da mesa: abrem sobre as abas, em tela cheia. As que
-  /// dependem de `extra` usam [redirect] para voltar à tela anterior do
-  /// fluxo quando ele falta, como num link direto.
+  /// Screens of the table flow: they open full screen over the tabs. The ones
+  /// that depend on `extra` use [redirect] to go back to the previous screen of
+  /// the flow when it is missing, as in a direct link.
   GoRoute tableRoute(
     String path,
     Widget Function(GoRouterState state) build, {

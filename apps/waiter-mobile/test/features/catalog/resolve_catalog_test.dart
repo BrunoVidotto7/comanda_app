@@ -6,9 +6,9 @@ import 'package:waiter_mobile/features/catalog/data/pos_menu_dto.dart';
 import 'package:waiter_mobile/features/catalog/data/resolve_catalog.dart';
 import 'package:waiter_mobile/features/catalog/domain/catalog.dart';
 
-// Segunda-feira, 18h: dentro do Happy Hour do Bar da Praça.
+// Monday, 6 p.m.: within the Bar da Praça Happy Hour.
 final _mondayEvening = DateTime(2026, 11, 9, 18);
-// Domingo, 12h: fora do Happy Hour.
+// Sunday, noon: outside the Happy Hour.
 final _sundayNoon = DateTime(2026, 11, 8, 12);
 
 Catalog _load(String restaurant, DateTime now) {
@@ -31,7 +31,7 @@ CatalogProduct _product(Catalog catalog, String id) =>
 void main() {
   final chill = _load('chill-burger', _mondayEvening);
 
-  test('mantém a ordem das categorias definida em root', () {
+  test('keeps the category order defined in root', () {
     expect(chill.categories.map((c) => c.name), [
       'Hambúrgueres',
       'Combos',
@@ -39,40 +39,40 @@ void main() {
     ]);
   });
 
-  test('inclui subcategorias', () {
+  test('includes subcategories', () {
     expect(chill.categories.first.subcategories.single.name, 'Vegetarianos');
   });
 
-  test('converte o preço para centavos e traz o código', () {
+  test('converts the price to cents and brings the code', () {
     final classic = _product(chill, '1001');
     expect(classic.priceCents, 950);
     expect(classic.plu, '1001');
   });
 
-  test('mantém produto esgotado identificado', () {
+  test('keeps a sold-out product marked', () {
     expect(_product(chill, '1006').available, isFalse);
   });
 
-  test('resolve ingredientes removíveis com quantidade padrão', () {
+  test('resolves removable ingredients with a default quantity', () {
     final ingredients = _product(chill, '1001').groups.first;
     expect(ingredients.kind, ModifierKind.ingredient);
     expect(ingredients.options.first.defaultQuantity, 1);
   });
 
-  test('resolve molhos como grupo aninhado do adicional', () {
+  test('resolves sauces as a group nested in the add-on', () {
     final extras = _product(chill, '1001').groups[1];
     final sauce = extras.options.firstWhere((o) => o.id == 'X-SAUCE');
     expect(sauce.nestedGroups.single.name, 'Escolha o molho');
     expect(sauce.nestedGroups.single.min, 1);
   });
 
-  test('aplica o limite por opção do contrato', () {
+  test("applies the contract's per-option limit", () {
     final extras = _product(chill, '1001').groups[1];
     expect(extras.options.first.maxChoices, 2);
     expect(extras.options.last.maxChoices, 1);
   });
 
-  test('coloca o tamanho como grupo obrigatório e usa o menor preço', () {
+  test('makes the size a required group and uses the lowest price', () {
     final soda = _product(chill, '2001');
     expect(soda.type, ProductType.sized);
     expect(soda.priceCents, 250);
@@ -81,28 +81,28 @@ void main() {
     expect(soda.groups.first.options.first.priceCents, 250);
   });
 
-  test('marca as escolhas de combo', () {
+  test('marks the combo choices', () {
     final combo = _product(chill, '3001');
     expect(combo.type, ProductType.combo);
     expect(combo.groups.length, 3);
     expect(combo.groups.every((g) => g.isComboChoice), isTrue);
   });
 
-  test('traz a restrição de idade', () {
+  test('brings the age restriction', () {
     expect(_product(chill, '2010').ageRestriction, 18);
   });
 
-  test('usa o preço de consumo no local quando existe', () {
+  test('uses the dine-in price when there is one', () {
     final bar = _load('bar-da-praca', _mondayEvening);
     expect(_product(bar, 'D-02').priceCents, 2000);
   });
 
-  test('oculta categoria indisponível', () {
+  test('hides an unavailable category', () {
     final bar = _load('bar-da-praca', _mondayEvening);
     expect(bar.categories.map((c) => c.name), isNot(contains('Temporada')));
   });
 
-  test('mostra a categoria agendada só dentro do horário', () {
+  test('shows the scheduled category only within its hours', () {
     expect(
       _load('bar-da-praca', _mondayEvening).categories.map((c) => c.name),
       contains('Happy Hour'),
@@ -113,7 +113,7 @@ void main() {
     );
   });
 
-  group('janela de horário', () {
+  group('time window', () {
     PosMenuDto menu(String open, String close) => PosMenuDto.fromJson({
       'root': [
         {'id': 'C', 'type': 'CATEGORY'},
@@ -142,8 +142,8 @@ void main() {
       ],
     });
 
-    test('atravessa a meia-noite quando fecha antes de abrir', () {
-      // Sábado, 1h, ainda na janela iniciada na sexta.
+    test('crosses midnight when it closes before it opens', () {
+      // Saturday, 1 a.m., still in the window that started on Friday.
       final catalog = resolveCatalog(
         menu('22:00', '02:00'),
         now: DateTime(2026, 11, 14, 1),
@@ -151,7 +151,7 @@ void main() {
       expect(catalog.categories, hasLength(1));
     });
 
-    test('encerra no horário de fechamento', () {
+    test('ends at the closing time', () {
       final catalog = resolveCatalog(
         menu('18:00', '20:00'),
         now: DateTime(2026, 11, 13, 20),
@@ -160,7 +160,7 @@ void main() {
     });
   });
 
-  test('exclui item não oferecido para consumo no local', () {
+  test('excludes an item not offered for dine-in', () {
     final catalog = resolveCatalog(
       PosMenuDto.fromJson({
         'root': [
@@ -192,7 +192,7 @@ void main() {
     expect(catalog.looseProducts.map((p) => p.name), ['Na mesa']);
   });
 
-  test('ignora ciclos entre opções e grupos', () {
+  test('ignores cycles between options and groups', () {
     final catalog = resolveCatalog(
       PosMenuDto.fromJson({
         'root': [

@@ -4,7 +4,7 @@
   margin-inline: auto;
 }
 
-/* Fotos */
+/* Photos */
 .carousel {
   position: relative;
   aspect-ratio: 4 / 5;
@@ -65,7 +65,7 @@
   font-weight: 700;
 }
 
-/* Conteúdo */
+/* Content */
 .body {
   padding: 16px 16px 32px;
   display: flex;
@@ -130,7 +130,7 @@
   color: var(--color-warning-text);
 }
 
-/* Opções */
+/* Options */
 .group,
 .nestedGroup {
   display: flex;

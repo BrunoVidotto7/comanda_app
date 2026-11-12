@@ -18,16 +18,17 @@ import 'package:waiter_mobile/features/tables/domain/table_repository.dart';
 
 import 'app_actions.dart';
 
-/// Segunda-feira, 18h: dentro do horário das seções dos cardápios mock.
+/// Monday, 6 p.m.: within the section hours of the mock menus.
 DateTime fixedNow() => DateTime(2026, 11, 9, 18);
 
 const phoneSize = Size(390, 844);
 
-/// Abre o app na tela de login, com os mocks sem atraso e o relógio fixo.
+/// Opens the app on the login screen, with the mocks without delay and the
+/// clock pinned.
 ///
-/// Pedidos e comandas compartilham a mesma memória, como no app. [checks]
-/// recebe o repositório de comandas real, para envolvê-lo ou substituí-lo.
-/// [loadDelay] atrasa as consultas de cardápio e de comandas.
+/// Orders and checks share the same memory, as in the app. [checks] receives
+/// the real check repository, to wrap or replace it. [loadDelay] delays the
+/// menu and check queries.
 Future<void> pumpApp(
   WidgetTester tester, {
   AuthRepository? auth,
@@ -72,7 +73,7 @@ Future<void> pumpApp(
   await tester.pumpAndSettle();
 }
 
-/// Como [pumpApp], já com [username] conectado.
+/// Like [pumpApp], with [username] already signed in.
 Future<void> pumpSignedIn(
   WidgetTester tester, {
   String username = 'garcom',

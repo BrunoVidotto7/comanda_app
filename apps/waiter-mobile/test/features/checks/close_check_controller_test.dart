@@ -13,7 +13,7 @@ void main() {
 
   setUp(() => store = MockCheckStore(clock: () => DateTime(2026, 11, 9, 18)));
 
-  test('fecha a comanda e descarta o pedido não enviado da mesa', () async {
+  test("closes the check and discards the table's unsent order", () async {
     final container = await signedInContainer([
       checkRepositoryProvider.overrideWithValue(
         MockCheckRepository(store: store, delay: Duration.zero),
@@ -31,7 +31,7 @@ void main() {
     expect(container.read(orderDraftProvider('9')).isEmpty, isTrue);
   });
 
-  test('informa quando a mesa não tem comanda aberta', () async {
+  test('reports when the table has no open check', () async {
     final container = await signedInContainer([
       checkRepositoryProvider.overrideWithValue(
         MockCheckRepository(store: store, delay: Duration.zero),

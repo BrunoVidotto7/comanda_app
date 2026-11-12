@@ -1,5 +1,5 @@
-/// Leitura do cardápio no formato de `IMenuResponse` (MODELS.md, seção 5).
-/// Só inclui os campos usados pelo app.
+/// Reads the menu in the `IMenuResponse` format (MODELS.md, section 5). Only
+/// includes the fields the app uses.
 class PosLink {
   const PosLink({required this.id, required this.type});
 

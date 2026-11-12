@@ -30,7 +30,7 @@ CatalogOption _option(int cents) => CatalogOption(
 );
 
 void main() {
-  test('descreve o limite do grupo', () {
+  test('describes the group limit', () {
     expect(optionGroupHint(_group()), 'até 3');
     expect(optionGroupHint(_group(min: 1, max: 1)), 'escolha 1');
     expect(optionGroupHint(_group(min: 1, max: 2)), 'de 1 a 2');
@@ -40,7 +40,7 @@ void main() {
     );
   });
 
-  test('descreve o preço da opção conforme o grupo', () {
+  test('describes the option price according to the group', () {
     expect(optionPriceLabel(_group(), _option(100)), '+ R\$ 1,00');
     expect(optionPriceLabel(_group(), _option(0)), 'grátis');
     expect(optionPriceLabel(_group(combo: true), _option(0)), 'incluso');
@@ -50,7 +50,7 @@ void main() {
     );
   });
 
-  test('restringe o cardápio a uma categoria', () {
+  test('restricts the menu to one category', () {
     const catalog = Catalog(
       categories: [
         CatalogCategory(id: 'A', name: 'A', products: [], subcategories: []),

@@ -2,8 +2,8 @@ import '../../checks/data/mock_check_store.dart';
 import '../domain/order_draft.dart';
 import '../domain/order_repository.dart';
 
-/// Simula o envio à cozinha, sem nenhuma comunicação externa. O pedido é
-/// registrado na comanda mock da mesa.
+/// Simulates sending to the kitchen, with no external communication. The order
+/// is recorded on the table's mock check.
 class MockOrderRepository implements OrderRepository {
   MockOrderRepository({
     required this._store,

@@ -17,7 +17,7 @@ class CatalogOption {
   final String id;
   final String name;
 
-  /// Acréscimo ao escolher a opção. Em grupos de tamanho, é o preço integral.
+  /// Surcharge when choosing the option. In size groups, it is the full price.
   final int priceCents;
   final bool available;
   final int defaultQuantity;
@@ -64,11 +64,11 @@ class CatalogProduct {
   final String name;
   final String? description;
 
-  /// Preço de consumo no local. Em produto com tamanhos, o menor deles.
+  /// Dine-in price. For a product with sizes, the lowest of them.
   final int priceCents;
   final bool available;
 
-  /// Código do produto. É opcional nos Models.
+  /// Product code. It is optional in the Models.
   final String? plu;
   final int? ageRestriction;
   final List<CatalogGroup> groups;
@@ -93,6 +93,6 @@ class Catalog {
 
   final List<CatalogCategory> categories;
 
-  /// Produtos ligados diretamente em `root`, fora de qualquer categoria.
+  /// Products linked directly in `root`, outside any category.
   final List<CatalogProduct> looseProducts;
 }

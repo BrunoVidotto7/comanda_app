@@ -2,7 +2,7 @@ import { menuRepository } from "@/data";
 import { venueNow } from "@/features/menu/domain/restaurant";
 import { resolveMenu } from "@/features/menu/domain/resolve-menu";
 
-/** Carrega o perfil e o cardápio já resolvido no horário do restaurante. Retorna `null` se ele não existir. */
+/** Loads the profile and the menu already resolved at the restaurant's time. Returns `null` if it does not exist. */
 export async function loadMenu(restaurantId: string) {
   const [profile, response] = await Promise.all([
     menuRepository.getRestaurant(restaurantId),

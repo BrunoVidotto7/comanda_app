@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 
 import 'choice_pills.dart';
 
-/// Busca e filtros sob o título, na parte de baixo da `AppBar`.
+/// Search and filters below the title, at the bottom of the `AppBar`.
 class SearchFilterBar extends StatelessWidget implements PreferredSizeWidget {
   const SearchFilterBar({
     required this.search,

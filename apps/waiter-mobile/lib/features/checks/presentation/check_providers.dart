@@ -35,7 +35,7 @@ final tableCheckProvider = FutureProvider.autoDispose
           );
     }, retry: (_, _) => null);
 
-/// Atualiza as telas depois de um pedido enviado ou de um fechamento.
+/// Refreshes the screens after a submitted order or a closing.
 void invalidateChecks(Ref ref, String tableNumber) {
   ref.invalidate(openChecksProvider);
   ref.invalidate(tableCheckProvider(tableNumber));

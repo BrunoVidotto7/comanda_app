@@ -11,7 +11,7 @@ import '../../auth/presentation/session_controller.dart';
 import '../domain/table_number.dart';
 import 'table_keypad.dart';
 
-/// Tela principal do garçom: informar o número da mesa a atender.
+/// The waiter's home screen: enter the number of the table to serve.
 class TableEntryScreen extends ConsumerStatefulWidget {
   const TableEntryScreen({super.key});
 

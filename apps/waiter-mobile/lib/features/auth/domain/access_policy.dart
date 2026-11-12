@@ -1,8 +1,8 @@
 import 'user_session.dart';
 
-/// Ações que, no futuro, podem depender do perfil do usuário.
+/// Actions that may depend on the user's role in the future.
 enum AppAction { closeCheck }
 
-/// Ponto único de verificação de acesso. Libera tudo na V1, pois a matriz
-/// de permissões ainda não foi definida (ver docs/BACKEND_INTEGRATION.md).
+/// Single access check. It allows everything in V1, since the permission matrix
+/// has not been defined yet (see docs/BACKEND_INTEGRATION.md).
 bool canPerform(UserSession session, AppAction action) => true;

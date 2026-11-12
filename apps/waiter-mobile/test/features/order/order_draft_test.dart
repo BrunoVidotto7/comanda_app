@@ -18,7 +18,7 @@ ItemConfiguration _config(String name, int cents) => ItemConfiguration.initial(
 );
 
 void main() {
-  test('começa vazio', () {
+  test('starts empty', () {
     const draft = OrderDraft();
 
     expect(draft.isEmpty, isTrue);
@@ -26,7 +26,7 @@ void main() {
     expect(draft.totalCents, 0);
   });
 
-  test('soma itens e valores considerando a quantidade', () {
+  test('adds items and amounts considering the quantity', () {
     final draft = const OrderDraft()
         .add(_config('A', 950).withQuantity(2))
         .add(_config('B', 520));
@@ -35,7 +35,7 @@ void main() {
     expect(draft.totalCents, 2420);
   });
 
-  test('cada linha recebe um identificador próprio', () {
+  test('each line gets its own identifier', () {
     final draft = const OrderDraft()
         .add(_config('A', 100))
         .add(_config('A', 100));
@@ -43,7 +43,7 @@ void main() {
     expect(draft.lines[0].id, isNot(draft.lines[1].id));
   });
 
-  test('não reaproveita identificador depois de remover', () {
+  test('does not reuse an identifier after removal', () {
     var draft = const OrderDraft()
         .add(_config('A', 100))
         .add(_config('B', 100));
@@ -54,7 +54,7 @@ void main() {
     expect(draft.lines[1].id, isNot(removedId));
   });
 
-  test('substitui a configuração mantendo a posição', () {
+  test('replaces the configuration keeping the position', () {
     var draft = const OrderDraft()
         .add(_config('A', 100))
         .add(_config('B', 100));
@@ -64,7 +64,7 @@ void main() {
     expect(draft.lines.map((l) => l.configuration.product.name), ['C', 'B']);
   });
 
-  test('altera a quantidade de uma linha', () {
+  test('changes the quantity of a line', () {
     var draft = const OrderDraft().add(_config('A', 100));
 
     draft = draft.setQuantity(draft.lines[0].id, 4);
@@ -72,7 +72,7 @@ void main() {
     expect(draft.itemCount, 4);
   });
 
-  test('desfaz a remoção na mesma posição', () {
+  test('undoes the removal at the same position', () {
     var draft = const OrderDraft()
         .add(_config('A', 100))
         .add(_config('B', 100))

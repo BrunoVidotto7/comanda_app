@@ -6,7 +6,7 @@ import 'package:waiter_mobile/features/auth/presentation/session_controller.dart
 import 'package:waiter_mobile/features/catalog/domain/catalog.dart';
 import 'package:waiter_mobile/features/order/domain/item_configuration.dart';
 
-/// Container com os [overrides] e o usuário `garcom` conectado.
+/// Container with the [overrides] and the `garcom` user signed in.
 Future<ProviderContainer> signedInContainer(List<Override> overrides) async {
   final container = ProviderContainer.test(
     overrides: [
@@ -22,7 +22,7 @@ Future<ProviderContainer> signedInContainer(List<Override> overrides) async {
   return container;
 }
 
-/// Produto simples, sem opções, com o preço informado.
+/// Simple product, without options, with the given price.
 ItemConfiguration simpleItem({int priceCents = 1000, int quantity = 1}) =>
     ItemConfiguration.initial(
       CatalogProduct(

@@ -25,7 +25,7 @@ function categorySections(category: MenuCategory): MenuSection[] {
   return [...own, ...category.subcategories.flatMap(categorySections)];
 }
 
-/** Monta as seções exibidas para a categoria selecionada, ou para todo o cardápio. */
+/** Builds the sections shown for the selected category, or for the whole menu. */
 export function selectSections(menu: Menu, categoryId: string | null): MenuSection[] {
   if (categoryId) {
     return menu.categories.filter((c) => c.id === categoryId).flatMap(categorySections);

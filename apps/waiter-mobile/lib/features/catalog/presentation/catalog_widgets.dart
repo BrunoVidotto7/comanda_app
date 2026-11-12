@@ -6,7 +6,7 @@ import '../domain/catalog.dart';
 import '../domain/catalog_search.dart';
 import 'catalog_labels.dart';
 
-/// Lista do cardápio com o título de cada seção antes dos seus produtos.
+/// Menu list with each section's title before its products.
 class CatalogSectionListView extends StatelessWidget {
   const CatalogSectionListView({
     required this.sections,
@@ -42,7 +42,7 @@ class CatalogSectionListView extends StatelessWidget {
   }
 }
 
-/// Código, nome e preço do produto, seguidos de [trailing].
+/// Product code, name and price, followed by [trailing].
 class CatalogProductSummary extends StatelessWidget {
   const CatalogProductSummary({
     required this.product,

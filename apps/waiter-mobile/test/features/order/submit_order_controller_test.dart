@@ -30,7 +30,7 @@ class _ControlledOrders implements OrderRepository {
 void main() {
   const table = '12';
 
-  test('envia o rascunho, limpa a mesa e devolve o resumo', () async {
+  test('submits the draft, clears the table and returns the summary', () async {
     final store = MockCheckStore();
     final container = await signedInContainer([
       orderRepositoryProvider.overrideWithValue(
@@ -54,7 +54,7 @@ void main() {
     expect(container.read(submitOrderProvider(table)).hasError, isFalse);
   });
 
-  test('não envia um rascunho vazio', () async {
+  test('does not submit an empty draft', () async {
     final orders = _ControlledOrders();
     final container = await signedInContainer([
       orderRepositoryProvider.overrideWithValue(orders),
@@ -69,25 +69,28 @@ void main() {
     expect(orders.calls, 0);
   });
 
-  test('ignora um segundo envio enquanto o primeiro não termina', () async {
-    final orders = _ControlledOrders();
-    final container = await signedInContainer([
-      orderRepositoryProvider.overrideWithValue(orders),
-    ]);
-    container.listen(submitOrderProvider(table), (_, _) {});
-    container.read(orderDraftProvider(table).notifier).add(simpleItem());
-    final controller = container.read(submitOrderProvider(table).notifier);
+  test(
+    'ignores a second submission while the first has not finished',
+    () async {
+      final orders = _ControlledOrders();
+      final container = await signedInContainer([
+        orderRepositoryProvider.overrideWithValue(orders),
+      ]);
+      container.listen(submitOrderProvider(table), (_, _) {});
+      container.read(orderDraftProvider(table).notifier).add(simpleItem());
+      final controller = container.read(submitOrderProvider(table).notifier);
 
-    final first = controller.submit();
-    expect(container.read(submitOrderProvider(table)).isLoading, isTrue);
-    expect(await controller.submit(), isNull);
+      final first = controller.submit();
+      expect(container.read(submitOrderProvider(table)).isLoading, isTrue);
+      expect(await controller.submit(), isNull);
 
-    orders.completer.complete(const SubmittedOrder(number: '1'));
-    expect(await first, isNotNull);
-    expect(orders.calls, 1);
-  });
+      orders.completer.complete(const SubmittedOrder(number: '1'));
+      expect(await first, isNotNull);
+      expect(orders.calls, 1);
+    },
+  );
 
-  test('em caso de falha, guarda o erro e mantém o rascunho', () async {
+  test('on failure, keeps the error and the draft', () async {
     final orders = _ControlledOrders();
     final container = await signedInContainer([
       orderRepositoryProvider.overrideWithValue(orders),

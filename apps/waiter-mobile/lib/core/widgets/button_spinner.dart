@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../theme/app_colors.dart';
 
-/// Indicador de progresso dentro de um botão principal.
+/// Progress indicator inside a main button.
 class ButtonSpinner extends StatelessWidget {
   const ButtonSpinner({super.key});
 

@@ -13,7 +13,7 @@ function loadContractExample(): IMenuResponse {
   return JSON.parse(match[1]) as IMenuResponse;
 }
 
-// 2026-11-09 é uma segunda-feira.
+// 2026-11-09 is a Monday.
 const mondayNoon = new Date(2026, 10, 9, 12, 0);
 const mondayNight = new Date(2026, 10, 9, 23, 0);
 
@@ -41,38 +41,38 @@ function singleCategoryMenu(links: IPosEntity["links"], entities: IPosEntity[]):
   };
 }
 
-describe("resolveMenu com o exemplo 5.20 do contrato", () => {
-  test("mantém as categorias de root na ordem do contrato", () => {
+describe("resolveMenu with the contract's example 5.20", () => {
+  test("keeps the root categories in the contract order", () => {
     assert.deepEqual(contractMenu().categories.map((c) => c.id), ["100", "200", "300"]);
   });
 
-  test("resolve subcategorias e seus produtos", () => {
+  test("resolves subcategories and their products", () => {
     const burgers = category(contractMenu().categories, "100");
     assert.deepEqual(burgers.subcategories.map((c) => c.id), ["110"]);
     assert.deepEqual(burgers.subcategories[0].products.map((p) => p.id), ["1002"]);
   });
 
-  test("não lista produto alcançável apenas por swap sell", () => {
+  test("does not list a product reachable only through swap sell", () => {
     const burgers = category(contractMenu().categories, "100");
     assert.deepEqual(burgers.products.map((p) => p.id), ["1001"]);
   });
 
-  test("resolve a imagem da categoria", () => {
+  test("resolves the category image", () => {
     const burgers = category(contractMenu().categories, "100");
     assert.equal(burgers.image?.url, "https://images.example.com/menu/burgers-section.jpg");
   });
 
-  test("oculta a categoria fora do horário em availableHours", () => {
+  test("hides the category outside its availableHours", () => {
     const menu = resolveMenu(loadContractExample(), { now: mondayNight });
     assert.deepEqual(menu.categories.map((c) => c.id), ["200", "300"]);
   });
 
-  test("usa alt do contrato e recorre ao nome quando não há altText", () => {
+  test("uses the contract alt text and falls back to the name when there is no altText", () => {
     const drinks = category(contractMenu().categories, "200");
     assert.equal(product(drinks.products, "2001").images[0].alt, "Cola");
   });
 
-  test("preserva dados informativos do produto", () => {
+  test("keeps the product's informational data", () => {
     const classic = product(category(contractMenu().categories, "100").products, "1001");
     assert.equal(classic.price, 9.5);
     assert.equal(classic.priceIsFrom, false);
@@ -80,47 +80,47 @@ describe("resolveMenu com o exemplo 5.20 do contrato", () => {
     assert.equal(classic.calories, "650");
   });
 
-  test("separa alergênicos de etiquetas de dieta", () => {
+  test("separates allergens from diet tags", () => {
     const veggie = category(contractMenu().categories, "100").subcategories[0].products[0];
     assert.deepEqual(veggie.allergens, ["Glúten", "Soja"]);
     assert.deepEqual(veggie.dietaryTags, ["Vegano"]);
   });
 
-  test("informa restrição de idade e bebida alcoólica", () => {
+  test("reports age restriction and alcoholic beverage", () => {
     const lager = product(category(contractMenu().categories, "200").products, "2010");
     assert.equal(lager.ageRestriction, 18);
     assert.equal(lager.alcoholic, true);
   });
 
-  test("mantém grupos na ordem dos links e ingredientes como INGR", () => {
+  test("keeps groups in link order and ingredients as INGR", () => {
     const classic = product(category(contractMenu().categories, "100").products, "1001");
     assert.deepEqual(classic.groups.map((g) => g.id), ["M-ING-1001", "M-EXTRAS"]);
     assert.equal(classic.groups[0].modifierType, "INGR");
     assert.equal(classic.groups[0].options[0].defaultQuantity, 1);
   });
 
-  test("mantém adicional indisponível visível e com valor", () => {
+  test("keeps an unavailable add-on visible and with its price", () => {
     const classic = product(category(contractMenu().categories, "100").products, "1001");
     const bacon = classic.groups[1].options.find((o) => o.id === "X-BACON");
     assert.equal(bacon?.available, false);
     assert.equal(bacon?.extraPrice, 1.5);
   });
 
-  test("resolve limite por opção e grupo", () => {
+  test("resolves per-option and per-group limits", () => {
     const classic = product(category(contractMenu().categories, "100").products, "1001");
     const extras = classic.groups[1];
     assert.equal(extras.max, 3);
     assert.equal(extras.options.find((o) => o.id === "X-CHEESE")?.maxChoices, 2);
   });
 
-  test("resolve grupo aninhado dentro da opção", () => {
+  test("resolves a group nested inside the option", () => {
     const classic = product(category(contractMenu().categories, "100").products, "1001");
     const sauce = classic.groups[1].options.find((o) => o.id === "X-SAUCE");
     assert.deepEqual(sauce?.nestedGroups.map((g) => g.id), ["M-SAUCE"]);
     assert.deepEqual(sauce?.nestedGroups[0].options.map((o) => o.id), ["S-BBQ", "S-MAYO"]);
   });
 
-  test("transforma tamanhos em grupo SIZE obrigatório com preço a partir de", () => {
+  test("turns sizes into a required SIZE group with a starting-at price", () => {
     const cola = product(category(contractMenu().categories, "200").products, "2001");
     assert.equal(cola.price, 2.5);
     assert.equal(cola.priceIsFrom, true);
@@ -130,27 +130,27 @@ describe("resolveMenu com o exemplo 5.20 do contrato", () => {
     assert.deepEqual(cola.groups[0].options.map((o) => o.extraPrice), [2.5, 3.2]);
   });
 
-  test("informa o tipo do produto", () => {
+  test("reports the product type", () => {
     const combo = product(category(contractMenu().categories, "300").products, "3001");
     assert.equal(combo.type, "COMBO_MEAL");
   });
 
-  test("marca as escolhas de combo", () => {
+  test("marks the combo choices", () => {
     const combo = product(category(contractMenu().categories, "300").products, "3001");
     assert.ok(combo.groups.every((g) => g.isComboChoice));
     const classic = product(category(contractMenu().categories, "100").products, "1001");
     assert.ok(classic.groups.every((g) => !g.isComboChoice));
   });
 
-  test("resolve combo com escolhas na ordem e acréscimo da opção", () => {
+  test("resolves a combo with choices in order and the option surcharge", () => {
     const combo = product(category(contractMenu().categories, "300").products, "3001");
     assert.deepEqual(combo.groups.map((g) => g.id), ["3001-MAIN", "3001-SIDE-1", "3001-SIDE-2"]);
     assert.equal(combo.groups[1].options.find((o) => o.id === "C-SALAD")?.extraPrice, 0.5);
   });
 });
 
-describe("resolveMenu com regras do contrato", () => {
-  test("usa o preço de consumo no local quando existe", () => {
+describe("resolveMenu with the contract rules", () => {
+  test("uses the dine-in price when there is one", () => {
     const menu = resolveMenu(
       singleCategoryMenu([{ id: "A", type: "ITEM" }], [item("A", { price: 10, dineInPriceOverride: 12 })]),
       { now: mondayNoon },
@@ -158,7 +158,7 @@ describe("resolveMenu com regras do contrato", () => {
     assert.equal(menu.categories[0].products[0].price, 12);
   });
 
-  test("exclui produto não oferecido para consumo no local", () => {
+  test("excludes a product not offered for dine-in", () => {
     const menu = resolveMenu(
       singleCategoryMenu(
         [{ id: "A", type: "ITEM" }, { id: "B", type: "ITEM" }],
@@ -169,7 +169,7 @@ describe("resolveMenu com regras do contrato", () => {
     assert.deepEqual(menu.categories[0].products.map((p) => p.id), ["B"]);
   });
 
-  test("mantém produto indisponível visível", () => {
+  test("keeps an unavailable product visible", () => {
     const menu = resolveMenu(
       singleCategoryMenu([{ id: "A", type: "ITEM" }], [item("A", { available: false })]),
       { now: mondayNoon },
@@ -177,7 +177,7 @@ describe("resolveMenu com regras do contrato", () => {
     assert.equal(menu.categories[0].products[0].available, false);
   });
 
-  test("oculta categoria com available false", () => {
+  test("hides a category with available false", () => {
     const response: IMenuResponse = {
       root: [{ id: "C", type: "CATEGORY" }],
       entities: [
@@ -188,12 +188,12 @@ describe("resolveMenu com regras do contrato", () => {
     assert.deepEqual(resolveMenu(response, { now: mondayNoon }).categories, []);
   });
 
-  test("oculta categoria sem nenhum produto visível", () => {
+  test("hides a category without any visible product", () => {
     const menu = resolveMenu(singleCategoryMenu([], []), { now: mondayNoon });
     assert.deepEqual(menu.categories, []);
   });
 
-  test("mantém categoria que só tem produtos em subcategoria", () => {
+  test("keeps a category that only has products in subcategories", () => {
     const menu = resolveMenu(
       singleCategoryMenu(
         [{ id: "S", type: "CATEGORY" }],
@@ -204,7 +204,7 @@ describe("resolveMenu com regras do contrato", () => {
     assert.equal(menu.categories.length, 1);
   });
 
-  test("ignora link para entidade inexistente", () => {
+  test("ignores a link to a nonexistent entity", () => {
     const menu = resolveMenu(
       singleCategoryMenu([{ id: "X", type: "ITEM" }, { id: "A", type: "ITEM" }], [item("A")]),
       { now: mondayNoon },
@@ -212,7 +212,7 @@ describe("resolveMenu com regras do contrato", () => {
     assert.deepEqual(menu.categories[0].products.map((p) => p.id), ["A"]);
   });
 
-  test("diferencia entidades com mesmo id e tipos diferentes", () => {
+  test("tells apart entities with the same id and different types", () => {
     const menu = resolveMenu(
       singleCategoryMenu(
         [{ id: "A", type: "ITEM" }],
@@ -226,7 +226,7 @@ describe("resolveMenu com regras do contrato", () => {
     assert.equal(menu.categories[0].products[0].images[0].url, "/a.jpg");
   });
 
-  test("descarta grupo sem opções", () => {
+  test("discards a group without options", () => {
     const menu = resolveMenu(
       singleCategoryMenu(
         [{ id: "A", type: "ITEM" }],
@@ -240,7 +240,7 @@ describe("resolveMenu com regras do contrato", () => {
     assert.deepEqual(menu.categories[0].products[0].groups, []);
   });
 
-  test("interrompe laço entre opção e grupo", () => {
+  test("breaks a loop between option and group", () => {
     const menu = resolveMenu(
       singleCategoryMenu(
         [{ id: "A", type: "ITEM" }],
@@ -255,7 +255,7 @@ describe("resolveMenu com regras do contrato", () => {
     assert.deepEqual(menu.categories[0].products[0].groups[0].options[0].nestedGroups, []);
   });
 
-  test("coloca grupos de tamanho antes dos demais", () => {
+  test("puts size groups before the others", () => {
     const menu = resolveMenu(
       singleCategoryMenu(
         [{ id: "A", type: "ITEM" }],
@@ -271,7 +271,7 @@ describe("resolveMenu com regras do contrato", () => {
     assert.deepEqual(menu.categories[0].products[0].groups.map((g) => g.id), ["G2", "G1"]);
   });
 
-  test("descarta produto em tamanhos que não tem tamanho algum", () => {
+  test("discards a sized product that has no size at all", () => {
     const menu = resolveMenu(
       singleCategoryMenu(
         [{ id: "Z", type: "SIZED_ITEM" }, { id: "A", type: "ITEM" }],
@@ -282,7 +282,7 @@ describe("resolveMenu com regras do contrato", () => {
     assert.deepEqual(menu.categories[0].products.map((p) => p.id), ["A"]);
   });
 
-  test("calcula o preço a partir só com tamanhos disponíveis", () => {
+  test("computes the starting-at price only from available sizes", () => {
     const menu = resolveMenu(
       singleCategoryMenu(
         [{ id: "Z", type: "SIZED_ITEM" }],
@@ -297,7 +297,7 @@ describe("resolveMenu com regras do contrato", () => {
     assert.equal(menu.categories[0].products[0].price, 3);
   });
 
-  test("retorna em looseProducts o produto direto em root", () => {
+  test("returns the product directly in root in looseProducts", () => {
     const menu = resolveMenu(
       { root: [{ id: "A", type: "ITEM" }], entities: [item("A")] },
       { now: mondayNoon },
@@ -305,7 +305,7 @@ describe("resolveMenu com regras do contrato", () => {
     assert.deepEqual(menu.looseProducts.map((p) => p.id), ["A"]);
   });
 
-  test("respeita janela de horário que atravessa a meia-noite", () => {
+  test("respects a time window that crosses midnight", () => {
     const response = (): IMenuResponse => ({
       root: [{ id: "C", type: "CATEGORY" }],
       entities: [
@@ -323,7 +323,7 @@ describe("resolveMenu com regras do contrato", () => {
     assert.equal(resolveMenu(response(), { now: mondayNoon }).categories.length, 0);
   });
 
-  test("ignora valor desconhecido em allergens", () => {
+  test("ignores an unknown value in allergens", () => {
     const menu = resolveMenu(
       singleCategoryMenu([{ id: "A", type: "ITEM" }], [item("A", { allergens: ["gluten", "INVENTADO"] })]),
       { now: mondayNoon },

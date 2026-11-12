@@ -1,6 +1,6 @@
 const int maxTableDigits = 4;
 
-/// Acrescenta um dígito ao número digitado no teclado da mesa.
+/// Appends a digit to the number typed on the table keypad.
 String appendTableDigit(String current, String digit) {
   if (current.length >= maxTableDigits) return current;
   if (current.isEmpty && digit == '0') return current;

@@ -2,11 +2,11 @@ import 'dart:async';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-/// Relógio do app. Os testes o substituem para fixar o horário.
+/// The app clock. Tests replace it to pin the time.
 final clockProvider = Provider<DateTime Function()>((ref) => DateTime.now);
 
-/// Horário atual, renovado a cada virada de minuto, para as regras que
-/// dependem da hora, como as janelas de disponibilidade do cardápio.
+/// Current time, refreshed at every minute change, for the rules that depend on
+/// the time, such as the menu availability windows.
 final currentMinuteProvider =
     NotifierProvider.autoDispose<MinuteClock, DateTime>(MinuteClock.new);
 

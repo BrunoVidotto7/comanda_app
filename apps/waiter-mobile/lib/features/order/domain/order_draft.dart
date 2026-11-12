@@ -7,7 +7,7 @@ class OrderLine {
   final ItemConfiguration configuration;
 }
 
-/// Pedido em montagem para uma mesa, ainda não enviado.
+/// Order being put together for a table, not sent yet.
 class OrderDraft {
   const OrderDraft({this.lines = const []}) : _nextLineId = 1;
 

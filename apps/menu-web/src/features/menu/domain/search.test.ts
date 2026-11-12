@@ -50,42 +50,42 @@ const ids = (result: Menu) =>
   });
 
 describe("filterMenu", () => {
-  test("devolve o cardápio inteiro quando a busca está vazia", () => {
+  test("returns the whole menu when the search is empty", () => {
     assert.equal(filterMenu(menu, "   "), menu);
   });
 
-  test("encontra pelo nome do prato", () => {
+  test("finds by dish name", () => {
     assert.deepEqual(ids(filterMenu(menu, "limonada")), ["4"]);
   });
 
-  test("ignora acentos e maiúsculas", () => {
+  test("ignores accents and case", () => {
     assert.deepEqual(ids(filterMenu(menu, "CLASSICO")), ["1"]);
     assert.deepEqual(ids(filterMenu(menu, "grão")), ["3"]);
   });
 
-  test("não busca na descrição", () => {
+  test("does not search the description", () => {
     assert.deepEqual(ids(filterMenu(menu, "pão")), []);
   });
 
-  test("nome da categoria traz todos os seus produtos", () => {
+  test("a category name brings all of its products", () => {
     assert.deepEqual(ids(filterMenu(menu, "bebidas")), ["4", "5"]);
   });
 
-  test("nome da categoria inclui as subcategorias", () => {
+  test("a category name includes its subcategories", () => {
     assert.deepEqual(ids(filterMenu(menu, "hamburgueres")), ["1", "2", "3"]);
   });
 
-  test("nome da subcategoria traz apenas ela", () => {
+  test("a subcategory name brings only that subcategory", () => {
     const result = filterMenu(menu, "vegetarianos");
     assert.deepEqual(result.categories.map((c) => c.id), ["h"]);
     assert.deepEqual(ids(result), ["3"]);
   });
 
-  test("remove categorias sem resultado", () => {
+  test("removes categories without results", () => {
     assert.deepEqual(filterMenu(menu, "limonada").categories.map((c) => c.id), ["b"]);
   });
 
-  test("filtra produtos fora de categorias", () => {
+  test("filters products outside categories", () => {
     assert.deepEqual(filterMenu(menu, "brinde").looseProducts.map((p) => p.id), ["9"]);
     assert.deepEqual(filterMenu(menu, "duplo").looseProducts, []);
   });

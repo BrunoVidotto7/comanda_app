@@ -8,7 +8,7 @@ export interface MenuImage {
 export interface MenuOption {
   id: string;
   name: string;
-  /** Acréscimo ao escolher a opção. Em grupos de tamanho, é o preço integral. */
+  /** Surcharge when choosing the option. In size groups, it is the full price. */
   extraPrice: number;
   available: boolean;
   defaultQuantity: number;
@@ -23,7 +23,7 @@ export interface MenuOptionGroup {
   min: number;
   max: number;
   modifierType: ModifierType;
-  /** Verdadeiro nas escolhas de um combo, em que a opção sem acréscimo já está incluída. */
+  /** True for combo choices, where the option without a surcharge is already included. */
   isComboChoice: boolean;
   options: MenuOption[];
 }
@@ -33,9 +33,9 @@ export interface MenuProduct {
   type: "ITEM" | "SIZED_ITEM" | "COMBO_MEAL";
   name: string;
   description: string | null;
-  /** Preço de consumo no local (DINEIN). */
+  /** Dine-in price (DINEIN). */
   price: number;
-  /** Verdadeiro quando o preço é o menor entre os tamanhos. */
+  /** True when the price is the lowest among the sizes. */
   priceIsFrom: boolean;
   available: boolean;
   images: MenuImage[];
@@ -59,6 +59,6 @@ export interface MenuCategory {
 
 export interface Menu {
   categories: MenuCategory[];
-  /** Produtos ligados diretamente em `root`, fora de qualquer categoria. */
+  /** Products linked directly in `root`, outside any category. */
   looseProducts: MenuProduct[];
 }
