@@ -11,6 +11,7 @@ import type {
 } from "../../../data/contracts.ts";
 import { classifyTags } from "./dietary-tags.ts";
 import type { Menu, MenuCategory, MenuImage, MenuOption, MenuOptionGroup, MenuProduct } from "./menu.ts";
+import { isWithinWindow } from "./time-window.ts";
 
 const PRODUCT_TYPES: PosEntityType[] = ["ITEM", "SIZED_ITEM", "COMBO_MEAL"];
 const OPTION_TYPES: PosEntityType[] = ["ITEM", "SIZED_ITEM"];
@@ -20,25 +21,9 @@ const NOT_OFFERED = 0;
 type Path = ReadonlySet<string>;
 
 const entityKey = (type: PosEntityType, id: string) => `${type}:${id}`;
-const toMinutes = (time: string) => {
-  const [hours, minutes] = time.split(":").map(Number);
-  return hours * 60 + minutes;
-};
-
-function isWithinWindow(window: IPosEntitySectionHours, now: Date): boolean {
-  const today = DAYS[now.getDay()];
-  const yesterday = DAYS[(now.getDay() + 6) % 7];
-  const current = now.getHours() * 60 + now.getMinutes();
-  const open = toMinutes(window.open);
-  const close = toMinutes(window.close);
-
-  if (open <= close) return window.dayOfWeek === today && current >= open && current < close;
-  // A janela atravessa a meia-noite.
-  return (window.dayOfWeek === today && current >= open) || (window.dayOfWeek === yesterday && current < close);
-}
 
 function isScheduledNow(hours: IPosEntitySectionHours[] | null | undefined, now: Date): boolean {
-  return !hours?.length || hours.some((window) => isWithinWindow(window, now));
+  return !hours?.length || hours.some((w) => isWithinWindow(now, DAYS.indexOf(w.dayOfWeek), w.open, w.close));
 }
 
 const dineInPrice = (item: IPosEntityItem) => item.dineInPriceOverride ?? item.price;
@@ -48,7 +33,7 @@ const sizeGroupsFirst = (groups: MenuOptionGroup[]) => [
   ...groups.filter((g) => g.modifierType !== "SIZE"),
 ];
 
-/** Converte o grafo do contrato (seção 5) na árvore usada pelas telas, para pedidos DINEIN. */
+/** Converts the contract graph (section 5) into the tree used by the screens, for DINEIN orders. */
 export function resolveMenu(response: IMenuResponse, { now }: { now: Date }): Menu {
   const entities = new Map(response.entities.map((e) => [entityKey(e.type, e.id), e]));
 
@@ -91,7 +76,7 @@ export function resolveMenu(response: IMenuResponse, { now }: { now: Date }): Me
     if (entity.type !== "SIZED_ITEM") return [];
     const sizes = options(entity.links, path);
     if (sizes.length === 0) return [];
-    return [{ id: `${entity.id}-sizes`, name: "Escolha o tamanho", min: 1, max: 1, modifierType: "SIZE", options: sizes }];
+    return [{ id: `${entity.id}-sizes`, name: "Escolha o tamanho", min: 1, max: 1, modifierType: "SIZE", isComboChoice: false, options: sizes }];
   }
 
   function groups(entity: IPosEntity, types: PosEntityType[], path: Path): MenuOptionGroup[] {
@@ -104,6 +89,7 @@ export function resolveMenu(response: IMenuResponse, { now }: { now: Date }): Me
         min: group.min,
         max: group.max,
         modifierType: group.modifierType ?? ("MODI" as const),
+        isComboChoice: group.type !== "MODIFIERS",
         options: groupOptions,
       }];
     });
@@ -125,6 +111,7 @@ export function resolveMenu(response: IMenuResponse, { now }: { now: Date }): Me
 
     return {
       id: entity.id,
+      type: entity.type as MenuProduct["type"],
       name: entity.name,
       description: entity.description ?? null,
       price: isSized ? fromPrice(sizes) : dineInPrice(entity),

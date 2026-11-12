@@ -1,66 +1,67 @@
-# Arquitetura
+# Architecture
 
-Este documento separa o que já existe do que está planejado. Só a seção "Estado atual" descreve código implementado.
+This document separates what already exists from what is planned. Only the "Current state" section describes implemented code.
 
-## Estado atual
+## Current state
 
-- Monorepo com `apps/menu-web` (Next.js 16.4.5, App Router, TypeScript, sem Tailwind) e `apps/waiter-mobile` (Flutter 3.47.5, Android e iOS).
-- As duas aplicações têm apenas uma tela provisória.
-- Não há dependências além das geradas pelos próprios projetos.
-- `contracts/MODELS.md` é a cópia versionada da referência de modelos.
-- `contracts/fixtures/` guarda os mocks de dois restaurantes (`chill-burger` e `bar-da-praca`) e as fotos otimizadas. `scripts/sync-fixtures.mjs` copia esses arquivos para a web, e um teste acusa cópias desatualizadas.
-- Na web, já existem:
-  - `src/data/`: tipos dos Models, interface `MenuRepository`, mock e ponto único de troca em `index.ts`.
-  - `src/features/menu/domain/`: `resolveMenu`, que converte o grafo do contrato na árvore usada pelas telas.
-  - `src/styles/tokens.css`: tokens dos temas claro e escuro.
-- Testes da web usam o executor nativo do Node (`npm test`).
+- Monorepo with `apps/menu-web` (Next.js 16.4.5, App Router, TypeScript, no Tailwind) and `apps/waiter-mobile` (Flutter 3.47.5, Android and iOS).
+- The web app has the routes `/[restaurante]` (presentation), `/[restaurante]/menu` (identification, highlights, search and three view modes) and `/[restaurante]/menu/[produto]` (detail with add-ons), with loading, error and not-found screens. The Flutter app has login, route protection, a home screen with a table keypad and three tabs, the order flow (menu with search, customization, review, simulated submission and confirmation), open tables, the table check, closing the check and a read-only menu.
+- The web app has no dependencies beyond those generated with the project. The app uses `go_router`, `flutter_riverpod` and `flutter_localizations`.
+- In the app, `lib/app/providers.dart` is the single place to swap mocks for real implementations.
+- `contracts/MODELS.md` is the versioned copy of the models reference.
+- `contracts/fixtures/` holds the mocks for two restaurants (`chill-burger` and `bar-da-praca`) and the optimized photos. `scripts/sync-fixtures.mjs` copies these files to the web app and to the mobile app, and a test in each application flags outdated copies.
+- The web app already has:
+  - `src/data/`: Models types, the `MenuRepository` interface, the mock and the single swap point in `index.ts`.
+  - `src/features/menu/domain/`: `resolveMenu`, which turns the contract graph into the tree used by the screens.
+  - `src/styles/tokens.css`: tokens for the light and dark themes.
+- Web tests use Node's built-in test runner (`npm test`).
 
-## Princípios
+## Principles
 
-- As aplicações são independentes e não compartilham código, pois usam tecnologias diferentes.
-- O único dado compartilhado será o cardápio mock, para que os dois apps mostrem os mesmos produtos.
-- As telas nunca acessam dados diretamente. Elas dependem de repositórios abstratos, com uma implementação mock agora e uma real quando houver contrato.
-- Bibliotecas entram apenas na etapa em que forem usadas.
+- The applications are independent and share no code, since they use different technologies.
+- The only shared data is the mock menu, so both apps show the same products.
+- Screens never access data directly. They depend on abstract repositories, with a mock implementation now and a real one once there is a contract.
+- Libraries are added only in the phase where they are used.
 
-## Comunicação com o backend
+## Communication with the backend
 
-As aplicações não se comunicam entre si. Cada uma falará com o backend por uma API que **ainda não foi definida**.
+The applications do not talk to each other. Each one will talk to the backend through an API that **has not been defined yet**.
 
-O `MODELS.md` descreve a comunicação entre a plataforma de pedidos e a integração com o POS. Esses endpoints são internos e transportam credenciais em `config`, então nunca serão chamados pelo site ou pelo app. Detalhes em [BACKEND_INTEGRATION.md](BACKEND_INTEGRATION.md).
+`MODELS.md` describes the communication between the ordering platform and the POS integration. Those endpoints are internal and carry credentials in `config`, so the website and the app will never call them. Details in [BACKEND_INTEGRATION.md](BACKEND_INTEGRATION.md).
 
-## Vários restaurantes
+## Multiple restaurants
 
-O sistema atenderá vários restaurantes, e toda consulta de dados recebe a identificação do restaurante.
+The system will serve multiple restaurants, and every data query receives the restaurant identifier.
 
-- **Web (planejado):** rotas sob `/[restaurante]`, com o identificador vindo do QR Code. A URL não identifica a mesa.
-- **App (planejado):** o restaurante faz parte da sessão do usuário.
-- **Mocks (planejado):** uma pasta por restaurante em `contracts/fixtures/restaurants/<id>/`, com pelo menos dois restaurantes para comprovar o isolamento dos dados.
-- O formato definitivo do identificador depende do backend. Os Models só citam `venueId` em `RegistrationRequest`.
+- **Web (planned):** routes under `/[restaurante]`, with the identifier coming from the QR Code. The URL does not identify the table.
+- **App:** the restaurant is part of the user session, and table queries receive that identifier.
+- **Mocks (planned):** one folder per restaurant in `contracts/fixtures/restaurants/<id>/`, with at least two restaurants to prove data isolation.
+- The final identifier format depends on the backend. The Models only mention `venueId` in `RegistrationRequest`.
 
-## Organização planejada: menu-web
+## Planned layout: menu-web
 
 ```
 src/
-├─ app/[restaurante]/   Apresentação, menu e produto, com loading e error
+├─ app/[restaurante]/   Presentation, menu and product, with loading and error
 ├─ features/menu/
-│  ├─ components/       Destaques, busca, modos de visualização, detalhe
-│  └─ domain/           Resolvedor do grafo, busca, disponibilidade
-├─ data/                Tipos, MenuRepository, mock e ponto único de troca
-└─ styles/              Tokens de tema
+│  ├─ components/       Highlights, search, view modes, detail
+│  └─ domain/           Graph resolver, search, availability
+├─ data/                Types, MenuRepository, mock and single swap point
+└─ styles/              Theme tokens
 ```
 
-Categoria, busca e modo de visualização ficam na URL, para sobreviverem à troca de modo e ao retorno do detalhe.
+Category, view mode and search live in the URL (`categoria`, `modo` and `busca`). The product detail is identified by type and id (for example, `item-1001`), as the contract requires. The page loads the data on the server and hands the ready menu to the `MenuBrowser` component, which switches filters and modes in the browser without a new request.
 
-## Organização planejada: waiter-mobile
+## Planned layout: waiter-mobile
 
 ```
 lib/
-├─ app/                 Rotas, tema e injeção de dependências
-├─ core/                Dinheiro, erros e widgets comuns
+├─ app/                 Routes, theme and dependency injection
+├─ core/                Money, theme tokens, labels and shared widgets
 └─ features/{auth,tables,catalog,order,checks}/
-   ├─ data/             Implementações mock e DTOs
-   ├─ domain/           Entidades, regras e interfaces de repositório
-   └─ presentation/     Telas e estado
+   ├─ data/             Mock implementations and DTOs
+   ├─ domain/           Entities, rules and repository interfaces
+   └─ presentation/     Screens, controllers and state
 ```
 
-Perfis: a sessão carrega o perfil do usuário, e existe um único ponto de verificação de acesso, que libera tudo na V1. Nenhuma matriz de permissões será criada sem definição.
+Roles: the session carries the user's role, and `canPerform` in `features/auth/domain/access_policy.dart` is the single access check, which allows everything in V1. No permission matrix will be created without a definition.

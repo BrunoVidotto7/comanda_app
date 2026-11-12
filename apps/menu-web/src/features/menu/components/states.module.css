@@ -1,0 +1,113 @@
+.message {
+  min-height: 100dvh;
+  padding: 32px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  text-align: center;
+}
+
+.message h1 {
+  margin: 0;
+  max-width: 24ch;
+  font-size: 22px;
+  line-height: 1.25;
+}
+
+.message p {
+  margin: 0;
+  max-width: 34ch;
+  line-height: 1.45;
+  color: var(--color-muted);
+}
+
+.action {
+  height: 48px;
+  margin-top: 8px;
+  padding: 0 24px;
+  border: 0;
+  border-radius: var(--radius-lg);
+  background: var(--color-cta-bg);
+  color: var(--color-cta-text);
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.page {
+  max-width: 600px;
+  margin-inline: auto;
+}
+
+.block {
+  background: var(--color-surface);
+  animation: pulse 1.4s ease-in-out infinite;
+}
+
+.bar {
+  composes: block;
+  height: 14px;
+  border-radius: var(--radius-sm);
+}
+
+.circle {
+  composes: block;
+  flex: none;
+  border-radius: 50%;
+}
+
+.profile {
+  padding: 66px 16px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.stories {
+  padding: 16px;
+  display: flex;
+  gap: 24px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 2px;
+}
+
+.gridCell {
+  composes: block;
+  aspect-ratio: 3 / 4;
+}
+
+.photo {
+  composes: block;
+  aspect-ratio: 4 / 5;
+}
+
+.body {
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.center {
+  min-height: 100dvh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+@keyframes pulse {
+  50% {
+    opacity: 0.55;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .block {
+    animation: none;
+  }
+}

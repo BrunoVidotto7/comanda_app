@@ -60,9 +60,9 @@ function labelsFrom(values: string[], labels: Record<string, string>): string[] 
 }
 
 /**
- * Separa o campo `allergens` (seção 5.11 do MODELS.md), que mistura alergênicos
- * com etiquetas de dieta. Valores desconhecidos são ignorados, como no contrato.
- * O grupo de bebidas (SOFT, SUGARED, NGCI) não é exibido: o contrato não define seu significado.
+ * Splits the `allergens` field (section 5.11 of MODELS.md), which mixes allergens
+ * with diet tags. Unknown values are ignored, as in the contract.
+ * The beverage group (SOFT, SUGARED, NGCI) is not shown: the contract does not define its meaning.
  */
 export function classifyTags(values: readonly string[] | null | undefined) {
   const list = [...(values ?? [])];

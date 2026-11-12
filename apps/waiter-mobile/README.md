@@ -1,6 +1,6 @@
 # waiter-mobile
 
-App do garçom e do caixa, em Flutter.
+Waiter and cashier app, built with Flutter.
 
 ```bash
 flutter pub get
@@ -9,4 +9,4 @@ flutter analyze
 flutter test
 ```
 
-Visão geral do projeto: [README da raiz](../../README.md).
+Project overview: [root README](../../README.md).
