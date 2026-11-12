@@ -2,23 +2,12 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:go_router/go_router.dart';
 
-import '../../../app/auth_redirect.dart';
-import '../../../app/theme.dart';
+import '../../../app/routes.dart';
+import '../../../core/labels.dart';
 import '../../../core/money.dart';
-import '../domain/order_repository.dart';
-import 'order_draft_controller.dart';
-
-class OrderSentSummary {
-  const OrderSentSummary({
-    required this.order,
-    required this.itemCount,
-    required this.totalCents,
-  });
-
-  final SubmittedOrder order;
-  final int itemCount;
-  final int totalCents;
-}
+import '../../../core/theme/app_colors.dart';
+import '../../../core/theme/app_text.dart';
+import 'submit_order_controller.dart';
 
 /// Confirmação do envio. Voltar leva à tela de mesa, nunca ao pedido já enviado.
 class OrderSentScreen extends StatelessWidget {
@@ -142,10 +131,7 @@ class _OrderNumber extends StatelessWidget {
       child: Column(
         spacing: 2,
         children: [
-          const Text(
-            'Número do pedido',
-            style: TextStyle(fontSize: 13, color: AppColors.muted),
-          ),
+          const Text('Número do pedido', style: AppText.caption),
           Text(
             number,
             style: const TextStyle(fontSize: 24, fontWeight: FontWeight.w700),

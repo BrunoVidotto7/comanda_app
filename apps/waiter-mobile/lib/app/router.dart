@@ -11,15 +11,33 @@ import '../features/checks/presentation/open_tables_screen.dart';
 import '../features/order/presentation/item_screen.dart';
 import '../features/order/presentation/order_sent_screen.dart';
 import '../features/order/presentation/review_screen.dart';
+import '../features/order/presentation/submit_order_controller.dart';
 import '../features/tables/presentation/table_entry_screen.dart';
 import '../features/tables/presentation/table_screen.dart';
 import 'auth_redirect.dart';
 import 'main_shell.dart';
+import 'routes.dart';
 
 final routerProvider = Provider<GoRouter>((ref) {
   final rootNavigatorKey = GlobalKey<NavigatorState>();
   final sessionChanges = ValueNotifier<int>(0);
   ref.listen(sessionProvider, (_, _) => sessionChanges.value++);
+
+  /// Telas do fluxo da mesa: abrem sobre as abas, em tela cheia. As que
+  /// dependem de `extra` usam [redirect] para voltar à tela anterior do
+  /// fluxo quando ele falta, como num link direto.
+  GoRoute tableRoute(
+    String path,
+    Widget Function(GoRouterState state) build, {
+    GoRouterRedirect? redirect,
+    List<RouteBase> routes = const [],
+  }) => GoRoute(
+    path: path,
+    parentNavigatorKey: rootNavigatorKey,
+    redirect: redirect,
+    builder: (context, state) => build(state),
+    routes: routes,
+  );
 
   final router = GoRouter(
     navigatorKey: rootNavigatorKey,
@@ -43,50 +61,48 @@ final routerProvider = Provider<GoRouter>((ref) {
                 path: AppRoutes.table,
                 builder: (context, state) => const TableEntryScreen(),
                 routes: [
-                  GoRoute(
-                    path: ':numero',
-                    parentNavigatorKey: rootNavigatorKey,
-                    builder: (context, state) =>
-                        TableScreen(number: state.pathParameters['numero']!),
+                  tableRoute(
+                    ':${AppRoutes.tableParam}',
+                    (state) => TableScreen(number: state.tableNumber),
                     routes: [
-                      GoRoute(
-                        path: 'itens',
-                        parentNavigatorKey: rootNavigatorKey,
-                        builder: (context, state) => CatalogScreen(
-                          tableNumber: state.pathParameters['numero']!,
-                        ),
+                      tableRoute(
+                        'itens',
+                        (state) =>
+                            CatalogScreen(tableNumber: state.tableNumber),
                         routes: [
-                          GoRoute(
-                            path: 'produto',
-                            parentNavigatorKey: rootNavigatorKey,
-                            builder: (context, state) => ItemScreen(
-                              tableNumber: state.pathParameters['numero']!,
+                          tableRoute(
+                            'produto',
+                            (state) => ItemScreen(
+                              tableNumber: state.tableNumber,
                               request: state.extra! as ItemEditorRequest,
                             ),
+                            redirect: (context, state) =>
+                                state.extra is ItemEditorRequest
+                                ? null
+                                : AppRoutes.tableItems(state.tableNumber),
                           ),
-                          GoRoute(
-                            path: 'resumo',
-                            parentNavigatorKey: rootNavigatorKey,
-                            builder: (context, state) => ReviewScreen(
-                              tableNumber: state.pathParameters['numero']!,
-                            ),
+                          tableRoute(
+                            'resumo',
+                            (state) =>
+                                ReviewScreen(tableNumber: state.tableNumber),
                           ),
                         ],
                       ),
-                      GoRoute(
-                        path: 'fechar',
-                        parentNavigatorKey: rootNavigatorKey,
-                        builder: (context, state) => CloseCheckScreen(
-                          tableNumber: state.pathParameters['numero']!,
-                        ),
+                      tableRoute(
+                        'fechar',
+                        (state) =>
+                            CloseCheckScreen(tableNumber: state.tableNumber),
                       ),
-                      GoRoute(
-                        path: 'enviado',
-                        parentNavigatorKey: rootNavigatorKey,
-                        builder: (context, state) => OrderSentScreen(
-                          tableNumber: state.pathParameters['numero']!,
+                      tableRoute(
+                        'enviado',
+                        (state) => OrderSentScreen(
+                          tableNumber: state.tableNumber,
                           summary: state.extra! as OrderSentSummary,
                         ),
+                        redirect: (context, state) =>
+                            state.extra is OrderSentSummary
+                            ? null
+                            : AppRoutes.tableDetail(state.tableNumber),
                       ),
                     ],
                   ),

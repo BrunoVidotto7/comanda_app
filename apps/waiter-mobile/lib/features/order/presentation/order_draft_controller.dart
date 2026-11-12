@@ -36,5 +36,3 @@ class OrderDraftController extends Notifier<OrderDraft> {
 
   void clear() => state = const OrderDraft();
 }
-
-String itemCountLabel(int count) => count == 1 ? '1 item' : '$count itens';

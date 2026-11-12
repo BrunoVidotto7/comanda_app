@@ -1,10 +1,11 @@
 import 'package:flutter/material.dart';
 
-import '../../../app/theme.dart';
+import '../../../core/theme/app_colors.dart';
+import '../../../core/theme/app_text.dart';
 import '../../../core/widgets/quantity_stepper.dart';
 import '../../../core/widgets/sold_out_badge.dart';
 import '../../catalog/domain/catalog.dart';
-import '../../catalog/domain/catalog_search.dart';
+import '../../catalog/presentation/catalog_labels.dart';
 import '../domain/item_configuration.dart';
 
 typedef OptionChanged = void Function(
@@ -51,7 +52,7 @@ class OptionGroupSection extends StatelessWidget {
               child: Text(
                 optionGroupHint(group),
                 textAlign: TextAlign.end,
-                style: const TextStyle(fontSize: 13, color: AppColors.muted),
+                style: AppText.caption,
               ),
             ),
           ],
@@ -186,13 +187,7 @@ class _OptionRow extends StatelessWidget {
                       color: titleColor,
                     ),
                   ),
-                  Text(
-                    subtitle,
-                    style: const TextStyle(
-                      fontSize: 13,
-                      color: AppColors.muted,
-                    ),
-                  ),
+                  Text(subtitle, style: AppText.caption),
                 ],
               ),
             ),

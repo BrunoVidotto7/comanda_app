@@ -1,6 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:waiter_mobile/features/catalog/domain/catalog.dart';
 import 'package:waiter_mobile/features/catalog/domain/catalog_search.dart';
+import 'package:waiter_mobile/features/catalog/presentation/catalog_labels.dart';
 
 CatalogProduct _product(
   String id,

@@ -2,18 +2,19 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
-import '../../../app/auth_redirect.dart';
-import '../../../app/providers.dart';
-import '../../../app/theme.dart';
+import '../../../app/routes.dart';
+import '../../../core/theme/app_colors.dart';
+import '../../../core/widgets/back_chevron_button.dart';
 import '../../../core/widgets/bottom_action_bar.dart';
 import '../../../core/widgets/button_spinner.dart';
+import '../../../core/widgets/feedback_texts.dart';
 import '../../../core/widgets/load_error_view.dart';
-import '../../auth/presentation/session_controller.dart';
 import '../../order/presentation/order_draft_controller.dart';
 import '../domain/check_repository.dart';
 import '../domain/table_check.dart';
 import 'check_providers.dart';
 import 'check_widgets.dart';
+import 'close_check_controller.dart';
 
 /// Conferência do consumo antes de fechar. Não trata pagamento, divisão de
 /// conta, descontos ou taxas, que ainda não foram definidos.
@@ -27,36 +28,13 @@ class CloseCheckScreen extends ConsumerStatefulWidget {
 }
 
 class _CloseCheckScreenState extends ConsumerState<CloseCheckScreen> {
-  bool _closing = false;
-  String? _error;
-
   Future<void> _close() async {
-    final session = ref.read(sessionProvider);
-    if (_closing || session == null) return;
-
     final messenger = ScaffoldMessenger.of(context);
-    setState(() {
-      _closing = true;
-      _error = null;
-    });
-    try {
-      await ref
-          .read(checkRepositoryProvider)
-          .closeCheck(
-            restaurantId: session.restaurantId,
-            tableNumber: widget.tableNumber,
-          );
-    } on CheckNotFoundException {
-      _showError('Esta comanda já foi fechada.');
-      return;
-    } on Exception {
-      _showError('Não foi possível fechar a comanda. Tente novamente.');
-      return;
-    }
-    if (!mounted) return;
+    final closed = await ref
+        .read(closeCheckProvider(widget.tableNumber).notifier)
+        .close();
+    if (!closed || !mounted) return;
 
-    ref.read(orderDraftProvider(widget.tableNumber).notifier).clear();
-    refreshChecks(ref, widget.tableNumber);
     messenger.showSnackBar(
       SnackBar(
         content: Text('Comanda da mesa ${widget.tableNumber} fechada'),
@@ -66,28 +44,20 @@ class _CloseCheckScreenState extends ConsumerState<CloseCheckScreen> {
     context.go(AppRoutes.openTables);
   }
 
-  void _showError(String message) {
-    if (!mounted) return;
-    setState(() {
-      _closing = false;
-      _error = message;
-    });
-  }
-
   @override
   Widget build(BuildContext context) {
     final check = ref.watch(tableCheckProvider(widget.tableNumber));
     final draft = ref.watch(orderDraftProvider(widget.tableNumber));
+    final closing = ref.watch(closeCheckProvider(widget.tableNumber));
 
     return PopScope(
-      canPop: !_closing,
+      canPop: !closing.isLoading,
       child: Scaffold(
         backgroundColor: AppColors.surface,
         appBar: AppBar(
-          leading: IconButton(
-            icon: const Icon(Icons.chevron_left, size: 28),
+          leading: BackChevronButton(
             tooltip: 'Voltar',
-            onPressed: _closing ? null : () => context.pop(),
+            enabled: !closing.isLoading,
           ),
           titleSpacing: 0,
           title: Text('Fechar comanda · Mesa ${widget.tableNumber}'),
@@ -101,14 +71,13 @@ class _CloseCheckScreenState extends ConsumerState<CloseCheckScreen> {
           ),
           data: (data) => data == null
               ? const Center(
-                  child: Text(
-                    'Esta mesa não tem comanda aberta.',
-                    style: TextStyle(fontSize: 16, color: AppColors.muted),
-                  ),
+                  child: EmptyMessage('Esta mesa não tem comanda aberta.'),
                 )
               : _buildSummary(data, draft.itemCount),
         ),
-        bottomNavigationBar: check.value == null ? null : _buildConfirmBar(),
+        bottomNavigationBar: check.value == null
+            ? null
+            : _buildConfirmBar(closing),
       ),
     );
   }
@@ -117,9 +86,7 @@ class _CloseCheckScreenState extends ConsumerState<CloseCheckScreen> {
     return ListView(
       padding: const EdgeInsets.all(16),
       children: [
-        CheckLinesCard(lines: check.lines),
-        const SizedBox(height: 12),
-        CheckTotalCard(totalCents: check.totalCents),
+        CheckSummary(check: check),
         const SizedBox(height: 12),
         if (unsentItems > 0) ...[
           _Notice(
@@ -134,30 +101,24 @@ class _CloseCheckScreenState extends ConsumerState<CloseCheckScreen> {
     );
   }
 
-  Widget _buildConfirmBar() {
+  Widget _buildConfirmBar(AsyncValue<void> closing) {
+    final error = closing.isLoading ? null : closing.error;
     return BottomActionBar(
       child: Column(
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          if (_error != null) ...[
-            Semantics(
-              liveRegion: true,
-              child: Text(
-                _error!,
-                textAlign: TextAlign.center,
-                style: const TextStyle(
-                  fontSize: 15,
-                  fontWeight: FontWeight.w600,
-                  color: AppColors.primary,
-                ),
-              ),
+          if (error != null) ...[
+            InlineErrorText(
+              error is CheckNotFoundException
+                  ? 'Esta comanda já foi fechada.'
+                  : 'Não foi possível fechar a comanda. Tente novamente.',
             ),
             const SizedBox(height: 8),
           ],
           FilledButton(
             onPressed: _close,
-            child: _closing
+            child: closing.isLoading
                 ? const ButtonSpinner()
                 : const Text('Confirmar fechamento'),
           ),

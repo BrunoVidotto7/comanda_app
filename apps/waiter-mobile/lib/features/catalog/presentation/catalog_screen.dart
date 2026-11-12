@@ -2,29 +2,23 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
-import '../../../app/auth_redirect.dart';
-import '../../../app/providers.dart';
-import '../../../app/theme.dart';
+import '../../../app/routes.dart';
+import '../../../core/labels.dart';
 import '../../../core/money.dart';
+import '../../../core/theme/app_colors.dart';
+import '../../../core/widgets/back_chevron_button.dart';
 import '../../../core/widgets/bottom_action_bar.dart';
+import '../../../core/widgets/feedback_texts.dart';
 import '../../../core/widgets/load_error_view.dart';
 import '../../../core/widgets/search_field.dart';
 import '../../../core/widgets/sold_out_badge.dart';
-import '../../auth/presentation/session_controller.dart';
 import '../../order/domain/item_configuration.dart';
 import '../../order/presentation/item_screen.dart';
 import '../../order/presentation/order_draft_controller.dart';
 import '../domain/catalog.dart';
 import '../domain/catalog_search.dart';
+import 'catalog_providers.dart';
 import 'catalog_widgets.dart';
-
-final catalogProvider = FutureProvider.autoDispose<Catalog>((ref) {
-  final session = ref.watch(sessionProvider);
-  if (session == null) throw StateError('Sessão encerrada');
-  return ref
-      .watch(catalogRepositoryProvider)
-      .getCatalog(restaurantId: session.restaurantId);
-}, retry: (_, _) => null);
 
 class CatalogScreen extends ConsumerStatefulWidget {
   const CatalogScreen({required this.tableNumber, super.key});
@@ -77,11 +71,7 @@ class _CatalogScreenState extends ConsumerState<CatalogScreen> {
       child: Scaffold(
         backgroundColor: AppColors.white,
         appBar: AppBar(
-          leading: IconButton(
-            icon: const Icon(Icons.chevron_left, size: 28),
-            tooltip: 'Voltar para a mesa',
-            onPressed: () => context.pop(),
-          ),
+          leading: const BackChevronButton(tooltip: 'Voltar para a mesa'),
           titleSpacing: 0,
           title: Text('Mesa ${widget.tableNumber} · Adicionar itens'),
           bottom: PreferredSize(
@@ -102,7 +92,7 @@ class _CatalogScreenState extends ConsumerState<CatalogScreen> {
           loading: () => const Center(child: CircularProgressIndicator()),
           error: (_, _) => LoadErrorView(
             message: 'Não foi possível carregar o cardápio.',
-            onRetry: () => ref.invalidate(catalogProvider),
+            onRetry: () => ref.invalidate(catalogMenuProvider),
           ),
           data: (data) => _ProductList(
             sections: searchCatalog(data, _search.text),
@@ -142,41 +132,25 @@ class _ProductList extends StatelessWidget {
       return Center(
         child: Padding(
           padding: const EdgeInsets.all(32),
-          child: Text(
+          child: EmptyMessage(
             isSearching
                 ? 'Nenhum prato com esse nome ou código.'
                 : 'Nenhum prato disponível no momento.',
-            textAlign: TextAlign.center,
-            style: const TextStyle(fontSize: 16, color: AppColors.muted),
           ),
         ),
       );
     }
 
-    final rows = <Object>[
-      for (final section in sections) ...[
-        if (section.title != null) section.title!,
-        ...section.products,
-      ],
-    ];
-
-    return ListView.builder(
-      keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
+    return CatalogSectionListView(
+      sections: sections,
       padding: EdgeInsets.fromLTRB(
         16,
         0,
         16,
         16 + MediaQuery.paddingOf(context).bottom,
       ),
-      itemCount: rows.length,
-      itemBuilder: (context, index) => switch (rows[index]) {
-        final String title => CatalogSectionTitle(title),
-        final CatalogProduct product => _ProductTile(
-          product: product,
-          onTap: () => onSelect(product),
-        ),
-        _ => const SizedBox.shrink(),
-      },
+      productBuilder: (context, product) =>
+          _ProductTile(product: product, onTap: () => onSelect(product)),
     );
   }
 }
@@ -189,8 +163,6 @@ class _ProductTile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final color = product.available ? AppColors.ink : AppColors.muted;
-
     return InkWell(
       onTap: product.available ? onTap : null,
       child: Container(
@@ -199,33 +171,10 @@ class _ProductTile extends StatelessWidget {
         decoration: const BoxDecoration(
           border: Border(bottom: BorderSide(color: AppColors.surface)),
         ),
-        child: Row(
-          spacing: 12,
-          children: [
-            if (product.plu != null) CatalogCodeChip(product.plu!),
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                spacing: 2,
-                children: [
-                  Text(
-                    product.name,
-                    style: TextStyle(
-                      fontSize: 17,
-                      fontWeight: FontWeight.w600,
-                      color: color,
-                    ),
-                  ),
-                  Text(
-                    catalogPriceLabel(product),
-                    style: const TextStyle(
-                      fontSize: 14,
-                      color: AppColors.muted,
-                    ),
-                  ),
-                ],
-              ),
-            ),
+        child: CatalogProductSummary(
+          product: product,
+          dimmed: !product.available,
+          trailing: [
             if (product.available)
               const _AddIndicator()
             else

@@ -2,14 +2,18 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
-import '../../../app/auth_redirect.dart';
-import '../../../app/theme.dart';
+import '../../../app/routes.dart';
+import '../../../core/labels.dart';
 import '../../../core/money.dart';
+import '../../../core/theme/app_colors.dart';
+import '../../../core/theme/app_text.dart';
 import '../../../core/time.dart';
 import '../../../core/widgets/choice_pills.dart';
+import '../../../core/widgets/feedback_texts.dart';
 import '../../../core/widgets/load_error_view.dart';
 import '../../../core/widgets/search_field.dart';
-import '../../order/presentation/order_draft_controller.dart';
+import '../../../core/widgets/search_filter_bar.dart';
+import '../../../core/widgets/status_tag.dart';
 import '../domain/table_check.dart';
 import 'check_providers.dart';
 
@@ -52,7 +56,7 @@ class _OpenTablesScreenState extends ConsumerState<OpenTablesScreen> {
               child: Padding(
                 padding: const EdgeInsets.only(right: 16),
                 child: Text(
-                  count == 1 ? '1 mesa' : '$count mesas',
+                  countLabel(count, 'mesa', 'mesas'),
                   style: const TextStyle(
                     fontSize: 14,
                     color: AppColors.borderStrong,
@@ -61,33 +65,19 @@ class _OpenTablesScreenState extends ConsumerState<OpenTablesScreen> {
               ),
             ),
         ],
-        bottom: PreferredSize(
-          preferredSize: const Size.fromHeight(124),
-          child: Padding(
-            padding: const EdgeInsets.only(bottom: 12),
-            child: Column(
-              spacing: 12,
-              children: [
-                Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: 16),
-                  child: SearchField(
-                    fieldKey: const Key('open-tables-search'),
-                    hint: 'Buscar mesa',
-                    keyboardType: TextInputType.number,
-                    controller: _search,
-                    onChanged: () => setState(() {}),
-                  ),
-                ),
-                ChoicePills(
-                  choices: [
-                    _originChoice('Todas', CheckOrigin.all),
-                    _originChoice('Pelo app', CheckOrigin.app),
-                    _originChoice('Pelo caixa', CheckOrigin.pos),
-                  ],
-                ),
-              ],
-            ),
+        bottom: SearchFilterBar(
+          search: SearchField(
+            fieldKey: const Key('open-tables-search'),
+            hint: 'Buscar mesa',
+            keyboardType: TextInputType.number,
+            controller: _search,
+            onChanged: () => setState(() {}),
           ),
+          filters: [
+            _originChoice('Todas', CheckOrigin.all),
+            _originChoice('Pelo app', CheckOrigin.app),
+            _originChoice('Pelo caixa', CheckOrigin.pos),
+          ],
         ),
       ),
       body: snapshot.when(
@@ -118,11 +108,7 @@ class _OpenTablesScreenState extends ConsumerState<OpenTablesScreen> {
           if (checks.isEmpty)
             const Padding(
               padding: EdgeInsets.all(24),
-              child: Text(
-                'Nenhuma mesa aberta encontrada.',
-                textAlign: TextAlign.center,
-                style: TextStyle(fontSize: 16, color: AppColors.muted),
-              ),
+              child: EmptyMessage('Nenhuma mesa aberta encontrada.'),
             ),
           for (final check in checks)
             Padding(
@@ -134,7 +120,7 @@ class _OpenTablesScreenState extends ConsumerState<OpenTablesScreen> {
             child: Text(
               'Atualizado às ${formatTime(snapshot.fetchedAt)}',
               textAlign: TextAlign.center,
-              style: const TextStyle(fontSize: 13, color: AppColors.muted),
+              style: AppText.caption,
             ),
           ),
         ],
@@ -185,13 +171,7 @@ class _CheckTile extends StatelessWidget {
                         _OriginBadge(openedByPos: check.openedByPos),
                       ],
                     ),
-                    Text(
-                      details,
-                      style: const TextStyle(
-                        fontSize: 14,
-                        color: AppColors.muted,
-                      ),
-                    ),
+                    Text(details, style: AppText.secondary),
                   ],
                 ),
               ),
@@ -254,20 +234,11 @@ class _OriginBadge extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
-      decoration: BoxDecoration(
-        color: openedByPos ? AppColors.border : AppColors.primarySoft,
-        borderRadius: BorderRadius.circular(10),
-      ),
-      child: Text(
-        openedByPos ? 'Caixa' : 'App',
-        style: TextStyle(
-          fontSize: 12,
-          fontWeight: FontWeight.w600,
-          color: openedByPos ? AppColors.inkSoft : AppColors.primary,
-        ),
-      ),
+    return StatusTag(
+      label: openedByPos ? 'Caixa' : 'App',
+      background: openedByPos ? AppColors.border : AppColors.primarySoft,
+      foreground: openedByPos ? AppColors.inkSoft : AppColors.primary,
+      compact: true,
     );
   }
 }

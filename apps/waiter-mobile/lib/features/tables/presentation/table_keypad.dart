@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-import '../../../app/theme.dart';
+import '../../../core/theme/app_colors.dart';
 
 class TableKeypad extends StatelessWidget {
   const TableKeypad({

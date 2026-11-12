@@ -2,12 +2,13 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
-import '../../../app/theme.dart';
 import '../../../core/money.dart';
+import '../../../core/theme/app_colors.dart';
+import '../../../core/widgets/back_chevron_button.dart';
 import '../../../core/widgets/bottom_action_bar.dart';
 import '../../../core/widgets/quantity_stepper.dart';
 import '../../catalog/domain/catalog.dart';
-import '../../catalog/domain/catalog_search.dart';
+import '../../catalog/presentation/catalog_labels.dart';
 import '../domain/item_configuration.dart';
 import 'option_group_section.dart';
 import 'order_draft_controller.dart';
@@ -96,11 +97,7 @@ class _ItemScreenState extends ConsumerState<ItemScreen> {
 
     return Scaffold(
       appBar: AppBar(
-        leading: IconButton(
-          icon: const Icon(Icons.chevron_left, size: 28),
-          tooltip: 'Voltar',
-          onPressed: () => context.pop(),
-        ),
+        leading: const BackChevronButton(tooltip: 'Voltar'),
         titleSpacing: 0,
         title: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
