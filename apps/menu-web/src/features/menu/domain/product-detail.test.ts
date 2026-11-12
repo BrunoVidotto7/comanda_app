@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { describe, test } from "node:test";
 
 import type { Menu, MenuCategory, MenuOption, MenuOptionGroup, MenuProduct } from "./menu.ts";
-import { findProduct, groupHint, optionPriceLabel, productSlug } from "./product-detail.ts";
+import { findProduct, groupHint, optionPriceLabel, productSlug, productTags } from "./product-detail.ts";
 
 const normalized = (value: string) => value.replace(/\s/g, " ");
 
@@ -120,5 +120,31 @@ describe("optionPriceLabel", () => {
 
   test("unavailable option shows sold out", () => {
     assert.equal(optionPriceLabel(option({ available: false }), group()), "Esgotado");
+  });
+});
+
+describe("productTags", () => {
+  test("has no tags for a plain product", () => {
+    assert.deepEqual(productTags(product("p")), []);
+  });
+
+  test("lists age restriction, calories, diet tags and allergens in order", () => {
+    const tags = productTags({
+      ...product("p"),
+      ageRestriction: 18,
+      calories: "520",
+      dietaryTags: ["Vegano"],
+      allergens: ["Glúten"],
+    });
+    assert.deepEqual(tags, [
+      { label: "Maiores de 18 anos", warning: true },
+      { label: "520 kcal", warning: false },
+      { label: "Vegano", warning: false },
+      { label: "Contém glúten", warning: true },
+    ]);
+  });
+
+  test("ignores an age restriction of zero", () => {
+    assert.deepEqual(productTags({ ...product("p"), ageRestriction: 0 }), []);
   });
 });

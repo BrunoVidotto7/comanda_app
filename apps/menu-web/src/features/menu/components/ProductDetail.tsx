@@ -1,5 +1,5 @@
 import type { MenuOptionGroup, MenuProduct } from "@/features/menu/domain/menu";
-import { groupHint, optionPriceLabel, productPriceLabel } from "@/features/menu/domain/product-detail";
+import { groupHint, optionPriceLabel, productPriceLabel, productTags } from "@/features/menu/domain/product-detail";
 
 import { BackLink } from "./BackLink";
 import { ImageCarousel } from "./ImageCarousel";
@@ -57,8 +57,7 @@ function RemovableIngredients({ group }: { group: MenuOptionGroup }) {
 }
 
 export function ProductDetail({ product, categoryName, menuHref, cameFromMenu }: Props) {
-  const hasTags =
-    product.calories || product.ageRestriction || product.allergens.length > 0 || product.dietaryTags.length > 0;
+  const tags = productTags(product);
 
   return (
     <article className={styles.page}>
@@ -79,12 +78,13 @@ export function ProductDetail({ product, categoryName, menuHref, cameFromMenu }:
 
         {product.description && <p className={styles.description}>{product.description}</p>}
 
-        {hasTags && (
+        {tags.length > 0 && (
           <ul className={styles.tags}>
-            {product.ageRestriction && <li className={styles.tagWarning}>Maiores de {product.ageRestriction} anos</li>}
-            {product.calories && <li className={styles.tag}>{product.calories} kcal</li>}
-            {product.dietaryTags.map((tag) => <li key={tag} className={styles.tag}>{tag}</li>)}
-            {product.allergens.map((tag) => <li key={tag} className={styles.tagWarning}>Contém {tag.toLowerCase()}</li>)}
+            {tags.map((tag) => (
+              <li key={tag.label} className={tag.warning ? styles.tagWarning : styles.tag}>
+                {tag.label}
+              </li>
+            ))}
           </ul>
         )}
 
