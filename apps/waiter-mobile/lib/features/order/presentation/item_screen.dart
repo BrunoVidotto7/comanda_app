@@ -8,7 +8,7 @@ import '../../../core/widgets/back_chevron_button.dart';
 import '../../../core/widgets/bottom_action_bar.dart';
 import '../../../core/widgets/quantity_stepper.dart';
 import '../../catalog/domain/catalog.dart';
-import '../../catalog/domain/catalog_search.dart';
+import '../../catalog/presentation/catalog_labels.dart';
 import '../domain/item_configuration.dart';
 import 'option_group_section.dart';
 import 'order_draft_controller.dart';

@@ -11,6 +11,7 @@ import '../features/checks/presentation/open_tables_screen.dart';
 import '../features/order/presentation/item_screen.dart';
 import '../features/order/presentation/order_sent_screen.dart';
 import '../features/order/presentation/review_screen.dart';
+import '../features/order/presentation/submit_order_controller.dart';
 import '../features/tables/presentation/table_entry_screen.dart';
 import '../features/tables/presentation/table_screen.dart';
 import 'auth_redirect.dart';

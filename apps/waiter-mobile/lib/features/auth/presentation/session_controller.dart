@@ -8,6 +8,14 @@ final sessionProvider = NotifierProvider<SessionController, UserSession?>(
   SessionController.new,
 );
 
+/// Restaurante da sessão, para as consultas das telas internas. Sem sessão,
+/// lança [StateError]: essas telas só existem com alguém conectado.
+final restaurantIdProvider = Provider<String>((ref) {
+  final session = ref.watch(sessionProvider);
+  if (session == null) throw StateError('Sessão encerrada');
+  return session.restaurantId;
+});
+
 class SessionController extends Notifier<UserSession?> {
   @override
   UserSession? build() => null;

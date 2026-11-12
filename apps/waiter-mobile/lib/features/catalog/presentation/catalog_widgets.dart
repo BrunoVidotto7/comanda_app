@@ -4,6 +4,7 @@ import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_text.dart';
 import '../domain/catalog.dart';
 import '../domain/catalog_search.dart';
+import 'catalog_labels.dart';
 
 /// Lista do cardápio com o título de cada seção antes dos seus produtos.
 class CatalogSectionListView extends StatelessWidget {

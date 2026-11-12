@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../app/auth_redirect.dart';
+import '../../../core/labels.dart';
 import '../../../core/money.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_text.dart';
@@ -13,7 +14,6 @@ import '../../../core/widgets/load_error_view.dart';
 import '../../../core/widgets/search_field.dart';
 import '../../../core/widgets/search_filter_bar.dart';
 import '../../../core/widgets/status_tag.dart';
-import '../../order/presentation/order_draft_controller.dart';
 import '../domain/table_check.dart';
 import 'check_providers.dart';
 
@@ -56,7 +56,7 @@ class _OpenTablesScreenState extends ConsumerState<OpenTablesScreen> {
               child: Padding(
                 padding: const EdgeInsets.only(right: 16),
                 child: Text(
-                  count == 1 ? '1 mesa' : '$count mesas',
+                  countLabel(count, 'mesa', 'mesas'),
                   style: const TextStyle(
                     fontSize: 14,
                     color: AppColors.borderStrong,

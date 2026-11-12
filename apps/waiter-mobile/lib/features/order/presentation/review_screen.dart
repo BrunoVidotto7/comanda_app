@@ -3,7 +3,6 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../app/auth_redirect.dart';
-import '../../../app/providers.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../../core/widgets/back_chevron_button.dart';
 import '../../../core/widgets/bottom_action_bar.dart';
@@ -12,13 +11,11 @@ import '../../../core/widgets/feedback_texts.dart';
 import '../../../core/widgets/line_summary.dart';
 import '../../../core/widgets/quantity_stepper.dart';
 import '../../../core/widgets/surface_card.dart';
-import '../../auth/presentation/session_controller.dart';
-import '../../checks/presentation/check_providers.dart';
 import '../domain/item_configuration.dart';
 import '../domain/order_draft.dart';
 import 'item_screen.dart';
 import 'order_draft_controller.dart';
-import 'order_sent_screen.dart';
+import 'submit_order_controller.dart';
 
 class ReviewScreen extends ConsumerStatefulWidget {
   const ReviewScreen({required this.tableNumber, super.key});
@@ -30,9 +27,6 @@ class ReviewScreen extends ConsumerStatefulWidget {
 }
 
 class _ReviewScreenState extends ConsumerState<ReviewScreen> {
-  bool _sending = false;
-  String? _error;
-
   OrderDraftController get _controller =>
       ref.read(orderDraftProvider(widget.tableNumber).notifier);
 
@@ -65,67 +59,45 @@ class _ReviewScreenState extends ConsumerState<ReviewScreen> {
   }
 
   Future<void> _send() async {
-    final session = ref.read(sessionProvider);
-    final draft = ref.read(orderDraftProvider(widget.tableNumber));
-    if (_sending || session == null || draft.isEmpty) return;
-
     final messenger = ScaffoldMessenger.of(context)..hideCurrentSnackBar();
-    setState(() {
-      _sending = true;
-      _error = null;
-    });
-    try {
-      final order = await ref
-          .read(orderRepositoryProvider)
-          .submitOrder(
-            restaurantId: session.restaurantId,
-            tableNumber: widget.tableNumber,
-            lines: draft.lines,
-          );
-      if (!mounted) return;
-      messenger.clearSnackBars();
-      _controller.clear();
-      refreshChecks(ref, widget.tableNumber);
-      context.go(
-        AppRoutes.tableSent(widget.tableNumber),
-        extra: OrderSentSummary(
-          order: order,
-          itemCount: draft.itemCount,
-          totalCents: draft.totalCents,
-        ),
-      );
-    } on Exception {
-      if (!mounted) return;
-      setState(() {
-        _sending = false;
-        _error = 'Não foi possível enviar o pedido. Tente novamente.';
-      });
-    }
+    final summary = await ref
+        .read(submitOrderProvider(widget.tableNumber).notifier)
+        .submit();
+    if (summary == null || !mounted) return;
+    messenger.clearSnackBars();
+    context.go(AppRoutes.tableSent(widget.tableNumber), extra: summary);
   }
 
   @override
   Widget build(BuildContext context) {
     final draft = ref.watch(orderDraftProvider(widget.tableNumber));
+    final submission = ref.watch(submitOrderProvider(widget.tableNumber));
+    final sending = submission.isLoading;
 
     return PopScope(
-      canPop: !_sending,
+      canPop: !sending,
       child: Scaffold(
         backgroundColor: AppColors.surface,
         appBar: AppBar(
           leading: BackChevronButton(
             tooltip: 'Voltar ao cardápio',
-            enabled: !_sending,
+            enabled: !sending,
           ),
           titleSpacing: 0,
           title: Text('Mesa ${widget.tableNumber} · Novo pedido'),
         ),
         body: AbsorbPointer(
-          absorbing: _sending,
+          absorbing: sending,
           child: draft.isEmpty
               ? _EmptyReview(onAddItems: () => context.pop())
               : _buildList(draft),
         ),
-        bottomNavigationBar: draft.isEmpty ? null : _buildSendBar(),
+        bottomNavigationBar: draft.isEmpty
+            ? null
+            : _buildSendBar(
+                sending: sending,
+                failed: submission.hasError && !sending,
+              ),
       ),
     );
   }
@@ -157,20 +129,22 @@ class _ReviewScreenState extends ConsumerState<ReviewScreen> {
     );
   }
 
-  Widget _buildSendBar() {
+  Widget _buildSendBar({required bool sending, required bool failed}) {
     return BottomActionBar(
       child: Column(
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          if (_error != null) ...[
-            InlineErrorText(_error!),
+          if (failed) ...[
+            const InlineErrorText(
+              'Não foi possível enviar o pedido. Tente novamente.',
+            ),
             const SizedBox(height: 8),
           ],
           FilledButton.icon(
             onPressed: _send,
-            icon: _sending ? null : const Icon(Icons.send),
-            label: _sending
+            icon: sending ? null : const Icon(Icons.send),
+            label: sending
                 ? const ButtonSpinner()
                 : const Text('Enviar para a cozinha'),
           ),

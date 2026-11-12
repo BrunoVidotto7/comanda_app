@@ -10,6 +10,7 @@ import '../../../core/widgets/search_filter_bar.dart';
 import '../../../core/widgets/sold_out_badge.dart';
 import '../domain/catalog.dart';
 import '../domain/catalog_search.dart';
+import 'catalog_labels.dart';
 import 'catalog_providers.dart';
 import 'catalog_widgets.dart';
 

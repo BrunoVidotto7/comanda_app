@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../app/auth_redirect.dart';
+import '../../../core/labels.dart';
 import '../../../core/money.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../../core/widgets/back_chevron_button.dart';
