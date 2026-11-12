@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:go_router/go_router.dart';
 
-import '../../../app/auth_redirect.dart';
+import '../../../app/routes.dart';
 import '../../../core/labels.dart';
 import '../../../core/money.dart';
 import '../../../core/theme/app_colors.dart';
