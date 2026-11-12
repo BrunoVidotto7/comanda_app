@@ -3,7 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../app/auth_redirect.dart';
-import '../../../app/theme.dart';
+import '../../../core/theme/app_colors.dart';
 import '../../../core/widgets/back_chevron_button.dart';
 import '../../../core/widgets/bottom_action_bar.dart';
 import '../../../core/widgets/load_error_view.dart';

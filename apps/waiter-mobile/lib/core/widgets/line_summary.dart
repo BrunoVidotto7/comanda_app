@@ -1,7 +1,8 @@
 import 'package:flutter/material.dart';
 
-import '../../app/theme.dart';
 import '../money.dart';
+import '../theme/app_colors.dart';
+import '../theme/app_text.dart';
 
 /// Linha de pedido ou de comanda: nome, escolhas, observação e valor.
 class LineSummary extends StatelessWidget {
@@ -29,7 +30,7 @@ class LineSummary extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final detailStyle = compact
-        ? const TextStyle(fontSize: 13, color: AppColors.muted)
+        ? AppText.caption
         : const TextStyle(fontSize: 14, color: AppColors.inkSoft);
 
     return Row(

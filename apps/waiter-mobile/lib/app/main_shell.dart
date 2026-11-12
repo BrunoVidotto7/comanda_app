@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
-import 'theme.dart';
+import '../core/theme/app_colors.dart';
 
 /// Estrutura das três abas principais, com a barra ao alcance do polegar.
 class MainShell extends StatelessWidget {

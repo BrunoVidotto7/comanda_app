@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-import '../../app/theme.dart';
+import '../theme/app_colors.dart';
 
 /// Erro de uma ação, anunciado pelo leitor de tela assim que aparece.
 class InlineErrorText extends StatelessWidget {

@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../../../app/theme.dart';
+import '../../../core/theme/app_colors.dart';
 import '../../../core/widgets/choice_pills.dart';
 import '../../../core/widgets/feedback_texts.dart';
 import '../../../core/widgets/load_error_view.dart';

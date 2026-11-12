@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-import '../../app/theme.dart';
+import '../theme/app_colors.dart';
 import 'status_tag.dart';
 
 class SoldOutBadge extends StatelessWidget {

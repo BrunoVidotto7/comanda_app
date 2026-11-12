@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
-import '../../../app/theme.dart';
+import '../../../core/theme/app_colors.dart';
+import '../../../core/theme/app_text.dart';
 import '../domain/catalog.dart';
 import '../domain/catalog_search.dart';
 
@@ -72,10 +73,7 @@ class CatalogProductSummary extends StatelessWidget {
                   color: dimmed ? AppColors.muted : AppColors.ink,
                 ),
               ),
-              Text(
-                catalogPriceLabel(product),
-                style: const TextStyle(fontSize: 14, color: AppColors.muted),
-              ),
+              Text(catalogPriceLabel(product), style: AppText.secondary),
             ],
           ),
         ),

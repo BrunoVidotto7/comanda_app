@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-import '../../app/theme.dart';
+import '../theme/app_colors.dart';
 
 /// Campo de busca claro, usado sobre o cabeçalho escuro.
 class SearchField extends StatelessWidget {

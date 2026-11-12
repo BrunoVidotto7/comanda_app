@@ -4,7 +4,7 @@ import 'package:go_router/go_router.dart';
 
 import '../../../app/auth_redirect.dart';
 import '../../../app/providers.dart';
-import '../../../app/theme.dart';
+import '../../../core/theme/app_colors.dart';
 import '../../../core/widgets/button_spinner.dart';
 import '../../../core/widgets/feedback_texts.dart';
 import '../../auth/presentation/session_controller.dart';

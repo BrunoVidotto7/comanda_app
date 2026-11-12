@@ -3,7 +3,8 @@ import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../app/providers.dart';
-import '../../../app/theme.dart';
+import '../../../core/theme/app_colors.dart';
+import '../../../core/theme/app_text.dart';
 import '../../../core/widgets/button_spinner.dart';
 import '../../../core/widgets/feedback_texts.dart';
 import '../domain/auth_repository.dart';
@@ -98,7 +99,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
           autofillHints: const [AutofillHints.username],
           autocorrect: false,
           enableSuggestions: false,
-          style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w500),
+          style: AppText.input,
           decoration: const InputDecoration(
             labelText: 'Usuário',
             hintText: 'Seu usuário',
@@ -112,7 +113,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
           textInputAction: TextInputAction.done,
           autofillHints: const [AutofillHints.password],
           onSubmitted: (_) => _submit(),
-          style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w500),
+          style: AppText.input,
           decoration: const InputDecoration(
             labelText: 'Senha',
             hintText: 'Sua senha',
@@ -132,15 +133,11 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
         const Text(
           'Esqueceu a senha? Fale com o gerente.',
           textAlign: TextAlign.center,
-          style: TextStyle(fontSize: 14, color: AppColors.muted),
+          style: AppText.secondary,
         ),
         if (hint != null) ...[
           const SizedBox(height: 4),
-          Text(
-            hint,
-            textAlign: TextAlign.center,
-            style: const TextStyle(fontSize: 14, color: AppColors.muted),
-          ),
+          Text(hint, textAlign: TextAlign.center, style: AppText.secondary),
         ],
       ],
     );

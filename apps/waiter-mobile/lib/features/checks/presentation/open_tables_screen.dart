@@ -3,8 +3,9 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../app/auth_redirect.dart';
-import '../../../app/theme.dart';
 import '../../../core/money.dart';
+import '../../../core/theme/app_colors.dart';
+import '../../../core/theme/app_text.dart';
 import '../../../core/time.dart';
 import '../../../core/widgets/choice_pills.dart';
 import '../../../core/widgets/feedback_texts.dart';
@@ -119,7 +120,7 @@ class _OpenTablesScreenState extends ConsumerState<OpenTablesScreen> {
             child: Text(
               'Atualizado às ${formatTime(snapshot.fetchedAt)}',
               textAlign: TextAlign.center,
-              style: const TextStyle(fontSize: 13, color: AppColors.muted),
+              style: AppText.caption,
             ),
           ),
         ],
@@ -170,13 +171,7 @@ class _CheckTile extends StatelessWidget {
                         _OriginBadge(openedByPos: check.openedByPos),
                       ],
                     ),
-                    Text(
-                      details,
-                      style: const TextStyle(
-                        fontSize: 14,
-                        color: AppColors.muted,
-                      ),
-                    ),
+                    Text(details, style: AppText.secondary),
                   ],
                 ),
               ),

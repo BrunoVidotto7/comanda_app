@@ -3,8 +3,9 @@ import 'package:flutter/services.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../app/auth_redirect.dart';
-import '../../../app/theme.dart';
 import '../../../core/money.dart';
+import '../../../core/theme/app_colors.dart';
+import '../../../core/theme/app_text.dart';
 import '../domain/order_repository.dart';
 import 'order_draft_controller.dart';
 
@@ -142,10 +143,7 @@ class _OrderNumber extends StatelessWidget {
       child: Column(
         spacing: 2,
         children: [
-          const Text(
-            'Número do pedido',
-            style: TextStyle(fontSize: 13, color: AppColors.muted),
-          ),
+          const Text('Número do pedido', style: AppText.caption),
           Text(
             number,
             style: const TextStyle(fontSize: 24, fontWeight: FontWeight.w700),

@@ -1,7 +1,8 @@
 import 'package:flutter/material.dart';
 
-import '../../app/theme.dart';
 import '../money.dart';
+import '../theme/app_colors.dart';
+import '../theme/app_text.dart';
 
 class SurfaceCard extends StatelessWidget {
   const SurfaceCard({required this.padding, required this.child, super.key});
@@ -76,7 +77,7 @@ class TotalCard extends StatelessWidget {
           ),
           const Text(
             'Soma dos itens, sem impostos ou taxas.',
-            style: TextStyle(fontSize: 13, color: AppColors.muted),
+            style: AppText.caption,
           ),
         ],
       ),
