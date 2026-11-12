@@ -3,7 +3,7 @@ import type { ReactNode } from "react";
 import type { ViewMode } from "@/features/menu/domain/browse";
 
 import { FeedIcon, GridIcon, ListIcon } from "./icons";
-import styles from "./menu.module.css";
+import styles from "./view-modes.module.css";
 
 const MODES: { id: ViewMode; label: string; icon: ReactNode }[] = [
   { id: "grade", label: "Grade", icon: <GridIcon /> },

@@ -53,18 +53,6 @@
   font-weight: 600;
 }
 
-.soldOut {
-  position: absolute;
-  inset: 0;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background: var(--color-scrim);
-  color: #ffffff;
-  font-size: 18px;
-  font-weight: 700;
-}
-
 /* Content */
 .body {
   padding: 16px 16px 32px;

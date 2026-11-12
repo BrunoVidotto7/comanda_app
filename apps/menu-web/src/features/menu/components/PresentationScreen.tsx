@@ -3,7 +3,7 @@ import Link from "next/link";
 
 import type { RestaurantProfile } from "@/data/menu-repository";
 import type { OpeningStatus } from "@/features/menu/domain/restaurant";
-import { restaurantInitials } from "@/features/menu/domain/restaurant";
+import { restaurantSummary } from "@/features/menu/domain/restaurant";
 
 import styles from "./presentation.module.css";
 import { RestaurantAvatar } from "./RestaurantAvatar";
@@ -14,8 +14,8 @@ interface Props {
 }
 
 export function PresentationScreen({ profile, status }: Props) {
-  const name = profile.store.locationName ?? "Cardápio";
-  const { coverUrl, logoUrl, tagline } = profile.presentation;
+  const { name, initials, logoUrl, tagline } = restaurantSummary(profile);
+  const { coverUrl } = profile.presentation;
 
   return (
     <main className={styles.screen}>
@@ -24,7 +24,7 @@ export function PresentationScreen({ profile, status }: Props) {
       </div>
 
       <div className={styles.identity}>
-        <RestaurantAvatar logoUrl={logoUrl} initials={restaurantInitials(name)} size={112} />
+        <RestaurantAvatar logoUrl={logoUrl} initials={initials} size={112} />
         {status && (
           <p className={styles.status}>
             <span className={status.open ? styles.dotOpen : styles.dotClosed} aria-hidden="true" />

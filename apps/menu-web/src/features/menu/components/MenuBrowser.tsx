@@ -4,11 +4,19 @@ import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { useDeferredValue, useEffect, useMemo, useRef, useState } from "react";
 
-import { countProducts, parseCategoryId, parseViewMode, selectSections } from "@/features/menu/domain/browse";
+import {
+  countProducts,
+  countSectionProducts,
+  parseCategoryId,
+  parseViewMode,
+  selectSections,
+} from "@/features/menu/domain/browse";
 import type { ViewMode } from "@/features/menu/domain/browse";
 import type { Menu, MenuProduct } from "@/features/menu/domain/menu";
-import { productSlug } from "@/features/menu/domain/product-detail";
+import { MENU_PARAMS, productHref as buildProductHref, withParam } from "@/features/menu/domain/menu-url";
+import type { RestaurantSummary } from "@/features/menu/domain/restaurant";
 import { filterMenu } from "@/features/menu/domain/search";
+import { countLabel } from "@/features/menu/domain/text";
 
 import { CategoryChips, CategoryStories } from "./CategoryNavigation";
 import { ChevronLeftIcon } from "./icons";
@@ -17,38 +25,29 @@ import { ProductFeed, ProductGrid, ProductList } from "./ProductViews";
 import { RestaurantAvatar } from "./RestaurantAvatar";
 import { SearchBox } from "./SearchBox";
 import { ThemeToggle } from "./ThemeToggle";
+import topBarStyles from "./top-bar.module.css";
+import { TopBar } from "./TopBar";
 import { ViewModeTabs } from "./ViewModeTabs";
-
-export interface RestaurantSummary {
-  id: string;
-  name: string;
-  handle: string;
-  initials: string;
-  tagline: string | null;
-  logoUrl: string | null;
-}
 
 interface Props {
   menu: Menu;
   restaurant: RestaurantSummary;
 }
 
+/** Updates the URL without a new request; `useSearchParams` follows the change. */
 function setSearchParam(key: string, value: string | null) {
-  const params = new URLSearchParams(window.location.search);
-  if (value) params.set(key, value);
-  else params.delete(key);
-  const query = params.toString();
+  const query = withParam(window.location.search, key, value);
   window.history.replaceState(null, "", query ? `?${query}` : window.location.pathname);
 }
 
 export function MenuBrowser({ menu, restaurant }: Props) {
   const searchParams = useSearchParams();
-  const [query, setQuery] = useState(() => searchParams.get("busca") ?? "");
+  const [query, setQuery] = useState(() => searchParams.get(MENU_PARAMS.search) ?? "");
   const deferredQuery = useDeferredValue(query);
 
   const visibleMenu = useMemo(() => filterMenu(menu, deferredQuery), [menu, deferredQuery]);
-  const view = parseViewMode(searchParams.get("modo"));
-  const categoryId = parseCategoryId(searchParams.get("categoria"), visibleMenu);
+  const view = parseViewMode(searchParams.get(MENU_PARAMS.view));
+  const categoryId = parseCategoryId(searchParams.get(MENU_PARAMS.category), visibleMenu);
   const sections = useMemo(() => selectSections(visibleMenu, categoryId), [visibleMenu, categoryId]);
 
   const storiesRef = useRef<HTMLDivElement>(null);
@@ -62,37 +61,35 @@ export function MenuBrowser({ menu, restaurant }: Props) {
     return () => observer.disconnect();
   }, []);
 
-  const selectCategory = (id: string | null) => setSearchParam("categoria", id);
+  const selectCategory = (id: string | null) => setSearchParam(MENU_PARAMS.category, id);
   const selectFromCompactBar = (id: string | null) => {
     selectCategory(id);
     contentRef.current?.scrollIntoView();
   };
-  const selectView = (mode: ViewMode) => setSearchParam("modo", mode === "grade" ? null : mode);
+  const selectView = (mode: ViewMode) => setSearchParam(MENU_PARAMS.view, mode === "grade" ? null : mode);
   const changeQuery = (value: string) => {
     setQuery(value);
-    setSearchParam("busca", value.trim() ? value : null);
+    setSearchParam(MENU_PARAMS.search, value.trim() ? value : null);
   };
 
-  const productHref = (product: MenuProduct) => {
-    const params = new URLSearchParams(searchParams);
-    params.set("voltar", "1");
-    return `/${restaurant.id}/menu/${encodeURIComponent(productSlug(product))}?${params}`;
-  };
+  const productHref = (product: MenuProduct) =>
+    buildProductHref(restaurant.id, product, new URLSearchParams(searchParams));
 
   const isSearching = query.trim() !== "";
   const hasItems = menu.categories.length > 0 || menu.looseProducts.length > 0;
   const hasResults = sections.length > 0;
-  const resultCount = new Set(sections.flatMap((section) => section.products.map((product) => product.id))).size;
 
   return (
     <div className={styles.page}>
-      <header className={styles.topBar}>
-        <Link href={`/${restaurant.id}`} className={styles.iconButton} aria-label="Voltar para a apresentação">
-          <ChevronLeftIcon />
-        </Link>
-        <span className={styles.handle}>{restaurant.handle}</span>
-        <ThemeToggle />
-      </header>
+      <TopBar
+        start={
+          <Link href={`/${restaurant.id}`} className={topBarStyles.iconButton} aria-label="Voltar para a apresentação">
+            <ChevronLeftIcon />
+          </Link>
+        }
+        title={restaurant.handle}
+        end={<ThemeToggle />}
+      />
 
       {!isSearching && (
         <section className={styles.profile}>
@@ -147,7 +144,7 @@ export function MenuBrowser({ menu, restaurant }: Props) {
 
           {isSearching && (
             <p className={styles.resultCount} role="status">
-              {resultCount === 1 ? "1 item" : `${resultCount} itens`} para “{query.trim()}”
+              {countLabel(countSectionProducts(sections), "item", "itens")} para “{query.trim()}”
             </p>
           )}
 

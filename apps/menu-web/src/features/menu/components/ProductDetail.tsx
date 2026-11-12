@@ -1,10 +1,10 @@
 import type { MenuOptionGroup, MenuProduct } from "@/features/menu/domain/menu";
-import { groupHint, optionPriceLabel, productPriceLabel } from "@/features/menu/domain/product-detail";
+import { groupHint, optionPriceLabel, productStatusLabel, productTags } from "@/features/menu/domain/product-detail";
 
 import { BackLink } from "./BackLink";
 import { ImageCarousel } from "./ImageCarousel";
-import menuStyles from "./menu.module.css";
 import styles from "./product.module.css";
+import { TopBar } from "./TopBar";
 
 interface Props {
   product: MenuProduct;
@@ -57,34 +57,29 @@ function RemovableIngredients({ group }: { group: MenuOptionGroup }) {
 }
 
 export function ProductDetail({ product, categoryName, menuHref, cameFromMenu }: Props) {
-  const hasTags =
-    product.calories || product.ageRestriction || product.allergens.length > 0 || product.dietaryTags.length > 0;
+  const tags = productTags(product);
 
   return (
     <article className={styles.page}>
-      <header className={menuStyles.topBar}>
-        <BackLink href={menuHref} cameFromMenu={cameFromMenu} />
-        <span className={menuStyles.handle}>{categoryName ?? "Cardápio"}</span>
-      </header>
+      <TopBar start={<BackLink href={menuHref} cameFromMenu={cameFromMenu} />} title={categoryName ?? "Cardápio"} />
 
       <ImageCarousel images={product.images} soldOut={!product.available} />
 
       <div className={styles.body}>
         <div className={styles.title}>
           <h1>{product.name}</h1>
-          <span className={product.available ? styles.price : styles.soldOutPrice}>
-            {product.available ? productPriceLabel(product) : "Esgotado"}
-          </span>
+          <span className={product.available ? styles.price : styles.soldOutPrice}>{productStatusLabel(product)}</span>
         </div>
 
         {product.description && <p className={styles.description}>{product.description}</p>}
 
-        {hasTags && (
+        {tags.length > 0 && (
           <ul className={styles.tags}>
-            {product.ageRestriction && <li className={styles.tagWarning}>Maiores de {product.ageRestriction} anos</li>}
-            {product.calories && <li className={styles.tag}>{product.calories} kcal</li>}
-            {product.dietaryTags.map((tag) => <li key={tag} className={styles.tag}>{tag}</li>)}
-            {product.allergens.map((tag) => <li key={tag} className={styles.tagWarning}>Contém {tag.toLowerCase()}</li>)}
+            {tags.map((tag) => (
+              <li key={tag.label} className={tag.warning ? styles.tagWarning : styles.tag}>
+                {tag.label}
+              </li>
+            ))}
           </ul>
         )}
 
