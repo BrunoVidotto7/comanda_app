@@ -5,6 +5,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../app/providers.dart';
 import '../../../app/theme.dart';
 import '../../../core/widgets/button_spinner.dart';
+import '../../../core/widgets/feedback_texts.dart';
 import '../domain/auth_repository.dart';
 import 'session_controller.dart';
 
@@ -119,17 +120,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
         ),
         if (_error != null) ...[
           const SizedBox(height: 16),
-          Semantics(
-            liveRegion: true,
-            child: Text(
-              _error!,
-              style: const TextStyle(
-                fontSize: 16,
-                fontWeight: FontWeight.w600,
-                color: AppColors.primary,
-              ),
-            ),
-          ),
+          InlineErrorText(_error!, textAlign: TextAlign.start, fontSize: 16),
         ],
         const Spacer(),
         const SizedBox(height: 24),

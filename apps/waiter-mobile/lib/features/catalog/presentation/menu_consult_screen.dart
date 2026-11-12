@@ -3,8 +3,10 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../app/theme.dart';
 import '../../../core/widgets/choice_pills.dart';
+import '../../../core/widgets/feedback_texts.dart';
 import '../../../core/widgets/load_error_view.dart';
 import '../../../core/widgets/search_field.dart';
+import '../../../core/widgets/search_filter_bar.dart';
 import '../../../core/widgets/sold_out_badge.dart';
 import '../domain/catalog.dart';
 import '../domain/catalog_search.dart';
@@ -64,26 +66,14 @@ class _MenuConsultScreenState extends ConsumerState<MenuConsultScreen> {
             ),
           ),
         ],
-        bottom: PreferredSize(
-          preferredSize: const Size.fromHeight(124),
-          child: Padding(
-            padding: const EdgeInsets.only(bottom: 12),
-            child: Column(
-              spacing: 12,
-              children: [
-                Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: 16),
-                  child: SearchField(
-                    fieldKey: const Key('menu-search'),
-                    hint: 'Nome ou código do prato',
-                    controller: _search,
-                    onChanged: () => setState(() {}),
-                  ),
-                ),
-                ChoicePills(choices: _categoryChoices(catalog.value)),
-              ],
-            ),
+        bottom: SearchFilterBar(
+          search: SearchField(
+            fieldKey: const Key('menu-search'),
+            hint: 'Nome ou código do prato',
+            controller: _search,
+            onChanged: () => setState(() {}),
           ),
+          filters: _categoryChoices(catalog.value),
         ),
       ),
       body: catalog.when(
@@ -102,46 +92,28 @@ class _MenuConsultScreenState extends ConsumerState<MenuConsultScreen> {
       catalogForCategory(catalog, _categoryId),
       _search.text,
     );
-    final rows = <Object>[
-      for (final section in sections) ...[
-        if (section.title != null) section.title!,
-        ...section.products,
-      ],
-    ];
-
     return RefreshIndicator(
       onRefresh: () => ref.refresh(catalogMenuProvider.future),
-      child: rows.isEmpty
+      child: sections.isEmpty
           ? ListView(
               padding: const EdgeInsets.all(40),
               children: const [
-                Text(
-                  'Nenhum prato com esse nome ou código.',
-                  textAlign: TextAlign.center,
-                  style: TextStyle(fontSize: 16, color: AppColors.muted),
-                ),
+                EmptyMessage('Nenhum prato com esse nome ou código.'),
               ],
             )
-          : ListView.builder(
-              keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
+          : CatalogSectionListView(
+              sections: sections,
               padding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
-              itemCount: rows.length,
-              itemBuilder: (context, index) => switch (rows[index]) {
-                final String title => CatalogSectionTitle(title),
-                final CatalogProduct product => Padding(
-                  padding: const EdgeInsets.only(top: 8),
-                  child: _ProductCard(
-                    product: product,
-                    expanded: _expandedId == product.id,
-                    onToggle: () => setState(() {
-                      _expandedId = _expandedId == product.id
-                          ? null
-                          : product.id;
-                    }),
-                  ),
+              productBuilder: (context, product) => Padding(
+                padding: const EdgeInsets.only(top: 8),
+                child: _ProductCard(
+                  product: product,
+                  expanded: _expandedId == product.id,
+                  onToggle: () => setState(() {
+                    _expandedId = _expandedId == product.id ? null : product.id;
+                  }),
                 ),
-                _ => const SizedBox.shrink(),
-              },
+              ),
             ),
     );
   }
@@ -172,32 +144,9 @@ class _ProductCard extends StatelessWidget {
             child: Container(
               constraints: const BoxConstraints(minHeight: 72),
               padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
-              child: Row(
-                spacing: 12,
-                children: [
-                  if (product.plu != null) CatalogCodeChip(product.plu!),
-                  Expanded(
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      spacing: 2,
-                      children: [
-                        Text(
-                          product.name,
-                          style: const TextStyle(
-                            fontSize: 17,
-                            fontWeight: FontWeight.w600,
-                          ),
-                        ),
-                        Text(
-                          catalogPriceLabel(product),
-                          style: const TextStyle(
-                            fontSize: 14,
-                            color: AppColors.muted,
-                          ),
-                        ),
-                      ],
-                    ),
-                  ),
+              child: CatalogProductSummary(
+                product: product,
+                trailing: [
                   if (!product.available) const SoldOutBadge(),
                   Icon(
                     expanded ? Icons.expand_less : Icons.expand_more,

@@ -4,11 +4,12 @@ import 'package:go_router/go_router.dart';
 
 import '../../../app/auth_redirect.dart';
 import '../../../app/theme.dart';
+import '../../../core/widgets/back_chevron_button.dart';
 import '../../../core/widgets/bottom_action_bar.dart';
 import '../../../core/widgets/load_error_view.dart';
+import '../../../core/widgets/status_tag.dart';
 import '../../auth/domain/access_policy.dart';
 import '../../auth/presentation/session_controller.dart';
-import '../../checks/domain/table_check.dart';
 import '../../checks/presentation/check_providers.dart';
 import '../../checks/presentation/check_widgets.dart';
 import '../../order/presentation/order_draft_controller.dart';
@@ -33,11 +34,7 @@ class TableScreen extends ConsumerWidget {
     return Scaffold(
       backgroundColor: AppColors.surface,
       appBar: AppBar(
-        leading: IconButton(
-          icon: const Icon(Icons.chevron_left, size: 28),
-          tooltip: 'Trocar de mesa',
-          onPressed: () => context.pop(),
-        ),
+        leading: const BackChevronButton(tooltip: 'Trocar de mesa'),
         titleSpacing: 0,
         title: Text('Mesa $number'),
         actions: [
@@ -51,8 +48,12 @@ class TableScreen extends ConsumerWidget {
           message: 'Não foi possível carregar a comanda.',
           onRetry: () => ref.invalidate(tableCheckProvider(number)),
         ),
-        data: (data) =>
-            data == null ? const _EmptyTable() : _CheckDetails(data),
+        data: (data) => data == null
+            ? const _EmptyTable()
+            : ListView(
+                padding: const EdgeInsets.all(16),
+                children: [CheckSummary(check: data)],
+              ),
       ),
       bottomNavigationBar: BottomActionBar(
         child: Column(
@@ -89,39 +90,11 @@ class _StatusBadge extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Center(
-      child: Container(
-        padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
-        decoration: BoxDecoration(
-          color: isOpen ? AppColors.openBackground : AppColors.inkSoft,
-          borderRadius: BorderRadius.circular(12),
-        ),
-        child: Text(
-          isOpen ? 'Comanda aberta' : 'Sem pedidos',
-          style: TextStyle(
-            fontSize: 13,
-            fontWeight: FontWeight.w600,
-            color: isOpen ? AppColors.openText : AppColors.white,
-          ),
-        ),
+      child: StatusTag(
+        label: isOpen ? 'Comanda aberta' : 'Sem pedidos',
+        background: isOpen ? AppColors.openBackground : AppColors.inkSoft,
+        foreground: isOpen ? AppColors.openText : AppColors.white,
       ),
-    );
-  }
-}
-
-class _CheckDetails extends StatelessWidget {
-  const _CheckDetails(this.check);
-
-  final TableCheck check;
-
-  @override
-  Widget build(BuildContext context) {
-    return ListView(
-      padding: const EdgeInsets.all(16),
-      children: [
-        CheckLinesCard(lines: check.lines),
-        const SizedBox(height: 12),
-        CheckTotalCard(totalCents: check.totalCents),
-      ],
     );
   }
 }

@@ -6,6 +6,7 @@ import '../../../app/auth_redirect.dart';
 import '../../../app/providers.dart';
 import '../../../app/theme.dart';
 import '../../../core/widgets/button_spinner.dart';
+import '../../../core/widgets/feedback_texts.dart';
 import '../../auth/presentation/session_controller.dart';
 import '../domain/table_number.dart';
 import 'table_keypad.dart';
@@ -147,18 +148,7 @@ class _TableEntryScreenState extends ConsumerState<TableEntryScreen> {
           _NumberDisplay(number: _number, compact: compact),
           ConstrainedBox(
             constraints: const BoxConstraints(minHeight: 24),
-            child: Semantics(
-              liveRegion: true,
-              child: Text(
-                _error ?? '',
-                textAlign: TextAlign.center,
-                style: const TextStyle(
-                  fontSize: 16,
-                  fontWeight: FontWeight.w600,
-                  color: AppColors.primary,
-                ),
-              ),
-            ),
+            child: InlineErrorText(_error ?? '', fontSize: 16),
           ),
           SizedBox(height: compact ? 4 : 8),
           Expanded(

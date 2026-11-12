@@ -5,8 +5,10 @@ import 'package:go_router/go_router.dart';
 import '../../../app/auth_redirect.dart';
 import '../../../app/providers.dart';
 import '../../../app/theme.dart';
+import '../../../core/widgets/back_chevron_button.dart';
 import '../../../core/widgets/bottom_action_bar.dart';
 import '../../../core/widgets/button_spinner.dart';
+import '../../../core/widgets/feedback_texts.dart';
 import '../../../core/widgets/load_error_view.dart';
 import '../../auth/presentation/session_controller.dart';
 import '../../order/presentation/order_draft_controller.dart';
@@ -84,11 +86,7 @@ class _CloseCheckScreenState extends ConsumerState<CloseCheckScreen> {
       child: Scaffold(
         backgroundColor: AppColors.surface,
         appBar: AppBar(
-          leading: IconButton(
-            icon: const Icon(Icons.chevron_left, size: 28),
-            tooltip: 'Voltar',
-            onPressed: _closing ? null : () => context.pop(),
-          ),
+          leading: BackChevronButton(tooltip: 'Voltar', enabled: !_closing),
           titleSpacing: 0,
           title: Text('Fechar comanda · Mesa ${widget.tableNumber}'),
         ),
@@ -101,10 +99,7 @@ class _CloseCheckScreenState extends ConsumerState<CloseCheckScreen> {
           ),
           data: (data) => data == null
               ? const Center(
-                  child: Text(
-                    'Esta mesa não tem comanda aberta.',
-                    style: TextStyle(fontSize: 16, color: AppColors.muted),
-                  ),
+                  child: EmptyMessage('Esta mesa não tem comanda aberta.'),
                 )
               : _buildSummary(data, draft.itemCount),
         ),
@@ -117,9 +112,7 @@ class _CloseCheckScreenState extends ConsumerState<CloseCheckScreen> {
     return ListView(
       padding: const EdgeInsets.all(16),
       children: [
-        CheckLinesCard(lines: check.lines),
-        const SizedBox(height: 12),
-        CheckTotalCard(totalCents: check.totalCents),
+        CheckSummary(check: check),
         const SizedBox(height: 12),
         if (unsentItems > 0) ...[
           _Notice(
@@ -141,18 +134,7 @@ class _CloseCheckScreenState extends ConsumerState<CloseCheckScreen> {
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           if (_error != null) ...[
-            Semantics(
-              liveRegion: true,
-              child: Text(
-                _error!,
-                textAlign: TextAlign.center,
-                style: const TextStyle(
-                  fontSize: 15,
-                  fontWeight: FontWeight.w600,
-                  color: AppColors.primary,
-                ),
-              ),
-            ),
+            InlineErrorText(_error!),
             const SizedBox(height: 8),
           ],
           FilledButton(

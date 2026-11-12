@@ -5,9 +5,11 @@ import 'package:go_router/go_router.dart';
 import '../../../app/auth_redirect.dart';
 import '../../../app/providers.dart';
 import '../../../app/theme.dart';
-import '../../../core/money.dart';
+import '../../../core/widgets/back_chevron_button.dart';
 import '../../../core/widgets/bottom_action_bar.dart';
 import '../../../core/widgets/button_spinner.dart';
+import '../../../core/widgets/feedback_texts.dart';
+import '../../../core/widgets/line_summary.dart';
 import '../../../core/widgets/quantity_stepper.dart';
 import '../../../core/widgets/surface_card.dart';
 import '../../auth/presentation/session_controller.dart';
@@ -110,10 +112,9 @@ class _ReviewScreenState extends ConsumerState<ReviewScreen> {
       child: Scaffold(
         backgroundColor: AppColors.surface,
         appBar: AppBar(
-          leading: IconButton(
-            icon: const Icon(Icons.chevron_left, size: 28),
+          leading: BackChevronButton(
             tooltip: 'Voltar ao cardápio',
-            onPressed: _sending ? null : () => context.pop(),
+            enabled: !_sending,
           ),
           titleSpacing: 0,
           title: Text('Mesa ${widget.tableNumber} · Novo pedido'),
@@ -133,57 +134,20 @@ class _ReviewScreenState extends ConsumerState<ReviewScreen> {
     return ListView(
       padding: const EdgeInsets.all(16),
       children: [
-        SurfaceCard(
-          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              for (final (index, line) in draft.lines.indexed)
-                _LineTile(
-                  line: line,
-                  showDivider: index < draft.lines.length - 1,
-                  onQuantity: (quantity) =>
-                      _controller.setQuantity(line.id, quantity),
-                  onEdit: () => _edit(line),
-                  onRemove: () => _remove(draft, line),
-                ),
-            ],
-          ),
+        DividedCard(
+          children: [
+            for (final line in draft.lines)
+              _LineTile(
+                line: line,
+                onQuantity: (quantity) =>
+                    _controller.setQuantity(line.id, quantity),
+                onEdit: () => _edit(line),
+                onRemove: () => _remove(draft, line),
+              ),
+          ],
         ),
         const SizedBox(height: 12),
-        SurfaceCard(
-          padding: const EdgeInsets.all(16),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            spacing: 4,
-            children: [
-              Row(
-                children: [
-                  const Expanded(
-                    child: Text(
-                      'Total do pedido',
-                      style: TextStyle(
-                        fontSize: 18,
-                        fontWeight: FontWeight.w700,
-                      ),
-                    ),
-                  ),
-                  Text(
-                    formatBrl(draft.totalCents),
-                    style: const TextStyle(
-                      fontSize: 18,
-                      fontWeight: FontWeight.w700,
-                    ),
-                  ),
-                ],
-              ),
-              const Text(
-                'Soma dos itens, sem impostos ou taxas.',
-                style: TextStyle(fontSize: 13, color: AppColors.muted),
-              ),
-            ],
-          ),
-        ),
+        TotalCard(label: 'Total do pedido', totalCents: draft.totalCents),
         const SizedBox(height: 12),
         OutlinedButton(
           onPressed: () => context.pop(),
@@ -200,18 +164,7 @@ class _ReviewScreenState extends ConsumerState<ReviewScreen> {
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           if (_error != null) ...[
-            Semantics(
-              liveRegion: true,
-              child: Text(
-                _error!,
-                textAlign: TextAlign.center,
-                style: const TextStyle(
-                  fontSize: 15,
-                  fontWeight: FontWeight.w600,
-                  color: AppColors.primary,
-                ),
-              ),
-            ),
+            InlineErrorText(_error!),
             const SizedBox(height: 8),
           ],
           FilledButton.icon(
@@ -230,14 +183,12 @@ class _ReviewScreenState extends ConsumerState<ReviewScreen> {
 class _LineTile extends StatelessWidget {
   const _LineTile({
     required this.line,
-    required this.showDivider,
     required this.onQuantity,
     required this.onEdit,
     required this.onRemove,
   });
 
   final OrderLine line;
-  final bool showDivider;
   final ValueChanged<int> onQuantity;
   final VoidCallback onEdit;
   final VoidCallback onRemove;
@@ -246,57 +197,19 @@ class _LineTile extends StatelessWidget {
   Widget build(BuildContext context) {
     final configuration = line.configuration;
     final name = configuration.product.name;
-    final summary = configuration.summary;
     final quantity = configuration.quantity;
-    const detailStyle = TextStyle(fontSize: 14, color: AppColors.inkSoft);
 
-    return Container(
+    return Padding(
       padding: const EdgeInsets.symmetric(vertical: 14),
-      decoration: BoxDecoration(
-        border: showDivider
-            ? const Border(bottom: BorderSide(color: AppColors.surface))
-            : null,
-      ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         spacing: 10,
         children: [
-          Row(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            spacing: 12,
-            children: [
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  spacing: 3,
-                  children: [
-                    Text(
-                      name,
-                      style: const TextStyle(
-                        fontSize: 17,
-                        fontWeight: FontWeight.w600,
-                      ),
-                    ),
-                    if (summary.isNotEmpty)
-                      Text(summary.join(' · '), style: detailStyle),
-                    if (configuration.notes.isNotEmpty)
-                      Text(
-                        '“${configuration.notes}”',
-                        style: detailStyle.copyWith(
-                          fontStyle: FontStyle.italic,
-                        ),
-                      ),
-                  ],
-                ),
-              ),
-              Text(
-                formatBrl(configuration.totalCents),
-                style: const TextStyle(
-                  fontSize: 16,
-                  fontWeight: FontWeight.w600,
-                ),
-              ),
-            ],
+          LineSummary(
+            name: name,
+            details: configuration.summary,
+            notes: configuration.notes,
+            totalCents: configuration.totalCents,
           ),
           Wrap(
             spacing: 8,
