@@ -5,6 +5,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:waiter_mobile/app/app.dart';
 import 'package:waiter_mobile/app/providers.dart';
+import 'package:waiter_mobile/core/clock.dart';
 import 'package:waiter_mobile/features/auth/data/mock_auth_repository.dart';
 import 'package:waiter_mobile/features/auth/domain/auth_repository.dart';
 import 'package:waiter_mobile/features/auth/domain/user_session.dart';
@@ -103,11 +104,9 @@ Future<void> _startApp(
           MockTableRepository(delay: Duration.zero),
         ),
         catalogRepositoryProvider.overrideWithValue(
-          MockCatalogRepository(
-            delay: loadDelay,
-            clock: () => DateTime(2026, 11, 9, 18),
-          ),
+          MockCatalogRepository(delay: loadDelay),
         ),
+        clockProvider.overrideWithValue(() => DateTime(2026, 11, 9, 18)),
         orderRepositoryProvider.overrideWithValue(
           orders ?? MockOrderRepository(store: store, delay: Duration.zero),
         ),

@@ -3,28 +3,19 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../app/auth_redirect.dart';
-import '../../../app/providers.dart';
 import '../../../app/theme.dart';
 import '../../../core/money.dart';
 import '../../../core/widgets/bottom_action_bar.dart';
 import '../../../core/widgets/load_error_view.dart';
 import '../../../core/widgets/search_field.dart';
 import '../../../core/widgets/sold_out_badge.dart';
-import '../../auth/presentation/session_controller.dart';
 import '../../order/domain/item_configuration.dart';
 import '../../order/presentation/item_screen.dart';
 import '../../order/presentation/order_draft_controller.dart';
 import '../domain/catalog.dart';
 import '../domain/catalog_search.dart';
+import 'catalog_providers.dart';
 import 'catalog_widgets.dart';
-
-final catalogProvider = FutureProvider.autoDispose<Catalog>((ref) {
-  final session = ref.watch(sessionProvider);
-  if (session == null) throw StateError('Sessão encerrada');
-  return ref
-      .watch(catalogRepositoryProvider)
-      .getCatalog(restaurantId: session.restaurantId);
-}, retry: (_, _) => null);
 
 class CatalogScreen extends ConsumerStatefulWidget {
   const CatalogScreen({required this.tableNumber, super.key});
@@ -102,7 +93,7 @@ class _CatalogScreenState extends ConsumerState<CatalogScreen> {
           loading: () => const Center(child: CircularProgressIndicator()),
           error: (_, _) => LoadErrorView(
             message: 'Não foi possível carregar o cardápio.',
-            onRetry: () => ref.invalidate(catalogProvider),
+            onRetry: () => ref.invalidate(catalogMenuProvider),
           ),
           data: (data) => _ProductList(
             sections: searchCatalog(data, _search.text),

@@ -8,7 +8,7 @@ import '../../../core/widgets/search_field.dart';
 import '../../../core/widgets/sold_out_badge.dart';
 import '../domain/catalog.dart';
 import '../domain/catalog_search.dart';
-import 'catalog_screen.dart';
+import 'catalog_providers.dart';
 import 'catalog_widgets.dart';
 
 /// Aba de consulta do cardápio completo, sem lançamento de itens.
@@ -22,7 +22,9 @@ class MenuConsultScreen extends ConsumerStatefulWidget {
 class _MenuConsultScreenState extends ConsumerState<MenuConsultScreen> {
   final _search = TextEditingController();
   String? _categoryId;
-  CatalogProduct? _expanded;
+
+  /// Guardado pelo id: o cardápio é recriado ao atualizar e a cada minuto.
+  String? _expandedId;
 
   @override
   void dispose() {
@@ -88,7 +90,7 @@ class _MenuConsultScreenState extends ConsumerState<MenuConsultScreen> {
         loading: () => const Center(child: CircularProgressIndicator()),
         error: (_, _) => LoadErrorView(
           message: 'Não foi possível carregar o cardápio.',
-          onRetry: () => ref.invalidate(catalogProvider),
+          onRetry: () => ref.invalidate(catalogMenuProvider),
         ),
         data: (data) => _buildList(data),
       ),
@@ -108,7 +110,7 @@ class _MenuConsultScreenState extends ConsumerState<MenuConsultScreen> {
     ];
 
     return RefreshIndicator(
-      onRefresh: () => ref.refresh(catalogProvider.future),
+      onRefresh: () => ref.refresh(catalogMenuProvider.future),
       child: rows.isEmpty
           ? ListView(
               padding: const EdgeInsets.all(40),
@@ -130,11 +132,11 @@ class _MenuConsultScreenState extends ConsumerState<MenuConsultScreen> {
                   padding: const EdgeInsets.only(top: 8),
                   child: _ProductCard(
                     product: product,
-                    expanded: identical(_expanded, product),
+                    expanded: _expandedId == product.id,
                     onToggle: () => setState(() {
-                      _expanded = identical(_expanded, product)
+                      _expandedId = _expandedId == product.id
                           ? null
-                          : product;
+                          : product.id;
                     }),
                   ),
                 ),

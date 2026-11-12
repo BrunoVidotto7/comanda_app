@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:waiter_mobile/app/app.dart';
 import 'package:waiter_mobile/app/providers.dart';
+import 'package:waiter_mobile/core/clock.dart';
 import 'package:waiter_mobile/features/auth/data/mock_auth_repository.dart';
 import 'package:waiter_mobile/features/catalog/data/mock_catalog_repository.dart';
 import 'package:waiter_mobile/features/checks/data/mock_check_repository.dart';
@@ -65,6 +66,7 @@ Future<void> _pumpApp(
   CheckRepository? checks,
   String username = 'garcom',
   Size size = const Size(390, 844),
+  DateTime Function()? clock,
 }) async {
   tester.view.physicalSize = size;
   tester.view.devicePixelRatio = 1;
@@ -81,10 +83,10 @@ Future<void> _pumpApp(
           MockTableRepository(delay: Duration.zero),
         ),
         catalogRepositoryProvider.overrideWithValue(
-          MockCatalogRepository(
-            delay: Duration.zero,
-            clock: () => DateTime(2026, 11, 9, 18),
-          ),
+          MockCatalogRepository(delay: Duration.zero),
+        ),
+        clockProvider.overrideWithValue(
+          clock ?? () => DateTime(2026, 11, 9, 18),
         ),
         orderRepositoryProvider.overrideWithValue(
           MockOrderRepository(store: store, delay: Duration.zero),
@@ -417,6 +419,39 @@ void main() {
       await tester.pumpAndSettle();
 
       expect(find.text('Queijo extra'), findsNothing);
+    });
+
+    testWidgets('esconde a seção quando o horário dela termina', (
+      tester,
+    ) async {
+      var now = DateTime(2026, 11, 9, 19, 59);
+      await _pumpApp(tester, username: 'garcom.praca', clock: () => now);
+      await _openTab(tester, 'Cardápio');
+      expect(find.text('Happy Hour'), findsWidgets);
+
+      now = DateTime(2026, 11, 9, 20);
+      await tester.pump(const Duration(minutes: 1));
+      await tester.pumpAndSettle();
+
+      expect(find.text('Happy Hour'), findsNothing);
+      expect(find.text('Drinks'), findsWidgets);
+    });
+
+    testWidgets('produto continua aberto quando o cardápio é refeito', (
+      tester,
+    ) async {
+      var now = DateTime(2026, 11, 9, 18);
+      await _pumpApp(tester, clock: () => now);
+      await _openTab(tester, 'Cardápio');
+      await tester.tap(find.text('Hambúrguer Clássico'));
+      await tester.pumpAndSettle();
+      expect(find.text('Queijo extra'), findsOneWidget);
+
+      now = DateTime(2026, 11, 9, 18, 1);
+      await tester.pump(const Duration(minutes: 1));
+      await tester.pumpAndSettle();
+
+      expect(find.text('Queijo extra'), findsOneWidget);
     });
   });
 

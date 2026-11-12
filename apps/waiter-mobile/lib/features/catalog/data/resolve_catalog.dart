@@ -2,6 +2,7 @@ import 'dart:math' as math;
 
 import '../../../core/money.dart';
 import '../domain/catalog.dart';
+import '../domain/catalog_repository.dart';
 import 'pos_menu_dto.dart';
 
 const _productTypes = {'ITEM', 'SIZED_ITEM', 'COMBO_MEAL'};
@@ -24,6 +25,17 @@ typedef _Linked = ({PosEntity entity, Set<String> path});
 /// Mantém as mesmas regras de `resolveMenu`, do menu web.
 Catalog resolveCatalog(PosMenuDto menu, {required DateTime now}) =>
     _Resolver(menu, now).resolve();
+
+/// Cardápio no formato do contrato, resolvido sob demanda. Usa o relógio do
+/// aparelho, que está no restaurante, para os horários.
+class PosCatalogMenu implements CatalogMenu {
+  const PosCatalogMenu(this._menu);
+
+  final PosMenuDto _menu;
+
+  @override
+  Catalog resolveAt(DateTime now) => resolveCatalog(_menu, now: now);
+}
 
 class _Resolver {
   _Resolver(PosMenuDto menu, this._now)

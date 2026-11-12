@@ -1,11 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:go_router/go_router.dart';
 import 'package:waiter_mobile/app/app.dart';
 import 'package:waiter_mobile/app/providers.dart';
+import 'package:waiter_mobile/core/clock.dart';
 import 'package:waiter_mobile/features/auth/data/mock_auth_repository.dart';
 import 'package:waiter_mobile/features/catalog/data/mock_catalog_repository.dart';
-import 'package:waiter_mobile/features/catalog/domain/catalog.dart';
 import 'package:waiter_mobile/features/catalog/domain/catalog_repository.dart';
 import 'package:waiter_mobile/features/checks/data/mock_check_repository.dart';
 import 'package:waiter_mobile/features/checks/data/mock_check_store.dart';
@@ -21,9 +22,9 @@ class _FlakyCatalogRepository implements CatalogRepository {
   bool shouldFail = true;
 
   @override
-  Future<Catalog> getCatalog({required String restaurantId}) => shouldFail
+  Future<CatalogMenu> getMenu({required String restaurantId}) => shouldFail
       ? Future.error(Exception('sem conexão'))
-      : _real.getCatalog(restaurantId: restaurantId);
+      : _real.getMenu(restaurantId: restaurantId);
 }
 
 class _FlakyOrderRepository implements OrderRepository {
@@ -39,10 +40,7 @@ class _FlakyOrderRepository implements OrderRepository {
       : Future.value(const SubmittedOrder(number: '9000'));
 }
 
-final _catalogRepository = MockCatalogRepository(
-  delay: Duration.zero,
-  clock: () => DateTime(2026, 11, 9, 18),
-);
+final _catalogRepository = MockCatalogRepository(delay: Duration.zero);
 
 Future<void> _pumpApp(
   WidgetTester tester, {
@@ -67,6 +65,7 @@ Future<void> _pumpApp(
         catalogRepositoryProvider.overrideWithValue(
           catalog ?? _catalogRepository,
         ),
+        clockProvider.overrideWithValue(() => DateTime(2026, 11, 9, 18)),
         orderRepositoryProvider.overrideWithValue(
           orders ?? MockOrderRepository(store: store, delay: Duration.zero),
         ),
@@ -487,6 +486,32 @@ void main() {
       await _openTable(tester, '12');
 
       expect(find.text('Adicionar itens'), findsOneWidget);
+    });
+  });
+
+  group('rotas sem dados de navegação', () {
+    void goTo(WidgetTester tester, String location) =>
+        GoRouter.of(tester.element(find.byType(Scaffold).first)).go(location);
+
+    testWidgets('produto sem item volta ao cardápio da mesa', (tester) async {
+      await _pumpApp(tester);
+
+      goTo(tester, '/mesa/12/itens/produto');
+      await tester.pumpAndSettle();
+
+      expect(tester.takeException(), isNull);
+      expect(find.text('Mesa 12 · Adicionar itens'), findsOneWidget);
+    });
+
+    testWidgets('confirmação sem pedido volta à mesa', (tester) async {
+      await _pumpApp(tester);
+
+      goTo(tester, '/mesa/12/enviado');
+      await tester.pumpAndSettle();
+
+      expect(tester.takeException(), isNull);
+      expect(find.text('Pedido enviado para a cozinha!'), findsNothing);
+      expect(find.text('Mesa 12'), findsOneWidget);
     });
   });
 

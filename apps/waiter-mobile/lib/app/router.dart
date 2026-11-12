@@ -21,6 +21,8 @@ final routerProvider = Provider<GoRouter>((ref) {
   final sessionChanges = ValueNotifier<int>(0);
   ref.listen(sessionProvider, (_, _) => sessionChanges.value++);
 
+  // As telas de produto e de confirmação dependem de `extra`. Sem ele, como
+  // num link direto, a navegação volta à tela anterior do fluxo.
   final router = GoRouter(
     navigatorKey: rootNavigatorKey,
     initialLocation: AppRoutes.table,
@@ -59,6 +61,12 @@ final routerProvider = Provider<GoRouter>((ref) {
                           GoRoute(
                             path: 'produto',
                             parentNavigatorKey: rootNavigatorKey,
+                            redirect: (context, state) =>
+                                state.extra is ItemEditorRequest
+                                ? null
+                                : AppRoutes.tableItems(
+                                    state.pathParameters['numero']!,
+                                  ),
                             builder: (context, state) => ItemScreen(
                               tableNumber: state.pathParameters['numero']!,
                               request: state.extra! as ItemEditorRequest,
@@ -83,6 +91,12 @@ final routerProvider = Provider<GoRouter>((ref) {
                       GoRoute(
                         path: 'enviado',
                         parentNavigatorKey: rootNavigatorKey,
+                        redirect: (context, state) =>
+                            state.extra is OrderSentSummary
+                            ? null
+                            : AppRoutes.tableDetail(
+                                state.pathParameters['numero']!,
+                              ),
                         builder: (context, state) => OrderSentScreen(
                           tableNumber: state.pathParameters['numero']!,
                           summary: state.extra! as OrderSentSummary,
