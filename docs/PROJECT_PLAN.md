@@ -1,63 +1,63 @@
-# Plano de desenvolvimento
+# Development plan
 
-Cada etapa termina com validação, atualização do `PROJECT_LOG.md` e aprovação antes da próxima.
+Each phase ends with validation, an update to `PROJECT_LOG.md` and approval before the next one.
 
-| Fase | Entrega | Validação | Situação |
+| Phase | Deliverable | Validation | Status |
 |:--|:--|:--|:--|
-| 1. Análise | Relatório e planejamento | Aprovação | Concluída |
-| 2. Estrutura | Git, monorepo, projetos iniciais, documentação | Lint, build, análise, testes, execução | Concluída |
-| 3A. Base web | Fixtures por restaurante, resolvedor, repositório, tema | Testes do grafo com o exemplo 5.20 | Concluída |
-| 3B. Menu | Apresentação, identificação, destaques, listagem, três modos | Navegador em largura mobile | Concluída |
-| 3C. Consulta | Busca, detalhe, adicionais, estados, refinamento | Fluxos e responsividade | Concluída |
-| 4A. Base app | Navegação, tema, login, tela principal, mesa | Testes de widget e execução no Android | Concluída |
-| 4B. Pedido | Catálogo, item, revisão, envio e confirmação simulados | Testes de regras e fluxo completo | Concluída |
-| 4C. Gestão | Mesas, comandas, cardápio, fechamento, perfis | Fluxo do pedido ao fechamento | Concluída |
-| 5. Refinamento | Testes de fluxo, erros, usabilidade, consistência dos mocks | Lista de verificação por tela | Concluída |
-| 6. Integração | Mapeamento para contratos confirmados | Somente com contratos definidos | Bloqueada pela API |
+| 1. Analysis | Report and planning | Approval | Done |
+| 2. Structure | Git, monorepo, initial projects, documentation | Lint, build, analysis, tests, run | Done |
+| 3A. Web base | Per-restaurant fixtures, resolver, repository, theme | Graph tests with example 5.20 | Done |
+| 3B. Menu | Presentation, identification, highlights, listing, three modes | Browser at mobile width | Done |
+| 3C. Browsing | Search, detail, add-ons, states, refinement | Flows and responsiveness | Done |
+| 4A. App base | Navigation, theme, login, home screen, table | Widget tests and Android run | Done |
+| 4B. Ordering | Simulated catalog, item, review, submission and confirmation | Rule tests and full flow | Done |
+| 4C. Management | Tables, checks, menu, closing, roles | Flow from order to closing | Done |
+| 5. Refinement | Flow tests, errors, usability, mock consistency | Per-screen checklist | Done |
+| 6. Integration | Mapping to confirmed contracts | Only with defined contracts | Blocked by the API |
 
-## Dependências
+## Dependencies
 
-- O fixture e o resolvedor do grafo vêm antes de qualquer tela de cardápio.
-- Na web, a listagem precede os três modos, e estes precedem a busca integrada e o detalhe.
-- No app, a ordem é login, mesa, catálogo, item, rascunho do pedido, revisão, envio e confirmação.
-- Comanda, mesas abertas e fechamento dependem de o mock de envio alimentar as comandas.
-- A Fase 6 depende da definição da API das aplicações.
+- The fixture and the graph resolver come before any menu screen.
+- On the web, the listing comes before the three modes, which come before integrated search and the detail page.
+- In the app, the order is login, table, catalog, item, order draft, review, submission and confirmation.
+- Check, open tables and closing depend on the submission mock feeding the checks.
+- Phase 6 depends on the definition of the applications' API.
 
-## Escopo da V1
+## V1 scope
 
-**Inclui:** tudo o que está na especificação, com combos e tamanhos no app, e fechamento de comanda disponível no app e no caixa.
+**Includes:** everything in the specification, with combos and sizes in the app, and closing the check available in the app and at the cashier.
 
-**Não inclui:** carrinho do cliente, swap sell, divisão de conta, formas de pagamento, descontos, taxas e cancelamentos.
+**Does not include:** customer cart, swap sell, bill splitting, payment methods, discounts, fees and cancellations.
 
-## Riscos e dependências externas
+## Risks and external dependencies
 
-| Risco | Efeito | Tratamento |
+| Risk | Effect | Mitigation |
 |:--|:--|:--|
-| API das aplicações indefinida | Bloqueia a Fase 6 | Repositórios abstratos; equipe de backend ainda não respondeu |
-| Lacunas de mesa e comanda nos Models | Tipos provisórios podem mudar | Isolados e listados em `BACKEND_INTEGRATION.md` |
-| Identificação do restaurante indefinida | Rotas e sessão podem mudar | Identificador tratado como texto opaco |
-| iOS sem Mac disponível | Sem validação em iOS | Validar no Android; testar em iOS quando houver Mac |
-| Licenças do Android não aceitas | Pode afetar builds futuros | Executar `flutter doctor --android-licenses` |
+| Applications' API undefined | Blocks Phase 6 | Abstract repositories; the backend team has not answered yet |
+| Table and check gaps in the Models | Provisional types may change | Isolated and listed in `BACKEND_INTEGRATION.md` |
+| Restaurant identification undefined | Routes and session may change | Identifier treated as opaque text |
+| No Mac available for iOS | No iOS validation | Validate on Android; test on iOS when a Mac is available |
+| Android licenses not accepted | May affect future builds | Run `flutter doctor --android-licenses` |
 
-## Referência visual do menu (leadsfood, analisada em 2026-11-08)
+## Menu visual reference (leadsfood, analyzed on 2026-11-08)
 
-Padrões a adotar na Fase 3:
+Patterns to adopt in Phase 3:
 
-- **Apresentação:** foto de capa, logo circular, status de funcionamento, nome, descrição curta e botão para abrir o cardápio.
-- **Cabeçalho:** voltar, busca e seletor de modo com três ícones.
-- **Destaques:** círculos com a foto da categoria e anel colorido na categoria ativa. Ao rolar, viram uma barra fixa de chips.
-- **Grade:** três colunas de fotos, quase sem espaçamento, com o nome da categoria acima do grupo.
-- **Feed:** foto grande, nome, descrição cortada com "mais".
-- **Lista:** foto à esquerda, nome e descrição à direita.
-- **Busca:** o campo substitui o cabeçalho, mantém o modo atual, mostra só as categorias com resultado e informa a quantidade, como "12 itens para ...". Ignora acentos.
-- **Detalhe:** foto no topo até a borda, categoria, nome e descrição.
+- **Presentation:** cover photo, round logo, opening status, name, short description and a button to open the menu.
+- **Header:** back, search and a mode selector with three icons.
+- **Highlights:** circles with the category photo and a colored ring on the active category. On scroll, they become a sticky bar of chips.
+- **Grid:** three columns of photos, with almost no spacing, and the category name above each group.
+- **Feed:** large photo, name, description truncated with "mais" ("more").
+- **List:** photo on the left, name and description on the right.
+- **Search:** the field replaces the header, keeps the current mode, shows only categories with results and reports the count, such as "12 itens para ..." ("12 items for ..."). It ignores accents.
+- **Detail:** edge-to-edge photo at the top, category, name and description.
 
-Diferenças em relação à referência, por exigência da especificação:
+Differences from the reference, required by the specification:
 
-- Preços e adicionais aparecem nas telas do cardápio; a referência analisada não os mostra.
-- A busca considera nome do prato e nome da categoria; a referência também encontra termos da descrição.
-- A apresentação tem só o botão de início; os demais links da referência, como delivery e e-commerce, estão fora do escopo.
+- Prices and add-ons appear on the menu screens; the analyzed reference does not show them.
+- Search matches the dish name and the category name; the reference also matches words in the description.
+- The presentation page only has the start button; the reference's other links, such as delivery and e-commerce, are out of scope.
 
-## Materiais pendentes
+## Pending materials
 
-- Documento com os códigos D1, P3, P4, P5 e Q9, citados nas notas do protótipo. O responsável ainda não o tem; as lacunas conhecidas estão em `BACKEND_INTEGRATION.md`.
+- Document with the codes D1, P3, P4, P5 and Q9, cited in the prototype notes. The project owner does not have it yet; the known gaps are in `BACKEND_INTEGRATION.md`.

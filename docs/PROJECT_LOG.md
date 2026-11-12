@@ -1,353 +1,353 @@
-# Registro do desenvolvimento
+# Development log
 
-## 2026-11-08 — Fase 1: análise e planejamento
+## 2026-11-08 — Phase 1: analysis and planning
 
-**Etapa:** análise do protótipo (13 telas), do `MODELS.md` e do ambiente. Sem arquivos criados.
+**Stage:** analysis of the prototype (13 screens), of `MODELS.md` and of the environment. No files created.
 
-**Conclusões:**
-- O `MODELS.md` é o contrato entre plataforma e POS, não a API das aplicações.
-- Faltam nos Models usuário, mesa, status de preparo, dados visuais do restaurante e outros itens listados em `BACKEND_INTEGRATION.md`.
+**Conclusions:**
+- `MODELS.md` is the contract between the platform and the POS, not the applications' API.
+- The Models lack user, table, preparation status, restaurant visual data and other items listed in `BACKEND_INTEGRATION.md`.
 
-**Problemas encontrados:** a página de referência leadsfood veio vazia na leitura automática. As notas do protótipo citam códigos de um documento não recebido.
+**Problems found:** the leadsfood reference page came back empty when read automatically. The prototype notes cite codes from a document that was not received.
 
-**Decisões do responsável:** fechamento no app e no caixa; comanda em lista única; `DINEIN` para pedidos à mesa; `included` ignorado; vários restaurantes; somente o estado "comanda aberta"; combos e tamanhos na V1; fotos provisórias em `Downloads\photos`.
+**Project owner's decisions:** closing in the app and at the cashier; check as a single list; `DINEIN` for table orders; `included` ignored; multiple restaurants; only the "check open" state; combos and sizes in V1; placeholder photos in `Downloads\photos`.
 
-**Pendências:** definição da API das aplicações (sem resposta); prints da referência leadsfood; documento dos códigos D1, P3, P4, P5 e Q9.
+**Pending:** definition of the applications' API (no answer); screenshots of the leadsfood reference; document with the codes D1, P3, P4, P5 and Q9.
 
-## 2026-11-08 — Fase 2: estrutura inicial do monorepo
+## 2026-11-08 — Phase 2: initial monorepo structure
 
-**Etapa:** criação do repositório, das duas aplicações e da documentação. Sem funcionalidades de negócio.
+**Stage:** creation of the repository, the two applications and the documentation. No business features.
 
-**Arquivos criados:**
+**Files created:**
 - `README.md`, `.gitignore`, `contracts/MODELS.md`
 - `docs/ARCHITECTURE.md`, `docs/PROJECT_PLAN.md`, `docs/PROJECT_LOG.md`, `docs/BACKEND_INTEGRATION.md`, `docs/decisions/README.md`
-- `apps/menu-web/` (`create-next-app` 16.4.5, modelo vazio)
-- `apps/waiter-mobile/` (`flutter create`, Android e iOS)
+- `apps/menu-web/` (`create-next-app` 16.4.5, empty template)
+- `apps/waiter-mobile/` (`flutter create`, Android and iOS)
 
-**Arquivos modificados em relação ao gerado:** `layout.tsx` e `page.tsx` da web, `lib/main.dart` e `test/widget_test.dart` do Flutter, e os READMEs das aplicações, para retirar o conteúdo de exemplo.
+**Files changed from the generated ones:** the web's `layout.tsx` and `page.tsx`, Flutter's `lib/main.dart` and `test/widget_test.dart`, and the application READMEs, to remove the sample content.
 
-**Funcionalidades implementadas:** nenhuma, por definição da fase. As aplicações exibem uma tela provisória.
+**Features implemented:** none, by definition of the phase. The applications show a placeholder screen.
 
-**Decisões técnicas:** ver `docs/decisions/README.md`. A exigência de vários restaurantes foi incorporada à arquitetura.
+**Technical decisions:** see `docs/decisions/README.md`. The multiple-restaurant requirement was built into the architecture.
 
-**Validação executada:**
+**Validation performed:**
 
-| Comando | Resultado |
+| Command | Result |
 |:--|:--|
-| `npm run lint` | Sem erros |
-| `npx tsc --noEmit` | Sem erros |
-| `npm run build` | Sucesso |
-| `next start` e requisição a `/` | HTTP 200, conteúdo e `lang="pt-BR"` conferidos |
-| `npm audit --omit=dev` | 0 vulnerabilidades em produção |
-| `flutter analyze` | Sem problemas |
-| `flutter test` | 1 teste aprovado |
-| `flutter run` no emulador Android (API 37) | APK gerado e instalado; após abertura limpa, a captura de tela mostra a tela "Comanda" |
+| `npm run lint` | No errors |
+| `npx tsc --noEmit` | No errors |
+| `npm run build` | Success |
+| `next start` and a request to `/` | HTTP 200, content and `lang="pt-BR"` checked |
+| `npm audit --omit=dev` | 0 production vulnerabilities |
+| `flutter analyze` | No issues |
+| `flutter test` | 1 test passed |
+| `flutter run` on the Android emulator (API 37) | APK built and installed; after a clean launch, the screenshot shows the "Comanda" screen |
 
-**Problemas encontrados:**
-- `npm install` relatou 8 vulnerabilidades moderadas, todas em dependências de desenvolvimento; `npm audit --omit=dev` retornou 0. Nada foi alterado.
-- `eslint@9` aparece como descontinuado, por ser a versão que acompanha o `eslint-config-next` 16.4.5.
-- O `next build` avisa sobre um `package-lock.json` na pasta `02_Projects`, fora deste repositório. O arquivo é ignorado e não afeta o build.
+**Problems found:**
+- `npm install` reported 8 moderate vulnerabilities, all in development dependencies; `npm audit --omit=dev` returned 0. Nothing was changed.
+- `eslint@9` shows as deprecated, since it is the version that ships with `eslint-config-next` 16.4.5.
+- `next build` warns about a `package-lock.json` in the `02_Projects` folder, outside this repository. The file is ignored and does not affect the build.
 
-- No emulador, com outro app Flutter (`com.bjjtrack.bjj_class_track`) aberto, as capturas mostraram a imagem desse app, embora o Android indicasse o Comanda em foco e a árvore de acessibilidade contivesse "Comanda". O APK não contém textos do outro app. Depois de parar o outro app, sem apagar dados, a captura ficou correta. A causa exata não foi identificada; em validações visuais futuras, convém fechar outros apps no emulador.
+- On the emulator, with another Flutter app (`com.bjjtrack.bjj_class_track`) open, the screenshots showed that app's image, even though Android reported Comanda in focus and the accessibility tree contained "Comanda". The APK contains no text from the other app. After stopping the other app, without clearing data, the screenshot was correct. The exact cause was not identified; in future visual checks, other apps should be closed on the emulator.
 
-**Não validado:** build e execução em iOS, que exigem um Mac.
+**Not validated:** iOS build and run, which require a Mac.
 
-**Pendências:**
-- Aceitar as licenças do Android (`flutter doctor --android-licenses`). O build de depuração funcionou mesmo assim.
-- `flutter doctor` aponta dois binários `adb` (SDK e Chocolatey), o que pode causar conflitos.
-- Nenhum commit foi feito.
+**Pending:**
+- Accept the Android licenses (`flutter doctor --android-licenses`). The debug build worked anyway.
+- `flutter doctor` reports two `adb` binaries (SDK and Chocolatey), which may cause conflicts.
+- No commit was made.
 
-## 2026-11-08 — Análise da referência visual do menu
+## 2026-11-08 — Analysis of the menu visual reference
 
-**Etapa:** análise da página leadsfood, com autorização do responsável, em uma instância separada do Chrome sem interface. Telas vistas: entrada, grade, feed, lista, busca e detalhe de um produto.
+**Stage:** analysis of the leadsfood page, with the project owner's permission, in a separate headless Chrome instance. Screens viewed: entry, grid, feed, list, search and the detail of one product.
 
-**Arquivos modificados:** `docs/PROJECT_PLAN.md`, `docs/PROJECT_LOG.md`.
+**Files changed:** `docs/PROJECT_PLAN.md`, `docs/PROJECT_LOG.md`.
 
-**Funcionalidades implementadas:** nenhuma.
+**Features implemented:** none.
 
-**Decisões técnicas:** padrões e diferenças registrados em `PROJECT_PLAN.md`.
+**Technical decisions:** patterns and differences recorded in `PROJECT_PLAN.md`.
 
-**Problemas encontrados:** a extensão Claude in Chrome não estava disponível na sessão; a instância separada resolveu.
+**Problems found:** the Claude in Chrome extension was not available in the session; the separate instance solved it.
 
-**Não verificado:** a referência em produtos com adicionais, pois só um produto foi aberto.
+**Not verified:** the reference for products with add-ons, since only one product was opened.
 
-**Pendências:** o responsável ainda não tem o documento com os códigos D1, P3, P4, P5 e Q9.
+**Pending:** the project owner still does not have the document with the codes D1, P3, P4, P5 and Q9.
 
-## 2026-11-08 — Fase 3A: base do menu web
+## 2026-11-08 — Phase 3A: web menu base
 
-**Etapa:** dados mock, conversão do cardápio, repositório e tema. Sem telas novas.
+**Stage:** mock data, menu conversion, repository and theme. No new screens.
 
-**Arquivos criados:**
+**Files created:**
 - `contracts/fixtures/restaurants/{chill-burger,bar-da-praca}/{menu,profile}.json`, `contracts/fixtures/images/*`
 - `scripts/sync-fixtures.mjs`
-- `apps/menu-web/src/data/`: `contracts.ts`, `menu-repository.ts`, `index.ts`, `mock/` e cópias sincronizadas
-- `apps/menu-web/src/features/menu/domain/`: `menu.ts`, `dietary-tags.ts`, `resolve-menu.ts` e testes
+- `apps/menu-web/src/data/`: `contracts.ts`, `menu-repository.ts`, `index.ts`, `mock/` and synchronized copies
+- `apps/menu-web/src/features/menu/domain/`: `menu.ts`, `dietary-tags.ts`, `resolve-menu.ts` and tests
 - `apps/menu-web/src/styles/tokens.css`, `apps/menu-web/public/mock/*`
 
-**Arquivos modificados:** `layout.tsx` (fonte, tokens e tema), `package.json` (`test` e `"type": "module"`), `tsconfig.json` (`allowImportingTsExtensions`) e a documentação.
+**Files changed:** `layout.tsx` (font, tokens and theme), `package.json` (`test` and `"type": "module"`), `tsconfig.json` (`allowImportingTsExtensions`) and the documentation.
 
-**Funcionalidades implementadas:** conversão do grafo do contrato (categorias, subcategorias, horários, tamanhos, combos, grupos aninhados, indisponibilidade, proteção contra laços), classificação de alergênicos, repositório mock isolado por restaurante, com latência e falha simuladas, e tokens dos dois temas.
+**Features implemented:** conversion of the contract graph (categories, subcategories, hours, sizes, combos, nested groups, unavailability, loop protection), allergen classification, a mock repository isolated per restaurant, with simulated latency and failure, and tokens for both themes.
 
-**Decisões técnicas:** 008 a 010 em `docs/decisions/README.md`. O restaurante mock se chama Chill Burger para combinar com o letreiro da foto fornecida.
+**Technical decisions:** 008 to 010 in `docs/decisions/README.md`. The mock restaurant is called Chill Burger to match the sign in the provided photo.
 
-**Validação executada:**
+**Validation performed:**
 
-| Comando | Resultado |
+| Command | Result |
 |:--|:--|
-| `npm test` | 50 testes aprovados, incluindo o exemplo 5.20 lido do `MODELS.md` e o checklist da seção 10 nos mocks |
-| `npm run lint` | Sem erros |
-| `npx tsc --noEmit` | Sem erros |
-| `npm run build` | Sucesso |
-| Rota temporária com repositório, resolvedor e temas | HTTP 200; dados dos dois restaurantes e temas claro e escuro conferidos por captura; rota removida |
+| `npm test` | 50 tests passed, including example 5.20 read from `MODELS.md` and the section 10 checklist on the mocks |
+| `npm run lint` | No errors |
+| `npx tsc --noEmit` | No errors |
+| `npm run build` | Success |
+| Temporary route with repository, resolver and themes | HTTP 200; data from both restaurants and the light and dark themes checked by screenshot; route removed |
 
-**Problemas encontrados:**
-- O Node avisava sobre o tipo de módulo nos testes. Resolvido com `"type": "module"`.
-- O primeiro recorte do logo cortaria as letras no círculo. Recorte refeito.
-- O `tsc` falhou uma vez por tipos gerados para a rota temporária. Passou depois do build seguinte.
+**Problems found:**
+- Node warned about the module type in the tests. Solved with `"type": "module"`.
+- The first crop of the logo would cut the letters inside the circle. The crop was redone.
+- `tsc` failed once because of types generated for the temporary route. It passed after the next build.
 
-**Pendências:**
-- A foto `refrigerante.jpg` mostra uma marca real; substituir antes de qualquer uso público.
+**Pending:**
+- The `refrigerante.jpg` photo shows a real brand; replace it before any public use.
 
-**Commit:** Fases 1, 2 e 3A registradas no commit inicial `cab9148`, a pedido do responsável.
+**Commit:** Phases 1, 2 and 3A recorded in the initial commit `cab9148`, at the project owner's request.
 
-## 2026-11-08 — Fase 3B: telas principais do menu
+## 2026-11-08 — Phase 3B: main menu screens
 
-**Etapa:** apresentação, identificação do restaurante, destaques, listagem e três modos.
+**Stage:** presentation, restaurant identification, highlights, listing and three modes.
 
-**Arquivos criados:**
+**Files created:**
 - `apps/menu-web/src/app/[restaurante]/page.tsx`, `apps/menu-web/src/app/[restaurante]/menu/page.tsx`, `apps/menu-web/src/app/icon.svg`
-- `apps/menu-web/src/features/menu/components/`: `PresentationScreen`, `MenuBrowser`, `CategoryNavigation`, `ViewModeTabs`, `ProductViews`, `RestaurantAvatar`, `ThemeToggle`, `icons` e estilos
-- `apps/menu-web/src/features/menu/domain/`: `browse.ts`, `restaurant.ts`, `time-window.ts` e testes
+- `apps/menu-web/src/features/menu/components/`: `PresentationScreen`, `MenuBrowser`, `CategoryNavigation`, `ViewModeTabs`, `ProductViews`, `RestaurantAvatar`, `ThemeToggle`, `icons` and styles
+- `apps/menu-web/src/features/menu/domain/`: `browse.ts`, `restaurant.ts`, `time-window.ts` and tests
 
-**Arquivos modificados:** `resolve-menu.ts` (regra de horário reaproveitada), `menu-repository.ts` e perfis mock (`timeZone`), `layout.tsx` (tema salvo), `page.tsx` da raiz, `tokens.css` e a documentação.
+**Files changed:** `resolve-menu.ts` (hours rule reused), `menu-repository.ts` and mock profiles (`timeZone`), `layout.tsx` (saved theme), the root `page.tsx`, `tokens.css` and the documentation.
 
-**Funcionalidades implementadas:** tela de apresentação com status de funcionamento; cabeçalho no estilo de perfil; destaques por categoria com opção "Todos"; barra fixa de categorias ao rolar; modos grade, um por vez e lista; item esgotado identificado; imagem provisória para produto sem foto; tema claro e escuro salvo no navegador; categoria e modo preservados na URL.
+**Features implemented:** presentation screen with opening status; profile-style header; category highlights with an "All" option; sticky category bar on scroll; grid, one-at-a-time and list modes; sold-out items marked; placeholder image for products without a photo; light and dark theme saved in the browser; category and mode kept in the URL.
 
-**Decisões técnicas:** 011 a 013 em `docs/decisions/README.md`.
+**Technical decisions:** 011 to 013 in `docs/decisions/README.md`.
 
-**Validação executada:**
+**Validation performed:**
 
-| Verificação | Resultado |
+| Check | Result |
 |:--|:--|
-| `npm test` | 73 testes aprovados |
-| `npm run lint`, `npx tsc --noEmit`, `npm run build` | Sem erros |
-| Roteiro no Chrome sem interface, em servidor de produção | Trocas de modo e categoria, recarga da página, tema, parâmetros inválidos e os dois restaurantes conferidos; nenhum erro no console |
-| Largura de 320, 390 e 1280 px | Sem rolagem horizontal |
-| Restaurante inexistente | HTTP 404 |
+| `npm test` | 73 tests passed |
+| `npm run lint`, `npx tsc --noEmit`, `npm run build` | No errors |
+| Script in headless Chrome, against the production server | Mode and category switches, page reload, theme, invalid parameters and both restaurants checked; no console errors |
+| Widths of 320, 390 and 1280 px | No horizontal scrolling |
+| Nonexistent restaurant | HTTP 404 |
 
-**Problemas encontrados e soluções:**
-- O nome "Hambúrgueres" era cortado no destaque. O destaque ficou mais largo.
-- O navegador acusava falta de favicon. Foi criado `icon.svg`.
+**Problems found and solutions:**
+- The name "Hambúrgueres" was cut off in the highlight. The highlight was made wider.
+- The browser reported a missing favicon. `icon.svg` was created.
 
-**Não validado:** navegador Safari e aparelho físico. A validação usou o Chrome em largura de celular.
+**Not validated:** Safari and a physical device. Validation used Chrome at phone width.
 
-**Pendências para a Fase 3C:** busca, detalhe do produto, adicionais, estados de carregamento e erro, e página 404 em português. Por enquanto, tocar em um produto não abre nada.
+**Pending for Phase 3C:** search, product detail, add-ons, loading and error states, and a 404 page in Portuguese. For now, tapping a product opens nothing.
 
-**Commit:** registrada na branch `feature/menu-telas-principais`, integrada a `develop`, seguindo o fluxo definido na decisão 014.
+**Commit:** recorded on the `feature/menu-telas-principais` branch, merged into `develop`, following the flow defined in decision 014.
 
-## 2026-11-08 — Fase 3C: busca, detalhe e estados
+## 2026-11-08 — Phase 3C: search, detail and states
 
-**Etapa:** conclusão da aplicação do cliente.
+**Stage:** completion of the customer application.
 
-**Arquivos criados:**
-- `apps/menu-web/src/app/[restaurante]/menu/[produto]/`: `page.tsx` e `loading.tsx`
+**Files created:**
+- `apps/menu-web/src/app/[restaurante]/menu/[produto]/`: `page.tsx` and `loading.tsx`
 - `apps/menu-web/src/app/[restaurante]/`: `loading.tsx`, `error.tsx`, `menu/loading.tsx`
 - `apps/menu-web/src/app/not-found.tsx`
-- `apps/menu-web/src/features/menu/`: `load-menu.ts`, `domain/search.ts`, `domain/product-detail.ts` e testes
-- `apps/menu-web/src/features/menu/components/`: `SearchBox`, `ProductDetail`, `ImageCarousel`, `BackLink`, `Skeletons` e estilos
+- `apps/menu-web/src/features/menu/`: `load-menu.ts`, `domain/search.ts`, `domain/product-detail.ts` and tests
+- `apps/menu-web/src/features/menu/components/`: `SearchBox`, `ProductDetail`, `ImageCarousel`, `BackLink`, `Skeletons` and styles
 
-**Arquivos modificados:** `MenuBrowser`, `ProductViews`, `menu.ts`, `resolve-menu.ts`, `icons.tsx`, `menu.module.css`, a página do menu e a documentação.
+**Files changed:** `MenuBrowser`, `ProductViews`, `menu.ts`, `resolve-menu.ts`, `icons.tsx`, `menu.module.css`, the menu page and the documentation.
 
-**Funcionalidades implementadas:** busca por prato e categoria, sem diferenciar acentos, preservada na URL e entre os modos; contagem de resultados e estado sem resultados; detalhe do produto com carrossel, preço, descrição, calorias, alergênicos, restrição de idade, ingredientes removíveis, tamanhos, combos, adicionais com valor individual, adicionais indisponíveis visíveis e sem seleção, e grupos aninhados; telas de carregamento, erro com nova tentativa e página não encontrada em português.
+**Features implemented:** search by dish and category, accent-insensitive, kept in the URL and across modes; result count and an empty state; product detail with a carousel, price, description, calories, allergens, age restriction, removable ingredients, sizes, combos, add-ons with individual prices, unavailable add-ons visible but not selectable, and nested groups; loading screens, an error screen with retry and a not-found page in Portuguese.
 
-**Decisões técnicas:** 015 e 016 em `docs/decisions/README.md`.
+**Technical decisions:** 015 and 016 in `docs/decisions/README.md`.
 
-**Validação executada:**
+**Validation performed:**
 
-| Verificação | Resultado |
+| Check | Result |
 |:--|:--|
-| `npm test` | 97 testes aprovados |
-| `npm run lint`, `npx tsc --noEmit`, `npm run build` | Sem erros |
-| `npm audit --omit=dev` | 0 vulnerabilidades em produção |
-| Busca no Chrome sem interface, em servidor de produção | Nome, categoria, sem acento, sem resultado, limpar, troca de modo e restauração pela URL conferidos |
-| Detalhe | Item com adicionais, tamanhos, combo, esgotado e sem foto conferidos |
-| Retorno do detalhe | Filtros e posição de rolagem preservados (520 px antes e depois) |
-| Largura de 320 e 1280 px, no detalhe e na busca | Sem rolagem horizontal |
-| Carregamento com `MOCK_DELAY_MS=3000` | Esqueleto exibido e substituído pelo conteúdo |
-| Falha com `MOCK_FAIL=1` | Tela de erro exibida; o console mostra apenas o erro da falha simulada |
+| `npm test` | 97 tests passed |
+| `npm run lint`, `npx tsc --noEmit`, `npm run build` | No errors |
+| `npm audit --omit=dev` | 0 production vulnerabilities |
+| Search in headless Chrome, against the production server | Name, category, without accents, no results, clear, mode switch and restore from the URL checked |
+| Detail | Item with add-ons, sizes, combo, sold out and without a photo checked |
+| Back from the detail | Filters and scroll position kept (520 px before and after) |
+| Widths of 320 and 1280 px, on the detail and on search | No horizontal scrolling |
+| Loading with `MOCK_DELAY_MS=3000` | Skeleton shown and replaced by the content |
+| Failure with `MOCK_FAIL=1` | Error screen shown; the console only shows the simulated failure |
 
-**Não validado:** recuperação após nova tentativa bem-sucedida, pois a falha simulada é permanente; Safari e aparelho físico; imagens de domínios reais.
+**Not validated:** recovery after a successful retry, since the simulated failure is permanent; Safari and a physical device; images from real domains.
 
-**Pendências:** nenhuma funcionalidade pendente na aplicação do cliente nesta etapa. Pontos de contrato seguem em `BACKEND_INTEGRATION.md`.
+**Pending:** no pending features in the customer application at this stage. Contract points remain in `BACKEND_INTEGRATION.md`.
 
-**Commit:** registrada na branch `feature/menu-busca-detalhe`, integrada a `develop`, seguindo o fluxo definido na decisão 014.
+**Commit:** recorded on the `feature/menu-busca-detalhe` branch, merged into `develop`, following the flow defined in decision 014.
 
-## 2026-11-08 — Fase 4A: base do app do garçom
+## 2026-11-08 — Phase 4A: waiter app base
 
-**Etapa:** estrutura e navegação, login, tela principal e identificação da mesa.
+**Stage:** structure and navigation, login, home screen and table identification.
 
-**Arquivos criados em `apps/waiter-mobile`:**
+**Files created in `apps/waiter-mobile`:**
 
 - `lib/app/`: `app.dart`, `router.dart`, `auth_redirect.dart`, `main_shell.dart`, `pending_tab_screen.dart`, `providers.dart`, `theme.dart`.
 - `lib/features/auth/`: `domain/{user_session,auth_repository}.dart`, `data/{mock_users,mock_auth_repository}.dart`, `presentation/{session_controller,login_screen}.dart`.
 - `lib/features/tables/`: `domain/{table_number,table_repository}.dart`, `data/{mock_tables,mock_table_repository}.dart`, `presentation/{table_entry_screen,table_keypad,table_screen}.dart`.
 - `test/app/auth_redirect_test.dart`, `test/features/auth/mock_auth_repository_test.dart`, `test/features/tables/{table_number,mock_table_repository}_test.dart`.
 
-**Arquivos modificados:** `lib/main.dart`, `test/widget_test.dart`, `pubspec.yaml`, `pubspec.lock`, `AndroidManifest.xml` e `Info.plist` (nome exibido "Comanda"), além de `README.md` e dos documentos em `docs/`.
+**Files changed:** `lib/main.dart`, `test/widget_test.dart`, `pubspec.yaml`, `pubspec.lock`, `AndroidManifest.xml` and `Info.plist` (display name "Comanda"), plus `README.md` and the documents in `docs/`.
 
-**Funcionalidades:**
+**Features:**
 
-- Login com contas de demonstração, erros de campos vazios, credenciais e comunicação, e saída da sessão.
-- Proteção de rotas conforme a sessão, que traz o restaurante do usuário.
-- Tela principal com teclado numérico, limite de quatro dígitos, apagar, limpar e três abas.
-- Identificação da mesa no restaurante da sessão, com aviso de mesa inexistente e de falha na consulta.
-- Tela da mesa vazia. "Mesas abertas" e "Cardápio" são abas provisórias, e "Adicionar itens" fica desabilitado até a 4B.
+- Login with demo accounts, errors for empty fields, credentials and communication, and sign-out.
+- Route protection based on the session, which carries the user's restaurant.
+- Home screen with a numeric keypad, a four-digit limit, delete, clear and three tabs.
+- Table identification in the session's restaurant, with warnings for a nonexistent table and for a failed query.
+- Empty table screen. "Mesas abertas" ("Open tables") and "Cardápio" ("Menu") are placeholder tabs, and "Adicionar itens" ("Add items") stays disabled until 4B.
 
-**Decisões técnicas:** ver decisões 017 a 020. Foram adicionados `go_router`, `flutter_riverpod` e `flutter_localizations` (do próprio SDK). `intl` entra quando houver preços, na 4B. A cópia dos fixtures para o app também passa para a 4B, pois o cardápio ainda não é usado.
+**Technical decisions:** see decisions 017 to 020. `go_router`, `flutter_riverpod` and `flutter_localizations` (from the SDK itself) were added. `intl` comes in when there are prices, in 4B. Copying the fixtures into the app also moves to 4B, since the menu is not used yet.
 
-**Validação:**
+**Validation:**
 
-- `flutter test`: 33 aprovados, 0 falhas. `flutter analyze`: sem problemas.
-- Emulador Android (API 37): login incorreto e correto, mesa 99 inexistente, apagar dígitos, abrir a mesa 12, voltar com teclado limpo, troca de abas e saída, conferidos por captura de tela com o app em primeiro plano.
-- Larguras de 320 x 568 e teclado do celular aberto: cobertos por teste de widget. O emulador usa teclado físico, então o teclado virtual não apareceu nele.
+- `flutter test`: 33 passed, 0 failures. `flutter analyze`: no issues.
+- Android emulator (API 37): wrong and correct login, nonexistent table 99, deleting digits, opening table 12, going back with a cleared keypad, switching tabs and signing out, checked by screenshot with the app in the foreground.
+- 320 x 568 widths and the phone keyboard open: covered by widget tests. The emulator uses a physical keyboard, so the virtual keyboard did not appear on it.
 
-**Não verificado:** iOS (sem Mac), aparelho físico e bloqueio de orientação em uso real.
+**Not verified:** iOS (no Mac), a physical device and the orientation lock in real use.
 
-**Problemas e soluções:** um teste procurava "Trocar de mesa" como rótulo de acessibilidade, mas o botão o expõe como dica; o teste passou a usar `find.byTooltip`. O teclado numérico foi alinhado à parte inferior para ficar ao alcance do polegar.
+**Problems and solutions:** a test looked for "Trocar de mesa" ("Change table") as an accessibility label, but the button exposes it as a tooltip; the test now uses `find.byTooltip`. The numeric keypad was aligned to the bottom so it is within thumb reach.
 
-**Pendências:** contrato de autenticação e de mesas; fonte definitiva do app; retorno sobre a mensagem do protótipo "A comanda é aberta no caixa quando o pedido for enviado", omitida por não ter regra confirmada.
+**Pending:** authentication and table contracts; the app's final font; feedback on the prototype message "A comanda é aberta no caixa quando o pedido for enviado" ("The check is opened at the cashier when the order is sent"), omitted because there is no confirmed rule.
 
-**Commit:** registrada na branch `feature/app-base`, integrada a `develop`, seguindo o fluxo definido na decisão 014.
+**Commit:** recorded on the `feature/app-base` branch, merged into `develop`, following the flow defined in decision 014.
 
-## 2026-11-08 — Fase 4B: lançamento de pedidos
+## 2026-11-08 — Phase 4B: placing orders
 
-**Etapa:** listagem e busca de produtos, personalização, revisão, envio simulado e confirmação.
+**Stage:** product listing and search, customization, review, simulated submission and confirmation.
 
-**Arquivos criados em `apps/waiter-mobile`:**
+**Files created in `apps/waiter-mobile`:**
 
-- `assets/mock/restaurants/`: cópia dos cardápios mock.
+- `assets/mock/restaurants/`: copy of the mock menus.
 - `lib/core/`: `money.dart`, `widgets/{bottom_action_bar,button_spinner,quantity_stepper,sold_out_badge}.dart`.
 - `lib/features/catalog/`: `domain/{catalog,catalog_repository,catalog_search}.dart`, `data/{pos_menu_dto,resolve_catalog,mock_catalog_repository}.dart`, `presentation/catalog_screen.dart`.
 - `lib/features/order/`: `domain/{item_configuration,order_draft,order_repository}.dart`, `data/mock_order_repository.dart`, `presentation/{order_draft_controller,item_screen,option_group_section,review_screen,order_sent_screen}.dart`.
 - `test/core/money_test.dart`, `test/features/catalog/*`, `test/features/order/*`, `test/order_flow_test.dart`.
 
-**Arquivos modificados:** `lib/app/{auth_redirect,providers,router,theme}.dart`, telas de login, teclado e mesa, `pubspec.yaml`, `scripts/sync-fixtures.mjs` e os documentos em `docs/`.
+**Files changed:** `lib/app/{auth_redirect,providers,router,theme}.dart`, the login, keypad and table screens, `pubspec.yaml`, `scripts/sync-fixtures.mjs` and the documents in `docs/`.
 
-**Funcionalidades:**
+**Features:**
 
-- Cardápio agrupado por categoria, com código, preço e produto esgotado identificado. Busca pelo nome, sem acentos, ou pelo início do código.
-- Personalização com quantidade, retirada de ingredientes, adicionais, molhos aninhados, tamanhos, combos e observação. O botão indica o que falta escolher.
-- Revisão com alteração de quantidade, edição, remoção com "Desfazer", inclusão de mais itens e total.
-- Envio simulado, com tratamento de falha sem perder o pedido, e confirmação com mesa, número do pedido e resumo.
-- Rascunho separado por mesa, mantido ao sair e voltar.
+- Menu grouped by category, with code, price and sold-out products marked. Search by name, accent-insensitive, or by the start of the code.
+- Customization with quantity, ingredient removal, add-ons, nested sauces, sizes, combos and a note. The button shows what is still missing.
+- Review with quantity changes, editing, removal with "Desfazer" ("Undo"), adding more items and a total.
+- Simulated submission, with failure handling that keeps the order, and a confirmation with the table, order number and summary.
+- Draft kept per table, preserved when leaving and coming back.
 
-**Decisões técnicas:** ver decisões 021 a 025. O pacote `intl`, previsto na etapa anterior, não foi necessário.
+**Technical decisions:** see decisions 021 to 025. The `intl` package, planned in the previous stage, was not needed.
 
-**Validação:**
+**Validation:**
 
-- `flutter test`: 118 aprovados, 0 falhas. `flutter analyze`: sem problemas. `npm test` na web: 97 aprovados, 0 falhas.
-- Emulador Android (API 37): cardápio, personalização com ingrediente retirado, adicional e molho obrigatório, resumo, envio, confirmação e retorno ao teclado, conferidos por captura de tela.
-- Busca, edição, remoção, desfazer, falha no envio, erro do cardápio, tela de 320 x 568: cobertos por testes de widget, sem passagem manual no emulador.
+- `flutter test`: 118 passed, 0 failures. `flutter analyze`: no issues. `npm test` on the web: 97 passed, 0 failures.
+- Android emulator (API 37): menu, customization with a removed ingredient, an add-on and a required sauce, summary, submission, confirmation and return to the keypad, checked by screenshot.
+- Search, editing, removal, undo, submission failure, menu error, 320 x 568 screen: covered by widget tests, without a manual pass on the emulator.
 
-**Não verificado:** iOS (sem Mac), aparelho físico e teclado virtual no emulador.
+**Not verified:** iOS (no Mac), a physical device and the virtual keyboard on the emulator.
 
-**Problemas e soluções:**
+**Problems and solutions:**
 
-- O comando usado para registrar o commit da 4A gravou este arquivo com a acentuação corrompida, e a versão errada entrou no commit `26a60be`. A codificação foi revertida, e a comparação com a versão anterior confirmou que nada se perdeu.
-- A leitura em cache dos arquivos do mock travava os testes seguintes; o mock passou a ler sem cache.
-- Os testes apontaram excesso de largura e altura com textos longos na barra de resumo, no total e na quantidade, e os componentes passaram a se ajustar.
-- A mensagem "adicionado" continuava visível fora do cardápio e cobria botões; agora ela é fechada ao sair da tela.
-- Ingredientes ocupavam uma linha inteira cada; voltaram a ficar lado a lado, como no protótipo.
+- The command used to record the 4A commit saved this file with corrupted accents, and the wrong version went into commit `26a60be`. The encoding was reverted, and a comparison with the previous version confirmed that nothing was lost.
+- Cached reads of the mock files hung the following tests; the mock now reads without cache.
+- The tests showed width and height overflow with long text in the summary bar, the total and the quantity, and the components now adapt.
+- The "adicionado" ("added") message stayed visible outside the menu and covered buttons; it is now dismissed when leaving the screen.
+- Ingredients took a full row each; they are side by side again, as in the prototype.
 
-**Pendências:** pedidos enviados ainda não aparecem na mesa, o que fica para a 4C. Contrato de envio, retirada de ingredientes em `OrderItem` e cálculo de totais continuam sem definição.
+**Pending:** submitted orders do not yet appear on the table, which is left for 4C. The submission contract, ingredient removal in `OrderItem` and totals calculation remain undefined.
 
-**Commit:** registrada na branch `feature/app-pedido`, integrada a `develop`, seguindo o fluxo definido na decisão 014.
+**Commit:** recorded on the `feature/app-pedido` branch, merged into `develop`, following the flow defined in decision 014.
 
-## 2026-11-08 — Fase 4C: mesas, comandas e fechamento
+## 2026-11-08 — Phase 4C: tables, checks and closing
 
-**Etapa:** consulta de mesas abertas e comandas, cardápio para consulta, fechamento e preparação para perfis.
+**Stage:** viewing open tables and checks, read-only menu, closing and groundwork for roles.
 
-**Arquivos criados em `apps/waiter-mobile`:**
+**Files created in `apps/waiter-mobile`:**
 
-- `lib/core/time.dart` e `lib/core/widgets/{choice_pills,load_error_view,search_field,surface_card}.dart`.
+- `lib/core/time.dart` and `lib/core/widgets/{choice_pills,load_error_view,search_field,surface_card}.dart`.
 - `lib/features/checks/`: `domain/{table_check,check_repository}.dart`, `data/{mock_checks,mock_check_store,mock_check_repository}.dart`, `presentation/{check_providers,check_widgets,open_tables_screen,close_check_screen}.dart`.
 - `lib/features/catalog/presentation/{menu_consult_screen,catalog_widgets}.dart`.
 - `lib/features/auth/domain/access_policy.dart`.
 - `test/checks_flow_test.dart`, `test/core/time_test.dart`, `test/features/checks/*`, `test/features/catalog/catalog_labels_test.dart`, `test/features/auth/access_policy_test.dart`.
 
-**Arquivos removidos:** `lib/app/pending_tab_screen.dart`, a aba provisória.
+**Files removed:** `lib/app/pending_tab_screen.dart`, the placeholder tab.
 
-**Arquivos modificados:** `lib/app/{auth_redirect,providers,router,theme}.dart`, sessão e contas mock, mock de pedidos, telas de cardápio, opções, revisão, confirmação e mesa, testes existentes e os documentos em `docs/`.
+**Files changed:** `lib/app/{auth_redirect,providers,router,theme}.dart`, the session and mock accounts, the orders mock, the menu, options, review, confirmation and table screens, existing tests and the documents in `docs/`.
 
-**Funcionalidades:**
+**Features:**
 
-- Mesas abertas de todo o restaurante, com total, origem, itens e horário, busca por mesa, filtro por origem e atualização ao puxar a lista.
-- Comanda da mesa em lista única, alimentada pelos pedidos enviados, inclusive em comanda já aberta.
-- Confirmação com atalho para ver a comanda da mesa.
-- Fechamento com conferência do consumo, aviso de itens não enviados e tratamento de falha.
-- Cardápio para consulta, com busca, filtro por categoria e detalhes expansíveis.
-- Sessão com perfil, conta de caixa de demonstração e ponto único de verificação de acesso, que libera tudo na V1.
+- Open tables for the whole restaurant, with total, origin, items and time, search by table, filter by origin and pull-to-refresh.
+- Table check as a single list, fed by submitted orders, including on a check that is already open.
+- Confirmation with a shortcut to the table's check.
+- Closing with a review of what was consumed, a warning about unsent items and failure handling.
+- Read-only menu, with search, category filter and expandable details.
+- Session with a role, a demo cashier account and a single access check, which allows everything in V1.
 
-**Decisões técnicas:** ver decisões 026 a 029.
+**Technical decisions:** see decisions 026 to 029.
 
-**Validação:**
+**Validation:**
 
-- `flutter test`: 156 aprovados, 0 falhas. `flutter analyze`: sem problemas. A web não foi alterada nesta etapa.
-- Emulador Android (API 37): mesas abertas, detalhes do cardápio, comanda aberta e fechamento com a conta de caixa, conferidos por captura de tela.
-- Pedido enviado aparecendo na comanda, soma em comanda aberta, filtros, buscas, erros, falha no fechamento, descarte de itens não enviados e tela de 320 x 568: cobertos por testes de widget, sem passagem manual no emulador.
+- `flutter test`: 156 passed, 0 failures. `flutter analyze`: no issues. The web app was not changed in this stage.
+- Android emulator (API 37): open tables, menu details, an open check and closing with the cashier account, checked by screenshot.
+- A submitted order appearing on the check, adding to an open check, filters, searches, errors, a closing failure, discarding unsent items and the 320 x 568 screen: covered by widget tests, without a manual pass on the emulator.
 
-**Não verificado:** iOS (sem Mac), aparelho físico e teclado virtual no emulador.
+**Not verified:** iOS (no Mac), a physical device and the virtual keyboard on the emulator.
 
-**Problemas e soluções:**
+**Problems and solutions:**
 
-- A mensagem de fechamento cobria o botão do teclado de mesa por 4 segundos; passou a durar 2.
-- Os filtros ficavam centralizados quando cabiam na tela; passaram a alinhar à esquerda.
-- Um teste terminava com a comanda ainda recarregando sob a confirmação, o que deixava um temporizador pendente; o teste passou a concluir a navegação.
+- The closing message covered the table keypad button for 4 seconds; it now lasts 2.
+- The filters were centered when they fit on screen; they are now left-aligned.
+- A test ended with the check still reloading under the confirmation, which left a pending timer; the test now completes the navigation.
 
-**Pendências:** matriz de permissões, regras de pagamento, divisão de conta, descontos, taxas e cancelamentos; nome do garçom na comanda (os Models só têm `employeeId`); contrato para ler e fechar comandas pelo app.
+**Pending:** permission matrix, payment rules, bill splitting, discounts, fees and cancellations; the waiter's name on the check (the Models only have `employeeId`); a contract for reading and closing checks from the app.
 
-**Commit:** registrada na branch `feature/app-comandas`, integrada a `develop`, seguindo o fluxo definido na decisão 014.
+**Commit:** recorded on the `feature/app-comandas` branch, merged into `develop`, following the flow defined in decision 014.
 
-## 2026-11-08 — Fase 5: testes e refinamento
+## 2026-11-08 — Phase 5: testing and refinement
 
-**Etapa:** verificação dos fluxos, estados, acessibilidade, usabilidade e consistência dos mocks.
+**Stage:** verification of flows, states, accessibility, usability and mock consistency.
 
-**Arquivos criados:** `apps/waiter-mobile/test/quality_test.dart` e `apps/waiter-mobile/test/mock_consistency_test.dart`.
+**Files created:** `apps/waiter-mobile/test/quality_test.dart` and `apps/waiter-mobile/test/mock_consistency_test.dart`.
 
-**Arquivos modificados:** `table_entry_screen.dart`, `option_group_section.dart`, `test/widget_test.dart`, `test/order_flow_test.dart` e os documentos em `docs/`.
+**Files changed:** `table_entry_screen.dart`, `option_group_section.dart`, `test/widget_test.dart`, `test/order_flow_test.dart` and the documents in `docs/`.
 
-**Lista de verificação por tela do app** (testes de widget, 390 x 844):
+**Per-screen checklist for the app** (widget tests, 390 x 844):
 
-| Tela | Toque e contraste | Texto ampliado 1,3x e 1,6x |
+| Screen | Tap targets and contrast | Text scaled 1.3x and 1.6x |
 |:--|:--|:--|
-| Login, teclado de mesa | Aprovado | Aprovado |
-| Mesas abertas, cardápio para consulta | Aprovado | Aprovado |
-| Comanda, fechamento | Aprovado | Aprovado |
-| Catálogo, personalização, revisão, confirmação | Aprovado | Aprovado |
+| Login, table keypad | Passed | Passed |
+| Open tables, read-only menu | Passed | Passed |
+| Check, closing | Passed | Passed |
+| Catalog, customization, review, confirmation | Passed | Passed |
 
-**Também verificado:**
+**Also verified:**
 
-- Mocks: identificadores únicos, ligações válidas, limites de grupos, regra de ingredientes, comandas com mesas, produtos e totais coerentes.
-- Botão voltar do sistema na confirmação e durante o envio.
-- Toques repetidos no login, no envio e no fechamento geram uma única operação.
-- Indicador de carregamento em mesas abertas, cardápio e comanda.
-- Emulador Android: busca por código e pedido enviado aparecendo na comanda.
-- Web: recuperação depois de falha temporária, com uma simulação removida ao final, confirmada na página de produto. As páginas de apresentação e de menu usam o mesmo componente de erro, mas o servidor ainda iniciava nessas duas tentativas.
+- Mocks: unique identifiers, valid links, group limits, the ingredient rule, checks with consistent tables, products and totals.
+- The system back button on the confirmation and during submission.
+- Repeated taps on login, submission and closing produce a single operation.
+- Loading indicator on open tables, the menu and the check.
+- Android emulator: search by code and a submitted order appearing on the check.
+- Web: recovery after a temporary failure, with a simulation removed at the end, confirmed on the product page. The presentation and menu pages use the same error component, but the server was still starting during those two attempts.
 
-**Problemas e soluções:**
+**Problems and solutions:**
 
-- O traço do teclado sem número tinha contraste insuficiente; passou a usar cor mais escura.
-- O botão de adicionar molho não tinha rótulo para leitores de tela; agora tem.
-- A dica do grupo de opções estourava a largura com texto ampliado; agora quebra a linha.
-- "Sair" descartava pedidos não enviados sem aviso; agora pede confirmação (decisão 030).
+- The dash on the keypad with no number had insufficient contrast; it now uses a darker color.
+- The button to add a sauce had no label for screen readers; it has one now.
+- The option group hint overflowed the width with scaled text; it now wraps.
+- "Sair" ("Sign out") discarded unsent orders without warning; it now asks for confirmation (decision 030).
 
-**Validação final:**
+**Final validation:**
 
-- App: `flutter test` com 188 aprovados e 0 falhas; `flutter analyze` sem problemas.
-- Web: `npm test` com 97 aprovados e 0 falhas; lint, TypeScript e build sem erros; `npm audit --omit=dev` sem vulnerabilidades.
+- App: `flutter test` with 188 passed and 0 failures; `flutter analyze` with no issues.
+- Web: `npm test` with 97 passed and 0 failures; lint, TypeScript and build with no errors; `npm audit --omit=dev` with no vulnerabilities.
 
-**Não verificado:** iOS (sem Mac), aparelho físico, Safari e teclado virtual completo. O emulador exibe apenas uma barra flutuante, e o comportamento com teclado aberto está coberto por teste de widget.
+**Not verified:** iOS (no Mac), a physical device, Safari and the full virtual keyboard. The emulator only shows a floating bar, and the behavior with the keyboard open is covered by a widget test.
 
-**Pendências:** definição da API das aplicações, contratos de autenticação, mesas, pedidos e comandas, regras de pagamento e permissões, identificador final do app, fonte definitiva e fotos definitivas (`refrigerante.jpg` mostra marca real).
+**Pending:** definition of the applications' API, contracts for authentication, tables, orders and checks, payment and permission rules, the app's final identifier, the final font and the final photos (`refrigerante.jpg` shows a real brand).
 
-**Commit:** registrada na branch `feature/refinamento`, integrada a `develop`, seguindo o fluxo definido na decisão 014.
+**Commit:** recorded on the `feature/refinamento` branch, merged into `develop`, following the flow defined in decision 014.
