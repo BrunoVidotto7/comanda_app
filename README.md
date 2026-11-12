@@ -1,62 +1,62 @@
 # Comanda
 
-Sistema de gerenciamento para vários restaurantes (nome provisório), composto por duas aplicações independentes neste monorepo.
+Management system for multiple restaurants (working name), made of two independent applications in this monorepo.
 
-| Aplicação | Público | Tecnologia | Pasta |
+| Application | Audience | Technology | Folder |
 |:--|:--|:--|:--|
-| Menu digital | Cliente, via QR Code | Next.js 16 e TypeScript | `apps/menu-web` |
-| App do garçom e do caixa | Equipe do restaurante | Flutter 3.47 e Dart | `apps/waiter-mobile` |
+| Digital menu | Customers, via QR Code | Next.js 16 and TypeScript | `apps/menu-web` |
+| Waiter and cashier app | Restaurant staff | Flutter 3.47 and Dart | `apps/waiter-mobile` |
 
-**Estado atual:** Fase 5 concluída. O menu web e o app Flutter estão completos e revisados com dados mock, do pedido ao fechamento da comanda. A Fase 6, de integração, depende da definição da API. O backend é desenvolvido em outro projeto, e as aplicações usarão dados mockados até haver contratos confirmados.
+**Current status:** Phase 5 complete. The web menu and the Flutter app are complete and reviewed with mock data, from ordering to closing the check. Phase 6, integration, depends on the API definition. The backend is developed in a separate project, and the applications will use mock data until contracts are confirmed.
 
-## Estrutura
+## Structure
 
 ```
-apps/menu-web/         Cardápio do cliente
-apps/waiter-mobile/    App do garçom e do caixa
-contracts/MODELS.md    Cópia versionada da referência de modelos do backend
-contracts/fixtures/    Dados mock por restaurante e fotos provisórias
-scripts/               Sincronização dos dados mock
-docs/                  Arquitetura, plano, registro, integração e decisões
+apps/menu-web/         Customer menu
+apps/waiter-mobile/    Waiter and cashier app
+contracts/MODELS.md    Versioned copy of the backend models reference
+contracts/fixtures/    Mock data per restaurant and placeholder photos
+scripts/               Mock data synchronization
+docs/                  Architecture, plan, log, integration and decisions
 ```
 
-## Como executar
+## Running
 
-Requisitos: Node 22, Flutter 3.47 e Android SDK. O build de iOS exige um Mac.
+Requirements: Node 22, Flutter 3.47 and the Android SDK. Building for iOS requires a Mac.
 
 ```bash
-# Menu digital: http://localhost:3000/chill-burger ou /bar-da-praca
+# Digital menu: http://localhost:3000/chill-burger or /bar-da-praca
 cd apps/menu-web
 npm install
 npm run dev
 
-# App do garçom (com emulador ou aparelho conectado)
+# Waiter app (with an emulator or a connected device)
 cd apps/waiter-mobile
 flutter pub get
 flutter run
 ```
 
-Contas de demonstração do app: `garcom` e `caixa` (Chill Burger, mesas 1 a 20) e `garcom.praca` (Bar da Praça, mesas 1 a 8), todas com senha `1234`.
+Demo accounts in the app: `garcom` and `caixa` (Chill Burger, tables 1 to 20) and `garcom.praca` (Bar da Praça, tables 1 to 8), all with password `1234`.
 
-## Validação
+## Validation
 
 ```bash
 cd apps/menu-web && npm test && npm run lint && npx tsc --noEmit && npm run build
 cd apps/waiter-mobile && flutter analyze && flutter test
 ```
 
-Depois de alterar `contracts/fixtures/`, rode `node scripts/sync-fixtures.mjs` na raiz.
+After changing `contracts/fixtures/`, run `node scripts/sync-fixtures.mjs` from the repository root.
 
 ## Branches
 
-- `main`: branch de deploy. Recebe apenas o merge final de `develop`.
-- `develop`: base do desenvolvimento.
-- Branches de trabalho, como `feature/nome`: partem de `develop` e voltam para `develop` por merge.
+- `main`: deploy branch. It only receives the final merge from `develop`.
+- `develop`: development base.
+- Work branches, such as `feature/name`: start from `develop` and are merged back into `develop`.
 
-## Documentação
+## Documentation
 
-- [Arquitetura](docs/ARCHITECTURE.md)
-- [Plano de desenvolvimento](docs/PROJECT_PLAN.md)
-- [Registro do desenvolvimento](docs/PROJECT_LOG.md)
-- [Integração com o backend](docs/BACKEND_INTEGRATION.md)
-- [Decisões técnicas](docs/decisions/README.md)
+- [Architecture](docs/ARCHITECTURE.md)
+- [Development plan](docs/PROJECT_PLAN.md)
+- [Development log](docs/PROJECT_LOG.md)
+- [Backend integration](docs/BACKEND_INTEGRATION.md)
+- [Technical decisions](docs/decisions/README.md)

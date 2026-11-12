@@ -1,6 +1,6 @@
 # menu-web
 
-Cardápio digital do cliente, em Next.js e TypeScript.
+Customer digital menu, built with Next.js and TypeScript.
 
 ```bash
 npm install
@@ -10,4 +10,4 @@ npm run lint
 npm run build
 ```
 
-Visão geral do projeto: [README da raiz](../../README.md).
+Project overview: [root README](../../README.md).

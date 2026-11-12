@@ -1,103 +1,103 @@
-# Integração com o backend
+# Backend integration
 
-**Nenhuma integração foi implementada.** Este documento registra a correspondência com os Models e o que falta definir.
+**No integration has been implemented.** This document records how the app maps to the Models and what is still undefined.
 
-## Natureza do MODELS.md
+## What MODELS.md is
 
-`contracts/MODELS.md` documenta a biblioteca `lib-pos-integration`, ou seja, o contrato entre a plataforma de pedidos e cada integração com um POS. Ele não é a API das aplicações:
+`contracts/MODELS.md` documents the `lib-pos-integration` library, that is, the contract between the ordering platform and each POS integration. It is not the applications' API:
 
-- Os endpoints `/internal/v2/*` são internos, e o campo `config` costuma conter credenciais.
-- O site e o app **não devem chamar** esses endpoints.
-- Os formatos de dados servem de referência para tipos e mocks.
+- The `/internal/v2/*` endpoints are internal, and the `config` field usually holds credentials.
+- The website and the app **must not call** these endpoints.
+- The data formats serve as a reference for types and mocks.
 
-**Pendência principal:** quem define a API consumida pelas aplicações. Situação em 2026-11-08: ainda sem resposta.
+**Main open question:** who defines the API consumed by the applications. Status on 2026-11-08: still no answer.
 
-## Correspondência planejada
+## Planned mapping
 
-| Necessidade | Referência nos Models | Situação |
+| Need | Reference in the Models | Status |
 |:--|:--|:--|
-| Cardápio | `IMenuResponse` (seção 5) | Coberto |
-| Preço e disponibilidade atuais | `ILightMenuResponse` (seção 6) | Coberto; não entra na V1 |
-| Prévia de valores | `ITotalsResponse` (9.4) | Coberto |
-| Envio do pedido | `SubmitOrderRequest`, `ISubmitOrderResponse` | Parcial |
-| Comanda | `IPosCheck`, `ICheckItem` (9.1, 9.7) | Parcial |
-| Fechamento | `PayCheckRequest` (8.14) | Parcial |
-| Validação de mesa | `ValidateTableRequest` (8.15) | Resposta indefinida (9.13) |
-| Dados do restaurante | `IStoreConfigurationResponse` (9.10) | Parcial |
+| Menu | `IMenuResponse` (section 5) | Covered |
+| Current price and availability | `ILightMenuResponse` (section 6) | Covered; not in V1 |
+| Totals preview | `ITotalsResponse` (9.4) | Covered |
+| Order submission | `SubmitOrderRequest`, `ISubmitOrderResponse` | Partial |
+| Check | `IPosCheck`, `ICheckItem` (9.1, 9.7) | Partial |
+| Closing | `PayCheckRequest` (8.14) | Partial |
+| Table validation | `ValidateTableRequest` (8.15) | Response undefined (9.13) |
+| Restaurant data | `IStoreConfigurationResponse` (9.10) | Partial |
 
-## Decisões de negócio confirmadas
+## Confirmed business decisions
 
-| Tema | Decisão |
+| Topic | Decision |
 |:--|:--|
-| Tipo de pedido à mesa | `DINEIN`, com `dineInPriceOverride`, senão `price`, e `dineinFlag` |
-| Comanda | Lista única de itens, como em `IPosCheck` |
-| Fechamento | Pode ocorrer no app e no caixa, sem regras de pagamento na V1 |
-| Estado de mesa | Somente "comanda aberta" |
-| Campo `included` | Ignorado no preço e não exibido até confirmação |
-| Restaurantes | Vários; o QR Code identifica o restaurante, não a mesa |
-| Moeda e idioma | BRL e pt-BR |
-| Combos e tamanhos | Incluídos na V1; swap sell fora |
+| Table order type | `DINEIN`, with `dineInPriceOverride`, otherwise `price`, and `dineinFlag` |
+| Check | A single list of items, as in `IPosCheck` |
+| Closing | Can happen in the app and at the cashier, with no payment rules in V1 |
+| Table state | Only "check open" |
+| `included` field | Ignored in the price and not shown until confirmed |
+| Restaurants | Multiple; the QR Code identifies the restaurant, not the table |
+| Currency and language | BRL and pt-BR |
+| Combos and sizes | Included in V1; swap sell left out |
 
-## Informações ausentes nos Models
+## Information missing from the Models
 
-Os tipos usados para cobrir estas lacunas serão marcados como provisórios no código.
+The types used to fill these gaps are marked as provisional in the code.
 
-| Lacuna | Impacto |
+| Gap | Impact |
 |:--|:--|
-| Identificador do restaurante nas requisições | Rotas da web e sessão do app |
-| Usuário, autenticação, perfis e nome do garçom (há só `employeeId`) | Login, perfis e identificação de quem atende |
-| Entidade mesa e lista de mesas | Identificação da mesa |
-| Número da mesa em `IPosCheck` e `SubmitOrderRequest` (só `displayText`, `notes` ou `config`) | Vínculo entre comanda e mesa |
-| Como adicionar pedido a uma comanda já aberta | Novos pedidos na mesma mesa |
-| Como representar a remoção de um ingrediente em `OrderItem` | "Sem tomate" chegar à cozinha |
-| Fechamento sem pagamento; lista de formas de pagamento (`tenderId`, só em `pos-data` livre) | Fechamento real |
-| Status de preparo do pedido | Acompanhamento pela equipe |
-| Logo, foto e descrição do restaurante | Tela de apresentação |
-| Moeda e fuso horário | Formatação e horários das seções |
-| Coluna de imposto para `DINEIN` (há `seatTax`, mas não `dineInTax`) | Impostos; o front não os calcula |
-| Indicação de preços com ou sem imposto incluído | Exibição do resumo |
+| Restaurant identifier in requests | Web routes and app session |
+| User, authentication, roles and waiter name (there is only `employeeId`) | Login, roles and identifying who serves |
+| Table entity and table list | Table identification |
+| Table number in `IPosCheck` and `SubmitOrderRequest` (only `displayText`, `notes` or `config`) | Link between check and table |
+| How to add an order to a check that is already open | New orders on the same table |
+| How to represent removing an ingredient in `OrderItem` | "Sem tomate" ("no tomato") reaching the kitchen |
+| Closing without payment; list of payment methods (`tenderId`, only in free-form `pos-data`) | Real closing |
+| Order preparation status | Tracking by the staff |
+| Restaurant logo, photo and description | Presentation screen |
+| Currency and time zone | Formatting and section hours |
+| Tax column for `DINEIN` (there is `seatTax`, but no `dineInTax`) | Taxes; the front end does not compute them |
+| Whether prices include tax | How the summary is displayed |
 
-## Interpretações provisórias na web
+## Provisional interpretations on the web
 
-Pontos em que os Models não são explícitos. A confirmar com o backend.
+Points where the Models are not explicit. To be confirmed with the backend.
 
-| Ponto | Interpretação atual |
+| Point | Current interpretation |
 |:--|:--|
-| `availableHours` com `close` menor que `open` | A janela atravessa a meia-noite |
-| Fuso horário | Campo provisório `presentation.timeZone` no perfil; os Models não informam o fuso do restaurante |
-| Status "aberto agora" | Calculado por `IStoreConfigurationResponse.hours`, ignorando linhas com `opening: 0` ou `seat: 0` |
-| Domínios das imagens reais | A definir, pois `next/image` exige autorizar os domínios em `next.config.ts` |
-| Valores `SOFT`, `SUGARED` e `NGCI` em `allergens` | Não exibidos, pois o significado não está definido |
-| Perfil do restaurante | `store` segue `IStoreConfigurationResponse`; `presentation` (logo, capa, descrição) é provisório |
-| Preço a partir de, em produtos com tamanhos | Menor preço entre os tamanhos disponíveis |
+| `availableHours` with `close` earlier than `open` | The window crosses midnight |
+| Time zone | Provisional field `presentation.timeZone` in the profile; the Models do not give the restaurant's time zone |
+| "Open now" status | Computed from `IStoreConfigurationResponse.hours`, ignoring rows with `opening: 0` or `seat: 0` |
+| Domains of real images | To be defined, since `next/image` requires allowing the domains in `next.config.ts` |
+| `SOFT`, `SUGARED` and `NGCI` values in `allergens` | Not shown, since their meaning is not defined |
+| Restaurant profile | `store` follows `IStoreConfigurationResponse`; `presentation` (logo, cover, description) is provisional |
+| "Starting at" price for products with sizes | Lowest price among the available sizes |
 
-## Abstrações provisórias no app
+## Provisional abstractions in the app
 
-| Abstração | Referência nos Models | O que falta definir |
+| Abstraction | Reference in the Models | Still to define |
 |:--|:--|:--|
-| `AuthRepository`, `UserSession` | Nenhuma | Autenticação, formato da sessão, usuário, perfis e vínculo com o restaurante |
-| `TableRepository.tableExists` | `ValidateTableRequest` (8.15), resposta indefinida (9.13) | Resposta da validação, faixa de números aceita e como o app acessa essa consulta |
-| `CatalogRepository.getCatalog` | `IMenuResponse` (seção 5), lido por `PosMenuDto` | Como o app recebe o cardápio e o identificador do restaurante |
-| `OrderRepository.submitOrder`, `SubmittedOrder` | `SubmitOrderRequest` (8.12), `ISubmitOrderResponse` (9.5) | Contrato de envio, número da mesa no pedido e inclusão em comanda já aberta |
-| `CheckRepository`, `TableCheck` | `IPosCheck` (9.7), `ICheckItem` (9.1), `GetCheckRequest` e `PayCheckRequest` (8.14) | Como o app lista e lê comandas, número da mesa na comanda e fechamento sem pagamento |
-| `UserRole`, `canPerform` | Nenhuma | Perfis e matriz de permissões |
+| `AuthRepository`, `UserSession` | None | Authentication, session format, user, roles and link to the restaurant |
+| `TableRepository.tableExists` | `ValidateTableRequest` (8.15), response undefined (9.13) | Validation response, accepted number range and how the app reaches this query |
+| `CatalogRepository.getMenu`, `CatalogMenu` | `IMenuResponse` (section 5), read by `PosMenuDto` | How the app receives the menu and the restaurant identifier |
+| `OrderRepository.submitOrder`, `SubmittedOrder` | `SubmitOrderRequest` (8.12), `ISubmitOrderResponse` (9.5) | Submission contract, table number in the order and adding to a check that is already open |
+| `CheckRepository`, `TableCheck` | `IPosCheck` (9.7), `ICheckItem` (9.1), `GetCheckRequest` and `PayCheckRequest` (8.14) | How the app lists and reads checks, table number in the check and closing without payment |
+| `UserRole`, `canPerform` | None | Roles and permission matrix |
 
-Correspondência prevista para o envio real, ainda sem implementação: cada `OrderLine` vira um `OrderItem`, e cada opção vira uma linha em `modifiers`, ligada por `uniqueId` e `parentId`. A observação corresponde a `specialNotes`.
+Expected mapping for the real submission, not implemented yet: each `OrderLine` becomes an `OrderItem`, and each option becomes a row in `modifiers`, linked by `uniqueId` and `parentId`. The note maps to `specialNotes`.
 
-Pontos sem definição, além das lacunas já listadas:
+Undefined points, beyond the gaps already listed:
 
-- Retirada de ingrediente: o app registra "sem Tomate" no pedido, mas os Models não dizem como isso chega em `OrderItem`.
-- `minChoices`: o app trata como quantidade mínima desde o início (decisão 025).
-- Total do pedido: o app soma os itens, sem consultar `ITotalsResponse`.
+- Removing an ingredient: the app records "sem Tomate" ("no Tomato") in the order, but the Models do not say how this reaches `OrderItem`.
+- `minChoices`: the app treats it as a minimum quantity from the start (decision 025).
+- Order total: the app adds up the items, without querying `ITotalsResponse`.
 
-## Regras dos Models a respeitar
+## Models rules to follow
 
-- O cardápio é um grafo: entidades em lista plana, identificadas por `type` + `id`, ligadas por `links`.
-- A ordem de `root` e de `links` define a ordem de exibição.
-- Molhos são grupos `MODI`, inclusive aninhados, e não um tipo próprio.
-- Ingredientes removíveis são grupos `INGR` com `defaultQuantity: 1`.
-- O preço de um tamanho é integral; o preço de uma opção é um acréscimo.
-- O código do produto é `plu`, opcional e textual.
-- `allergens` mistura alergênicos com etiquetas de dieta, picância e bebidas (seção 5.11).
-- Valores monetários vêm na unidade principal da moeda, nunca em centavos.
-- Números de exibição do pedido: `customerCheckNumber`, senão `number`.
+- The menu is a graph: entities in a flat list, identified by `type` + `id` and connected by `links`.
+- The order of `root` and of `links` defines the display order.
+- Sauces are `MODI` groups, nested ones included, not a type of their own.
+- Removable ingredients are `INGR` groups with `defaultQuantity: 1`.
+- A size price is the full price; an option price is a surcharge.
+- The product code is `plu`, optional and textual.
+- `allergens` mixes allergens with diet, spiciness and beverage tags (section 5.11).
+- Monetary values come in the currency's main unit, never in cents.
+- Order display numbers: `customerCheckNumber`, otherwise `number`.
