@@ -20,6 +20,7 @@ Phase 6 was blocked on one question: which API the apps use. The answer is the C
 Goals:
 
 - menu-web reads the store and the active menu from the Core API.
+- The QR menu shows allergen traces ("Pode conter") and says when allergens were not declared, so an empty list never reads as safe.
 - Every waiter-mobile repository gets an HTTP implementation, and the screens keep working with it.
 - Two visible changes in the app: a grid of every table, free or occupied; and a payment method choice when closing a check.
 - The review screen and the check show totals priced by the API.
@@ -71,9 +72,10 @@ Decided with Bruno; the backend design has the full table.
   - `presentation.tagline` and `presentation.coverUrl` are `null`, because the API has no such fields. The presentation screen must look right without them.
 - `getMenu(slug)`: `GET /v2/menus/active?language=pt-BR`. Extra fields (`menuId`, `validUntil`, `badges`, `displayPrice`) are ignored. `404 NO_ACTIVE_MENU` means the store is closed now: the page shows that state, not an error or the not-found page. The builder picks how (an empty menu with the existing opening status is one way).
 - No HTTP cache: `fetch` with `cache: "no-store"`, so an item the kitchen marks "Acabou" shows at once. React `cache()` per request stays.
-- Pictures: `IMAGE.url` and `store.logo` are paths like `/media/<file>` on the API. A rewrite in `next.config.ts` sends `/media/:path*` to `${CORE_API_URL}/media/:path*`, so relative paths keep working with `next/image`, as in decision 010.
+- Pictures: `IMAGE.url` and `store.logo` are paths like `/media/<file>` on the API. A route handler at `src/app/media/[...path]/route.ts` reads `CORE_API_URL` at run time and passes the request on, as the totem does (`../totem-comanda/apps/web/src/app/media/[...path]/route.ts`). A `next.config.ts` rewrite is fixed at build time, so one build could not serve two environments. Relative paths keep working with `next/image`, as in decision 010.
 - The API already resolves text to pt-BR and sends sections outside their hours with `available: false`. `resolveMenu` handles both, so it does not change.
-- Tests: mapping tests for the new repository with a fake `fetch` (`node:test`), including the `401` retry and `NO_ACTIVE_MENU`.
+- Allergens: show `allergenTraces` as "Pode conter: ...", and when `allergensDeclared` is `false`, show "Alergênicos não informados" instead of an empty list. Add both fields to `src/data/contracts.ts`.
+- Tests: mapping tests for the new repository with a fake `fetch` (`node:test`), including the `401` retry, `NO_ACTIVE_MENU` and the allergen states.
 
 ## 6. waiter-mobile
 
@@ -99,23 +101,26 @@ Decided with Bruno; the backend design has the full table.
 | `CheckRepository.getCheck` | `getTableCheck` | `404 CHECK_NOT_FOUND` → `null`. |
 | `CheckRepository.closeCheck` | `closeTableCheck` | Takes the payment method and the total shown. `409 CHECK_CHANGED` reloads the check and tells the user to check the new total. `404 CHECK_NOT_FOUND` → `CheckNotFoundException`. |
 
+No active menu is `404 NO_ACTIVE_MENU` on `getWaiterMenu` and `422 NO_ACTIVE_MENU` on pricing and sending. All three show the same message.
+
 ### 6.3 From an order line to the API
 
-- The plan in `BACKEND_INTEGRATION.md` holds: each `OrderLine` becomes an `OrderItem`, and each option becomes a line in its `modifiers`, linked by `uniqueId` and `parentId`. Follow the kiosk's `toOrderItems` in `../totem-comanda/apps/web/src/lib/kiosk/basket.ts`.
-- Removed ingredients, as the kiosk does them: the default ingredients that stay are sent as option lines, and the removed ones are not sent. The line's `specialNotes` starts with "sem Tomate, sem Cebola", followed by the waiter's note, 140 characters at most (the contract limit).
+- Each `OrderLine` becomes one `OrderItem` with its full quantity. (The kiosk sends one line per unit; one line per `OrderLine` is simpler, the API multiplies by the quantity, and large tables stay under the 50-line limit.) Its options become lines in `modifiers`, linked by `uniqueId` and `parentId`, as in the kiosk's `toOrderItems` (`../totem-comanda/apps/web/src/lib/kiosk/basket.ts`).
+- Ingredients: neither the default ingredients that stay nor the removed ones are sent. Only extras are sent as option lines. The line's `specialNotes` starts with "sem Tomate, sem Cebola", followed by the waiter's note, 140 characters at most (the contract limit). (My call: the check then lists only extras, not every default ingredient.) Check early with `priceTableOrder` that no ingredient group has a minimum above zero. If one does, send the kept ingredients and leave them out of the check's details by comparing with the menu.
 - No price is sent. The API ignores them.
 
 ### 6.4 From the API to the screens
 
-- `TableCheck` lines come from the check's orders: each product `CheckItem` becomes a `CheckLine`, its `modifiers` become `details`, `specialNotes` becomes `notes`, and totals become cents.
+- `TableCheck` lines come from the check's orders: each product `CheckItem` becomes a `CheckLine`, its `modifiers` (the extras) become `details`, `specialNotes` ("sem Tomate" and the waiter's note) becomes `notes`, and totals become cents.
 - `openedByPos` and the origin filter on the open tables screen go away, because this API has no POS. (My call.)
 - A new `PaymentMethod` with the pt-BR labels "Dinheiro", "Pix", "Cartão de crédito" and "Cartão de débito".
-- The item screen keeps its local running price while options change. It is only a display; the review screen and the check show the API's totals. (My call.)
+- Prices on screen: the item screen and the catalog's cart bar keep a local estimate, only for display. The review screen shows the API's price. The "Pedido enviado" screen shows the check total from the send answer, because the answer has no order total. (My call.)
 - `UserRole` and `canPerform` do not change: everything is allowed in V1.
 
 ### 6.5 Screens
 
 - Tables: the "Mesas abertas" tab becomes "Mesas", a grid of every table. A free table looks neutral. An occupied one shows its total and how long it has been open. Tapping a free table starts an order; tapping an occupied one opens its check. The number search stays, and the filter becomes "Todas", "Ocupadas" and "Livres". The keypad stays the home screen (decision 017). (My call on the layout; adjust freely.)
+- Review screen: calls `priceTableOrder` when it opens and after every change. "Enviar para a cozinha" stays disabled while the price loads or when it failed, so nothing is sent before the API priced it.
 - Closing a check: the user must pick a payment method, with the existing choice pills widget, before "Fechar comanda".
 - Messages in pt-BR for the problem codes: item sold out (`ITEM_UNAVAILABLE`), menu unavailable now (`NO_ACTIVE_MENU`), unknown table (`TABLE_NOT_FOUND`), check changed (`CHECK_CHANGED`), and no connection.
 
@@ -141,3 +146,7 @@ Update `BACKEND_INTEGRATION.md` (the gaps this answers), `ARCHITECTURE.md`, `PRO
 - The exact look of the tables grid and of the payment choice.
 - Message wording.
 - How the closed state shows on menu-web.
+
+## 10. Open, not blocking
+
+- The Core API's public address for phones and for the deployed menu-web. Production deploy is outside the Core API's current scope. Plain HTTP to a local network address is only for tests on a device, and needs Android's cleartext setting in debug builds only.
